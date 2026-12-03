@@ -430,6 +430,13 @@ footer .btn:hover{background:var(--dk);color:var(--lt)}
 .mode:hover{background:var(--lt2)}
 .mode.on{background:var(--hatch)}
 .mode.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:var(--pink)}
+.care{margin-top:22px;border-top:1px solid var(--dk);padding-top:12px;max-width:60ch}
+.care summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:15px;list-style:none}
+.care summary::-webkit-details-marker{display:none}
+.care summary::before{content:"";width:12px;height:12px;background:#FFED00;border:1.5px solid var(--dk);flex:none}
+.care summary:focus-visible{outline:2px solid var(--dk);outline-offset:3px}
+.care ul{margin:6px 0 0;padding-left:1.2em;font-size:14px;line-height:1.7}
+.care li+li{margin-top:6px}
 .guide-note{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--dk);padding:10px 12px;margin:0 0 18px;font-size:14px;background:var(--dots-pink);background-color:var(--lt)}
 .guide-note span{background:var(--lt);padding:0 4px}
 /* 桌布、桌布框 */
@@ -578,6 +585,7 @@ input[type=color]#cGcol{width:64px;height:36px;border:1px solid var(--dk);paddin
           <button class="btn" type="button" id="btnShare" data-i18n="share"></button>
         </div>
       </div>
+      <details class="care"><summary data-i18n="careS"></summary><ul><li data-i18n="care1"></li><li data-i18n="care2"></li><li data-i18n="care3"></li></ul></details>
     </div>
 
     <div class="nav-row">
@@ -637,6 +645,7 @@ input[type=color]#cGcol{width:64px;height:36px;border:1px solid var(--dk);paddin
       <div class="op"><h2 data-i18n="w4h"></h2><p class="m">STEP 05 / EXPORT<br>PNG · FULL SIZE</p><span class="xh"></span></div>
       <p class="lead" data-i18n="w4l"></p>
       <div class="exports"><button class="btn primary" type="button" id="wDl" data-k="PNG"></button><p class="note" id="wNC" hidden></p></div>
+      <details class="care"><summary data-i18n="careS"></summary><ul><li data-i18n="care1"></li><li data-i18n="care2"></li><li data-i18n="care3"></li></ul></details>
     </div>
     <div class="nav-row">
       <button class="btn ghost" id="wBack" type="button" data-i18n="back"></button>
@@ -729,7 +738,7 @@ const I18N = {
     p1h: '旗幟與標語', p1l: '點任一格更換旗幟或標語，也可以直接點圓環上的格子。',
     p2h: '風格', p2l: '每組配色都調好了彩度、用色與文字顏色。',
     p3h: '照片', p3l: '放上你的照片，拖曳即可調整位置。',
-    p4h: '完成', p4l: '下載你的頭像，或只下載頭像框。',
+    p4h: '完成', p4l: '下載你的頭像，或只下載頭像框。', careS: '換上或分享之前', care1: '頭像和桌布會被很多人看到，用上驕傲旗，可能等於對外出櫃；也可能被截圖轉傳。', care2: '先想想誰會看到：家人群組、學校或工作帳號、鎖定畫面會被旁人看見的手機。', care3: '你可以只存在自己手機裡，或只在信任的人面前使用。換不換、什麼時候換，都由你決定。', 
     suggest: '推薦搭配', shuffle: '隨機搭配', width: '粗細', joins: '接縫', details: '細節', type: '字體',
     gaps: '色塊之間留白縫', rim: '照片外圍描邊',
     shape: '形狀', shCircle: '圓形', shRounded: '圓角方形', shSquare: '方形',
@@ -755,7 +764,7 @@ const I18N = {
     p1h: 'Flags & slogans', p1l: 'Tap a slot to change its flag or slogan — or tap the ring itself.',
     p2h: 'Style', p2l: 'Each look sets saturation, colour use and text colour for you.',
     p3h: 'Photo', p3l: 'Add your photo and drag it into place.',
-    p4h: 'Done', p4l: 'Download your avatar, or just the frame.',
+    p4h: 'Done', p4l: 'Download your avatar, or just the frame.', careS: 'Before you use or share it', care1: 'Avatars and wallpapers are seen by many people. A pride flag may out you, and images can be screenshotted and passed on.', care2: 'Think about who will see it: family chats, school or work accounts, a lock screen others can see.', care3: 'You can keep it on your phone, or only use it around people you trust. Whether and when is up to you.', 
     suggest: 'Suggested set', shuffle: 'Shuffle', width: 'Width', joins: 'Joins', details: 'Details', type: 'Type',
     gaps: 'White gaps between parts', rim: 'Outline around photo',
     shape: 'Shape', shCircle: 'Circle', shRounded: 'Rounded', shSquare: 'Square',
@@ -2019,7 +2028,7 @@ Object.assign(I18N.zh, {
   w3h: '風格與細節', w3l: '點選就好，預覽會跟著變。',
   gGround: '底色', gCell: '網點', gAng: '網點角度', gDir: '色帶方向', gTextPos: '標語位置', gTextSize: '標語大小', capL: '旗幟名稱小字',
   gPaper: '紙白', gInk: '墨黑', cS: '細', cM: '中', cL: '粗', dH: '橫', dV: '直', tTop: '上', tMid: '中', tBot: '下', zS: '小', zM: '中', zL: '大',
-  w4h: '完成', w4l: '下載 PNG，設成手機或電腦的桌布。', wDl: '下載桌布 PNG',
+  w4h: '完成', w4l: '下載 PNG，設成手機或電腦的桌布。', careS: '換上或分享之前', care1: '頭像和桌布會被很多人看到，用上驕傲旗，可能等於對外出櫃；也可能被截圖轉傳。', care2: '先想想誰會看到：家人群組、學校或工作帳號、鎖定畫面會被旁人看見的手機。', care3: '你可以只存在自己手機裡，或只在信任的人面前使用。換不換、什麼時候換，都由你決定。',  wDl: '下載桌布 PNG',
   wNC: '這張圖用到進步驕傲旗：依 CC BY-NC-SA 4.0，限非商業使用。', guideNote: '已帶入《酷兒理論導覽》探索工作室的結果：頭像框與桌布用你的性配置圖配色，桌布多一種「我的配置圖」模板。旗幟和標語都可以再換。',
   WST: { waves: ['波浪', '色帶起伏成一道道波'], arches: ['拱門', '色帶疊成半圓拱，從底部升起'], weave: ['編織', '直橫色帶上下交錯'], stamps: ['郵票', '每面旗做成一張有齒孔的郵票'], bauhaus: ['包豪斯構成', '圓、方、半圓排進格線'], memphis: ['孟菲斯', '波浪、三角與點點，明亮跳躍'], rings: ['同心圓', '每道色帶一圈，實色與網點交錯'], diagonal: ['斜帶', '色帶斜斜穿過畫面'], spectrum: ['網點光譜', '每條色帶印成一道網點漸層'], type: ['字標', '標語放大，用旗的顏色網點填字'], swatch: ['色票', '每個顏色一張色票，附網點階調'], grid: ['我的配置圖', '探索工作室的性配置圖'] },
 });
@@ -2034,7 +2043,7 @@ Object.assign(I18N.en, {
   w3h: 'Style & details', w3l: 'Just tap; the preview follows.',
   gGround: 'Ground', gCell: 'Dots', gAng: 'Screen angle', gDir: 'Stripe direction', gTextPos: 'Slogan position', gTextSize: 'Slogan size', capL: 'Flag names in small print',
   gPaper: 'Paper', gInk: 'Ink', cS: 'Fine', cM: 'Medium', cL: 'Coarse', dH: 'Across', dV: 'Down', tTop: 'Top', tMid: 'Middle', tBot: 'Bottom', zS: 'Small', zM: 'Medium', zL: 'Large',
-  w4h: 'Done', w4l: 'Download the PNG and set it as your wallpaper.', wDl: 'Download wallpaper PNG',
+  w4h: 'Done', w4l: 'Download the PNG and set it as your wallpaper.', careS: 'Before you use or share it', care1: 'Avatars and wallpapers are seen by many people. A pride flag may out you, and images can be screenshotted and passed on.', care2: 'Think about who will see it: family chats, school or work accounts, a lock screen others can see.', care3: 'You can keep it on your phone, or only use it around people you trust. Whether and when is up to you.',  wDl: 'Download wallpaper PNG',
   wNC: 'This image uses the Progress Pride flag: CC BY-NC-SA 4.0, non-commercial use only.', guideNote: 'Loaded from the Queer Theory guide workshop: the avatar frame and wallpaper use colours from your configuration map, and the wallpaper gets a "My map" template. Every flag and slogan can be changed.',
   WST: { waves: ['Waves', 'Stripes rolling as waves'], arches: ['Arches', 'Stripes stacked into rising arches'], weave: ['Weave', 'Stripes woven over and under'], stamps: ['Stamps', 'Each flag as a perforated stamp'], bauhaus: ['Bauhaus', 'Circles, squares and half-circles on a grid'], memphis: ['Memphis', 'Squiggles, triangles and dots, bright and loose'], rings: ['Rings', 'One ring per stripe, solid and halftone in turn'], diagonal: ['Diagonal', 'Stripes cutting across the frame'], spectrum: ['Halftone spectrum', 'Each stripe printed as a halftone band'], type: ['Wordmark', 'Your slogan, large, filled with flag-coloured dots'], swatch: ['Swatches', 'A swatch per colour, with halftone tints'], grid: ['My map', 'The configuration map from the workshop'] },
 });
