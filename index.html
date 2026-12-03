@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>驕傲頭像框｜Pride Frame</title>
 <meta name="description" content="Make a Pride avatar frame: pick a layout, fill it with Pride flags and slogans, choose a look. 選版型、填旗幟、配風格，做出你的驕傲頭像。">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#F1F0EC" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1A1828" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="驕傲頭像框產生器｜Pride avatar frame maker">
 <meta property="og:description" content="105 面驕傲旗、13 種版型，照片只在你的瀏覽器裡處理。105 Pride flags, 13 layouts; your photo never leaves the page.">
@@ -394,6 +394,95 @@ footer .wm{position:static;grid-column:1/-1;display:block;margin:36px 0 -.17em;f
   #mcTR,#mcBR{display:none}
   .nav .ttl{font-size:13px}
 }
+/* ============ 孔版印刷（Risograph）視覺：與《酷兒理論導覽》共用的油墨與網點 ============
+   墨黑換成孔版的深墨，骨白換成影印紙；加三色孔版油墨：螢光粉、孔版藍、孔版黃。
+   網點一律規則網格、點與點不相碰；錯位只用在實色字上。旗幟本身的顏色不受影響。 */
+:root{--dk:#24222d;--lt:#f1f0ec;--pink:#ff48b0;--blue:#3255a4;--yel:#ffe800;
+ --hatch:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--dk) 34%,transparent) 0 1.05px,transparent 1.45px) 0 0/5px 5px;
+ --dots-pink:radial-gradient(circle at 50% 50%,var(--pink) 0 1.6px,transparent 2px) 0 0/5px 5px}
+.nav .wm{color:var(--pink);text-shadow:.035em -.03em 0 var(--blue)}
+.op h2{text-shadow:.04em .03em 0 color-mix(in srgb,var(--pink) 88%,transparent)}
+.layout.on::after,.look.on::after,.type.on::after,.fcard.on::before{background:var(--pink);height:4px}
+.layout.on::before,.step.on .n{color:var(--pink)}
+.step.on .n{color:var(--pink)!important}
+.btn.primary:hover{background:var(--blue)}
+.dark .btn.primary:hover,.btn.primary.inv:hover{background:var(--yel);color:var(--dk)}
+.badge{background:var(--dk)}
+.stage-meta::before{background:var(--pink);border-color:var(--dk)}
+.toast{background:var(--dk)}
+/* 頁尾：大面積的墨色改成網點，字標用粉、藍兩色套印 */
+footer.dark{background:var(--lt);color:var(--dk);overflow:hidden}
+footer.dark::before,footer.dark::after{content:none}
+footer .ht{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mix-blend-mode:multiply}
+footer .wm{color:var(--pink);text-shadow:.018em -.012em 0 var(--blue)}
+footer .corner{background:var(--lt);padding:6px 8px;outline:1px solid var(--dk)}
+footer .btn:hover{background:var(--dk);color:var(--lt)}
+/* 模式切換：頭像框／桌布框／桌布 */
+.modes{position:sticky;top:61px;z-index:25;display:flex;gap:2px;padding:0 max(4vw,16px);background:var(--lt);border-bottom:1px solid var(--dk);overflow-x:auto;scrollbar-width:none}
+.modes::-webkit-scrollbar{display:none}
+.mode{flex:none;border:0;background:none;color:var(--dk);min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:10px;font:700 15px var(--tc);position:relative}
+.mode small{font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.mode:hover{background:var(--lt2)}
+.mode.on{background:var(--hatch)}
+.mode.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:var(--pink)}
+.guide-note{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--dk);padding:10px 12px;margin:0 0 18px;font-size:14px;background:var(--dots-pink);background-color:var(--lt)}
+.guide-note span{background:var(--lt);padding:0 4px}
+/* 桌布、桌布框 */
+.wpapp .stage{padding-right:40px}
+.wpbox{position:relative;margin:0 auto;display:grid;place-items:center;z-index:1}
+.wpbox canvas{display:block;max-width:100%;box-shadow:0 0 0 1px var(--dk),0 30px 50px -36px rgba(0,0,0,.55);touch-action:none;background:repeating-conic-gradient(#dedbd4 0 25%,#f1f0ec 0 50%) 0 0/16px 16px}
+.wpbox.can-drag canvas{cursor:grab}.wpbox.dragging canvas{cursor:grabbing}
+.wstyles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wstyles .look:nth-child(4n+1){border-left:1px solid color-mix(in srgb,var(--dk) 40%,transparent)}
+.wstyles .look:nth-child(3n+1){border-left:0}
+.wstyles canvas{display:block;width:100%;height:auto;outline:1px solid color-mix(in srgb,var(--dk) 25%,transparent)}
+.wflags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.wflag{display:inline-flex;align-items:center;gap:8px;border:1px solid color-mix(in srgb,var(--dk) 40%,transparent);padding:4px 10px 4px 4px;font:600 13px var(--tc)}
+.wflag svg{width:36px;height:24px;display:block}
+@media (max-width:900px){.wpapp .stage{padding:22px 0 10px}.wstyles{grid-template-columns:repeat(2,minmax(0,1fr))}.wstyles .look:nth-child(3n+1){border-left:1px solid color-mix(in srgb,var(--dk) 40%,transparent)}.wstyles .look:nth-child(2n+1){border-left:0}.modes{position:static}}
+
+@media (min-width:901px){.app .stage,.wpapp .stage{top:110px}}
+@media (max-width:900px){#avGuide{margin-left:0!important}}
+@media (max-width:600px){.mode small{display:none}.mode{padding:0 12px}}
+.wflag button{border:0;background:none;min-width:30px;min-height:32px;font:500 14px var(--mono);color:var(--dk)}
+.wflag button:disabled{opacity:.25}
+.wflag button:hover:not(:disabled){background:var(--dk);color:var(--lt)}
+.fcard .ord{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--pink);color:#fff;font:500 11px var(--mono);margin-right:4px}
+.cbcustom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.wrng{width:100%;accent-color:var(--pink);min-height:36px}
+#wpApp .pane{display:none}#wpApp .pane.on{display:block}
+#wpApp .steps,#wpApp .pane,#wpApp .nav-row{}
+input[type=color]#cGcol{width:64px;height:36px;border:1px solid var(--dk);padding:0;background:none}
+@media (max-width:900px){#wGuide{margin-left:0!important}}
+
+/* ============ 輕量化：拿掉大面積黑色色塊，跟《酷兒理論導覽》一樣以紙白為底；亮暗跟著系統設定 ============ */
+:root{color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--dk:#ECEBF2;--lt:#1A1828;--blue:#7F9BFF;--mut:#AAA5BD;
+ --hatch:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--dk) 30%,transparent) 0 1.05px,transparent 1.45px) 0 0/5px 5px}
+ footer .ht{mix-blend-mode:screen}.paper::after,.paper::before{opacity:.05}}
+.nav.dark{background:var(--lt);color:var(--dk);border-bottom:2px solid var(--dk)}
+.nav.dark::before,.nav.dark::after{content:none}
+.nav .seg[aria-checked=true] span:first-child,.nav .seg[aria-checked=false] span:last-child{background:var(--pink)}
+.nav .seg[aria-checked=true] span:first-child b,.nav .seg[aria-checked=false] span:last-child b{color:#fff}
+.step.on{background:var(--hatch);color:var(--dk);box-shadow:inset 0 -4px 0 var(--pink)}
+.step.on .n{color:var(--pink)!important}
+.btn.primary,.dark .btn.primary,.btn.primary.inv{background:var(--lt);color:var(--dk);box-shadow:inset 0 0 0 2px var(--dk)}
+.btn.primary::before{color:var(--pink);opacity:1}
+.btn.primary:hover,.dark .btn.primary:hover{background:var(--blue);color:#fff;box-shadow:none}
+.segctl button.on,.chip.on{background:var(--hatch);color:var(--dk);box-shadow:inset 0 -3px 0 var(--pink)}
+.chips.scroll .chip.on{box-shadow:inset 0 -3px 0 var(--pink)}
+.switch:checked::before{background:var(--pink);color:#fff}
+.switch:not(:checked)::after{background:color-mix(in srgb,var(--dk) 16%,transparent);color:var(--dk)}
+.icon-btn{background:var(--lt);color:var(--dk);box-shadow:inset 0 0 0 2px var(--dk)}
+.icon-btn:hover{background:var(--blue);color:#fff;box-shadow:none}
+.badge{background:var(--pink);color:#fff}.badge.empty{background:none;color:var(--dk)}
+.toast{background:var(--lt);color:var(--dk);box-shadow:0 0 0 2px var(--dk),0 14px 30px -18px rgba(0,0,0,.5)}
+.rail-btn:hover:not(:disabled){background:var(--blue);color:#fff}
+.fedit{background:var(--lt);color:var(--dk);box-shadow:inset 0 0 0 1px var(--dk)}
+.segctl.opt button svg{width:34px;height:20px}
+.swatches button{padding:6px 10px}
+.swatches i{display:inline-block;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px var(--dk)}
+.stance{max-width:760px;margin:40px auto 32px;padding:18px 20px 18px 30px;border:3px solid var(--dk);background:var(--lt);color:var(--dk);position:relative;font-size:16px;line-height:1.8}.stance::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(#5bcefa 0 20%,#f5a9b8 0 40%,#fff 0 60%,#f5a9b8 0 80%,#5bcefa 0)}.stance b{display:block;font-weight:900;font-size:18px;margin-bottom:6px}.stance p{margin:0}.stance .made{margin-top:12px;padding-top:10px;border-top:1px solid currentColor;font-weight:700}@media(max-width:800px){.stance{margin:28px 16px}}
 </style>
 </head>
 <body>
@@ -408,9 +497,10 @@ footer .wm{position:static;grid-column:1/-1;display:block;margin:36px 0 -.17em;f
   <span class="grow"></span>
   <button class="seg" id="langBtn" type="button" role="switch" aria-checked="true" aria-label="繁體中文 / English"><span><b>繁中</b></span><i>/</i><span><b>EN</b></span></button>
 </header>
+<nav class="modes" id="modes" aria-label="Mode"></nav>
 
 <main class="main paper">
- <div class="app">
+ <div class="app" id="avApp">
   <section class="stage" aria-label="Preview">
     <div class="pv">
       <span class="vline"></span><span class="hline"></span>
@@ -427,6 +517,7 @@ footer .wm{position:static;grid-column:1/-1;display:block;margin:36px 0 -.17em;f
   <section class="panel" id="panel" tabindex="-1">
     <span class="xh"></span>
     <nav class="steps" id="steps" aria-label="Steps"></nav>
+    <p class="guide-note" id="avGuide" hidden style="margin:16px 0 0 28px"></p>
 
     <div class="pane" data-pane="0">
       <div class="op"><h2 data-i18n="p0h"></h2><p class="m" data-code="p0"></p><span class="xh"></span></div>
@@ -489,9 +580,68 @@ footer .wm{position:static;grid-column:1/-1;display:block;margin:36px 0 -.17em;f
     </div>
   </section>
  </div>
+ <div class="app wpapp" id="wpApp" hidden>
+  <section class="stage" aria-label="Preview">
+    <div class="pv">
+      <span class="vline"></span><span class="hline"></span>
+      <div class="corner tl" id="wcTL"></div><div class="corner tr" id="wcTR"></div>
+      <div class="wpbox" id="wpBox"><canvas id="wpCv" aria-label="Wallpaper preview"></canvas></div>
+      <div class="corner bl" id="wcBL"></div><div class="corner br" id="wcBR"></div>
+    </div>
+    <div class="stage-meta">
+      <div><span class="m">CURRENT_WALLPAPER</span><b id="wMeta"></b><span class="m" id="wSub"></span></div>
+      <button class="btn primary" id="wQuick" type="button" data-k="PNG"><span data-i18n="download"></span><span class="ar"></span></button>
+    </div>
+  </section>
+  <section class="panel" tabindex="-1">
+    <span class="xh"></span>
+    <nav class="steps" id="wSteps" aria-label="Steps"></nav>
+    <p class="guide-note" id="wGuide" hidden style="margin:16px 0 0 28px"></p>
+    <div class="pane" data-wp="0">
+      <div class="op"><h2 data-i18n="w0h"></h2><p class="m">STEP 01 / SIZE<br>CUSTOM · PX</p><span class="xh"></span></div>
+      <p class="lead" data-i18n="w0l"></p>
+      <div class="cbcustom"><label class="fi"><span class="k" data-i18n="wW"></span><input type="number" id="wcw" min="600" max="6000" inputmode="numeric"></label><label class="fi"><span class="k" data-i18n="wHh"></span><input type="number" id="wch" min="600" max="6000" inputmode="numeric"></label></div>
+      <div class="row-actions"><button class="btn" type="button" id="wDetBtn"></button><button class="btn" type="button" id="wSwap" data-i18n="swap"></button></div>
+      <div class="toggles" style="margin-top:22px"><label class="tg"><span data-i18n="showSafe"></span><input type="checkbox" class="switch" id="wSafe" role="switch"></label></div>
+      <p class="note" data-i18n="safeNote"></p>
+    </div>
+    <div class="pane" data-wp="1">
+      <div class="op"><h2 data-i18n="w1h"></h2><p class="m">STEP 02 / TEMPLATE<br>+ SLOGAN</p><span class="xh"></span></div>
+      <p class="lead" data-i18n="w1l"></p>
+      <div class="group" style="margin-top:0"><div class="label"><span data-i18n="gTpl"></span><span>TEMPLATE</span></div><div class="looks wstyles" id="wStyles"></div></div>
+      <div class="group"><div class="label"><span data-i18n="gSlo"></span><span>SLOGAN</span></div>
+        <div class="toggles"><label class="tg"><span data-i18n="textOnL"></span><input type="checkbox" class="switch" id="wTextOn" role="switch"></label></div>
+        <input type="text" class="text-input" id="wText" maxlength="60" autocomplete="off">
+        <div class="chips scroll" id="wSloCats"></div><div class="slo" id="wSloList"></div></div>
+    </div>
+    <div class="pane" data-wp="2">
+      <div class="op"><h2 data-i18n="w2h"></h2><p class="m">STEP 03 / FLAGS<br>1–8 FLAGS · ORDERED</p><span class="xh"></span></div>
+      <p class="lead" data-i18n="w2l"></p>
+      <div class="group" style="margin-top:0"><div class="label"><span data-i18n="picked"></span><span id="wSelN"></span></div><div class="wflags" id="wSel"></div></div>
+      <div class="fi" style="margin-top:18px"><label class="k" for="wSearch"><span>SEARCH_FLAG</span></label><input type="search" id="wSearch" autocomplete="off"></div>
+      <div class="chips scroll" id="wCats"></div>
+      <div class="flag-grid" id="wGrid"></div>
+    </div>
+    <div class="pane" data-wp="3">
+      <div class="op"><h2 data-i18n="w3h"></h2><p class="m">STEP 04 / STYLE<br>TAP TO CHOOSE</p><span class="xh"></span></div>
+      <p class="lead" data-i18n="w3l"></p>
+      <div id="wStyleBox"></div>
+    </div>
+    <div class="pane" data-wp="4">
+      <div class="op"><h2 data-i18n="w4h"></h2><p class="m">STEP 05 / EXPORT<br>PNG · FULL SIZE</p><span class="xh"></span></div>
+      <p class="lead" data-i18n="w4l"></p>
+      <div class="exports"><button class="btn primary" type="button" id="wDl" data-k="PNG"></button><p class="note" id="wNC" hidden></p></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn ghost" id="wBack" type="button" data-i18n="back"></button>
+      <button class="btn primary" id="wNext" type="button" data-k="02"></button>
+    </div>
+  </section>
+ </div>
 </main>
 
-<footer class="dark">
+<aside class="stance" aria-labelledby="stanceT"><b id="stanceT" data-i18n="stanceT"></b><p data-i18n="stance"></p><p class="made" data-i18n="made"></p></aside>
+<footer class="dark"><canvas class="ht" aria-hidden="true"></canvas>
   <div class="corner"><span data-i18n="foot"></span><br><span id="footCount"></span><br>FONTS: SIL OFL 1.1 · ©2026<br><button class="btn" type="button" id="aboutBtn" data-i18n="about"></button></div>
   <div class="corner r">PROCESSING: LOCAL<br>NO_UPLOAD · NO_TRACKING<br><a class="btn" href="https://github.com/LectorLector/pride-frame" data-i18n="source"></a></div>
   <span class="wm" aria-hidden="true">pride</span>
@@ -580,7 +730,7 @@ const I18N = {
     choosePhoto: '選擇照片', replace: '更換', remove: '移除', center: '置中', zoomIn: '放大', zoomOut: '縮小',
     dragNote: '在預覽中拖曳照片調整位置。', privacy: '照片只在這個頁面上處理，不會上傳。',
     exPng: '下載頭像 PNG', exHi: '高解析 PNG', exFrame: '只要框（透明 PNG）', exSvg: '只要框（SVG）', share: '複製設定連結',
-    foot: '旗幟版權屬各設計者所有。', about: '關於與授權',
+    foot: '旗幟版權屬各設計者所有。', about: '關於與授權', stanceT: '我們的立場', stance: '本站反對一切反跨性別的言行與政策。跨性別女性是女性，跨性別男性是男性，非二元的人就是他們自己。我們不接受以「保護女性」、「言論自由」或「只是提問」為名，否定跨性別者的存在、醫療、證件與使用公共空間的權利。這裡的內容與工具歡迎每個人使用，但不歡迎被拿來傷害跨性別社群。', made: '製作：Lœctor　資料整理／校稿：æmity',
     pattern: '排列方式', pAuto: '自動', pConc: '同心', pStraight: '直條', pFlag: '旗面', pGrad: '漸層',
     search: '搜尋旗幟', all: '全部', clear: '清除此格', prevSlot: '上一格', nextSlot: '下一格', done: '完成',
     addText: '加上標語', showText: '顯示文字', textPh: '或自己輸入標語', slotOf: (i, n) => `第 ${i} 格，共 ${n} 格`,
@@ -605,7 +755,7 @@ const I18N = {
     choosePhoto: 'Choose a photo', replace: 'Replace', remove: 'Remove', center: 'Center', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
     dragNote: 'Drag the photo in the preview to reposition.', privacy: 'Your photo stays on this page and is never uploaded.',
     exPng: 'Download avatar PNG', exHi: 'High-res PNG', exFrame: 'Frame only (transparent PNG)', exSvg: 'Frame only (SVG)', share: 'Copy settings link',
-    foot: 'Flag designs belong to their creators.', about: 'About & licences',
+    foot: 'Flag designs belong to their creators.', about: 'About & licences', stanceT: 'Where we stand', stance: 'This site opposes all anti-trans speech, actions and policies. Trans women are women, trans men are men, and non-binary people are who they say they are. We reject any attempt, in the name of "protecting women", "free speech" or "just asking questions", to deny trans people\'s existence, healthcare, documents or access to public space. Everyone is welcome to use what is here; no one is welcome to use it against trans communities.', made: 'Made by Lœctor · Research and proofreading: æmity',
     pattern: 'Pattern', pAuto: 'Auto', pConc: 'Rings', pStraight: 'Stripes', pFlag: 'Flag', pGrad: 'Gradient',
     search: 'Search flags', all: 'All', clear: 'Clear slot', prevSlot: 'Previous', nextSlot: 'Next slot', done: 'Done',
     addText: 'Add a slogan', showText: 'Show text', textPh: 'Or type your own', slotOf: (i, n) => `Slot ${i} of ${n}`,
@@ -1324,6 +1474,7 @@ function applyLang() {
   $('#flagSearch').placeholder = t('search'); $('#textInput').placeholder = t('textPh');
   $('#hFact').textContent = t('hFact')(FLAGS.filter(f => !inG(f, 'mix') && !f.custom).length);
   buildSteps(); buildRail(); buildLooks(); buildCtl(); buildTypes(); buildPhotoBox(); setStep(step); update();
+  if (typeof buildModes === 'function') { buildModes(); $('#avGuide').hidden = !state.guide; $('#avGuide').innerHTML = `<span>${esc(t('guideNote'))}</span>`; setMode(state.mode || 'avatar'); setTimeout(footHT, 60); }
 }
 $('#langBtn').addEventListener('click', () => { LANG = LANG === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('prideFrame.lang', LANG); } catch (e) { } applyLang(); });
 
@@ -1761,6 +1912,348 @@ $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') $('#dlg').
 $('#aboutBtn').addEventListener('click', () => openDlg(t('about'), '<div class="about">' + t('aboutBody').map(p => `<p>${esc(p)}</p>`).join('') + '</div>', ''));
 let toastT = 0;
 function toast(m, err) { const el = $('#toast'); el.innerHTML = `<span class="m">${err ? '▲ ERROR' : '■ OK'}</span><span>${esc(m)}</span>`; el.classList.toggle('err', !!err); el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1800); }
+
+
+/* ================================================================
+   桌布：尺寸 → 模板與標語 → 旗幟 → 風格與細節 → 完成。全部用點選完成，不用拉桿。
+   旗幟被拆成色帶、網點與幾何形狀重新構成。
+   ================================================================ */
+Object.assign(I18N.zh, {
+  modes: [['avatar', '頭像框', 'AVATAR'], ['wall', '桌布', 'WALLPAPER']],
+  wSteps: ['尺寸', '模板與標語', '旗幟', '風格與細節', '完成'],
+  w0h: '尺寸', w0l: '輸入桌布的寬和高（像素）。一開始填的是這個裝置偵測到的螢幕尺寸。',
+  wW: '寬', wHh: '高', useDet: (w, h) => `用偵測到的 ${w} × ${h}`, swap: '寬高對調', showSafe: '在預覽中顯示安全範圍',
+  safeNote: '每支手機的比例和圓角都不一樣。字和重點圖形會放在虛線內的安全範圍，四周多留一點，換一支手機也不怕被裁到。',
+  w1h: '模板與標語', w1l: '先挑一個構圖。標語是構圖的一部分，也在這裡決定。', gTpl: '模板', gSlo: '標語', textOnL: '放上標語',
+  w2h: '旗幟', w2l: '選 1 到 8 面旗，順序就是排版的順序。', picked: '已選', none: '還沒選旗', up: '往前', down: '往後', rm: '移除', maxFlags: '最多 8 面旗',
+  w3h: '風格與細節', w3l: '點選就好，預覽會跟著變。',
+  gGround: '底色', gCell: '網點', gAng: '網點角度', gDir: '色帶方向', gTextPos: '標語位置', gTextSize: '標語大小', capL: '旗幟名稱小字',
+  gPaper: '紙白', gInk: '墨黑', cS: '細', cM: '中', cL: '粗', dH: '橫', dV: '直', tTop: '上', tMid: '中', tBot: '下', zS: '小', zM: '中', zL: '大',
+  w4h: '完成', w4l: '下載 PNG，設成手機或電腦的桌布。', wDl: '下載桌布 PNG',
+  wNC: '這張圖用到進步驕傲旗：依 CC BY-NC-SA 4.0，限非商業使用。', guideNote: '已帶入《酷兒理論導覽》探索工作室的結果：頭像框與桌布用你的克萊恩方格配色，桌布多一種「我的方格」模板。旗幟和標語都可以再換。',
+  WST: { bauhaus: ['包豪斯構成', '圓、方、半圓排進格線'], memphis: ['孟菲斯', '波浪、三角與點點，明亮跳躍'], rings: ['同心圓', '每道色帶一圈，實色與網點交錯'], diagonal: ['斜帶', '色帶斜斜穿過畫面'], spectrum: ['網點光譜', '每條色帶印成一道網點漸層'], type: ['字標', '標語放大，用旗的顏色網點填字'], swatch: ['色票', '每個顏色一張色票，附網點階調'], grid: ['我的方格', '探索工作室的克萊恩方格'] },
+});
+Object.assign(I18N.en, {
+  modes: [['avatar', 'Avatar frame', 'AVATAR'], ['wall', 'Wallpaper', 'WALLPAPER']],
+  wSteps: ['Size', 'Template & slogan', 'Flags', 'Style & details', 'Done'],
+  w0h: 'Size', w0l: 'Enter the wallpaper’s width and height in pixels. It starts with the screen size detected on this device.',
+  wW: 'Width', wHh: 'Height', useDet: (w, h) => `Use the detected ${w} × ${h}`, swap: 'Swap width and height', showSafe: 'Show the safe area in the preview',
+  safeNote: 'Phones differ in proportions and corner radius. Text and key shapes stay inside the dashed safe area, with room around it, so another phone won’t crop them.',
+  w1h: 'Template & slogan', w1l: 'Pick a composition first. The slogan is part of it, so it is chosen here too.', gTpl: 'Template', gSlo: 'Slogan', textOnL: 'Add a slogan',
+  w2h: 'Flags', w2l: 'Pick 1 to 8 flags; their order is the layout order.', picked: 'Selected', none: 'No flag yet', up: 'Earlier', down: 'Later', rm: 'Remove', maxFlags: 'Up to 8 flags',
+  w3h: 'Style & details', w3l: 'Just tap; the preview follows.',
+  gGround: 'Ground', gCell: 'Dots', gAng: 'Screen angle', gDir: 'Stripe direction', gTextPos: 'Slogan position', gTextSize: 'Slogan size', capL: 'Flag names in small print',
+  gPaper: 'Paper', gInk: 'Ink', cS: 'Fine', cM: 'Medium', cL: 'Coarse', dH: 'Across', dV: 'Down', tTop: 'Top', tMid: 'Middle', tBot: 'Bottom', zS: 'Small', zM: 'Medium', zL: 'Large',
+  w4h: 'Done', w4l: 'Download the PNG and set it as your wallpaper.', wDl: 'Download wallpaper PNG',
+  wNC: 'This image uses the Progress Pride flag: CC BY-NC-SA 4.0, non-commercial use only.', guideNote: 'Loaded from the Queer Theory guide workshop: the avatar frame and wallpaper use colours from your Klein grid, and the wallpaper gets a "My grid" template. Every flag and slogan can be changed.',
+  WST: { bauhaus: ['Bauhaus', 'Circles, squares and half-circles on a grid'], memphis: ['Memphis', 'Squiggles, triangles and dots, bright and loose'], rings: ['Rings', 'One ring per stripe, solid and halftone in turn'], diagonal: ['Diagonal', 'Stripes cutting across the frame'], spectrum: ['Halftone spectrum', 'Each stripe printed as a halftone band'], type: ['Wordmark', 'Your slogan, large, filled with flag-coloured dots'], swatch: ['Swatches', 'A swatch per colour, with halftone tints'], grid: ['My grid', 'The Klein grid from the workshop'] },
+});
+I18N.zh.aboutBody.push('桌布把旗幟拆成色帶、網點與幾何形狀重新構成（參考包豪斯與孟菲斯的造形語彙），旗幟設計權屬各設計者。含進步驕傲旗的作品請只作非商業使用。', '這個網站可以和《酷兒理論導覽》聯動：在導覽的探索工作室做完量表，可以把結果帶進來當作預設。兩個網站各自獨立運作。');
+I18N.en.aboutBody.push('Wallpapers take the flags apart into stripes, halftone and geometric shapes (borrowing the visual vocabulary of Bauhaus and Memphis); flag designs belong to their creators. Keep anything with the Progress Pride flag non-commercial.', 'This site can link with the Queer Theory guide: results from its workshop can be brought in as a starting point. The two sites work independently.');
+
+const WP_STYLES = ['bauhaus', 'memphis', 'rings', 'diagonal', 'spectrum', 'type', 'swatch', 'grid'];
+const INK = '#24222D', PAPER = '#F1F0EC', NIGHT = '#1D1B24';
+if (!state.mode || state.mode === 'frame') state.mode = state.mode === 'frame' ? 'wall' : 'avatar';
+function detected() { const d = Math.min(3, devicePixelRatio || 1); let w = Math.round(screen.width * d), h = Math.round(screen.height * d); if (!(w > 300 && h > 300)) return null; const k = Math.min(1, 4096 / Math.max(w, h)); return [Math.round(w * k), Math.round(h * k)]; }
+const wlDefault = () => { const d = detected() || [1179, 2556]; return { flags: [], text: '', textOn: true, caption: true, cw: d[0], ch: d[1], safe: true, style: 'bauhaus', ground: 'paper', cell: 'm', ang: 45, dir: 'h', tpos: 'bot', tsize: 'm' }; };
+state.wl = Object.assign(wlDefault(), state.wl || {});
+if (typeof state.wl.tsize === 'number') state.wl.tsize = 'm';
+if (!WP_STYLES.includes(state.wl.style)) state.wl.style = 'bauhaus';
+if (!state.wl.flags.length) { const seen = new Set(); state.slots.forEach(s => { if (s.kind !== 'text' && s.flag && !seen.has(s.flag) && getFlag(s.flag)) { seen.add(s.flag); state.wl.flags.push(s.flag); } }); }
+if (!state.wl.text) { const s = state.slots.find(x => x.textOn && x.text); if (s) state.wl.text = s.text; }
+if (state.guide && state.guide.kl && !state.wl._g) { state.wl.style = 'grid'; state.wl._g = 1; }
+state.wl.flags = state.wl.flags.filter(id => getFlag(id));
+let wstep = 0, wCat = 'all', wSloCat = 'theme';
+const WL = () => state.wl;
+const wsize = () => [Math.max(600, Math.min(6000, Math.round(+WL().cw) || 1179)), Math.max(600, Math.min(6000, Math.round(+WL().ch) || 2556))];
+function safeBox(W, H) { return H >= W ? { x: W * .08, y: H * .2, w: W * .84, h: H * .7 } : { x: W * .07, y: H * .1, w: W * .86, h: H * .78 }; }
+
+/* ---------- 顏色與工具 ---------- */
+const wFlags = () => { const a = WL().flags.map(getFlag).filter(Boolean); return a.length ? a : [getFlag('rainbow')]; };
+const EXTRA = { progress: ['#FFFFFF', '#F5A9B8', '#5BCEFA', '#784F17', '#000000'], 'progress-intersex': ['#FFFFFF', '#F5A9B8', '#5BCEFA', '#784F17', '#000000', '#FFD800', '#7902AA'], intersex: ['#7902AA'] };
+const flagCols = fl => { const a = fl.c.slice(); (EXTRA[fl.id] || []).forEach(c => a.push(c)); return a; };
+function stripesOf(fl) { const c = flagCols(fl), w = c.map((_, i) => i < fl.c.length ? weightsOf(fl)[i] : .6); return { c, w, tot: w.reduce((a, b) => a + b, 0) }; }
+const wText = () => (WL().textOn && (WL().text || '').trim()) ? WL().text.trim() : '';
+function ground() { const g = WL().ground; if (g === 'ink') return NIGHT; if (g === 'paper') return PAPER; return /^#/.test(g) ? tc(g) : PAPER; }
+const ink = () => lum(ground()) < .3 ? PAPER : INK;
+const tc = c => { TONE = LOOK[state.look].tone; return tone(c); };
+function vis(c) { const cc = tc(c); return contrast(cc, ground()) < 1.35 ? { c: ink(), k: .28 } : { c: cc, k: 1 }; }
+const palette = () => { const seen = new Set(), out = []; wFlags().forEach(f => flagCols(f).forEach(c => { const v = vis(c); if (v.k === 1 && !seen.has(v.c.toLowerCase())) { seen.add(v.c.toLowerCase()); out.push(v.c); } })); return out.length ? out : [ink()]; };
+const FONT = s => `400 ${s}px 'Archivo Black','Arial Black','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif`;
+const MONO = s => `500 ${s}px 'JetBrains Mono',ui-monospace,Menlo,monospace`;
+const nameOf = fl => (fl.en || '').toUpperCase().replace(/ \(.*\)/, '');
+const CELL = { s: .7, m: 1, l: 1.5 }, TS = { s: .75, m: 1, l: 1.3 };
+const cellOf = u => 9 * u * CELL[WL().cell || 'm'];
+function color(hex, a) { const [r, g, b] = hexToRgb(hex); return `rgba(${r},${g},${b},${a})`; }
+function rng(seed) { let x = seed % 2147483647 || 7; return () => (x = x * 16807 % 2147483647) / 2147483647; }
+const seedOf = () => [...WL().flags.join('|') + WL().style].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
+function dots(ctx, x, y, w, h, col, cell, toneFn, ang) {
+  ang = ang == null ? +WL().ang : ang; const a = rad(ang), ca = Math.cos(a), sa = Math.sin(a), cs = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]];
+  const us = cs.map(([px, py]) => px * ca + py * sa), vs = cs.map(([px, py]) => -px * sa + py * ca);
+  const u0 = Math.floor(Math.min(...us) / cell), u1 = Math.ceil(Math.max(...us) / cell), v0 = Math.floor(Math.min(...vs) / cell), v1 = Math.ceil(Math.max(...vs) / cell);
+  ctx.fillStyle = col; ctx.beginPath();
+  for (let i = u0; i <= u1; i++) for (let j = v0; j <= v1; j++) {
+    const px = i * cell * ca - j * cell * sa, py = i * cell * sa + j * cell * ca;
+    if (px < x || py < y || px >= x + w || py >= y + h) continue;
+    const v = Math.max(0, Math.min(1, toneFn((px - x) / w, (py - y) / h))); if (v < .03) continue;
+    const r = Math.sqrt(v) * cell * .46; ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, 6.2832);
+  }
+  ctx.fill();
+}
+/* 在任意路徑裡鋪網點：先把路徑設成裁切區 */
+function dotsIn(ctx, pathFn, bx, by, bw, bh, col, cell, toneFn) { ctx.save(); ctx.beginPath(); pathFn(); ctx.clip(); dots(ctx, bx, by, bw, bh, col, cell, toneFn); ctx.restore(); }
+function mk(W, H, sc) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * sc)); c.height = Math.max(1, Math.round(H * sc)); const x = c.getContext('2d'); x.scale(sc, sc); return [c, x]; }
+function maskDots(ctx, mask, sc, col, cell, toneFn, W, H) {
+  const d = mask.getContext('2d').getImageData(0, 0, mask.width, mask.height).data, mw = mask.width, mh = mask.height;
+  dots(ctx, 0, 0, W, H, col, cell, (xn, yn) => { const mx = Math.min(mw - 1, Math.floor(xn * W * sc)), my = Math.min(mh - 1, Math.floor(yn * H * sc)); const a = d[(my * mw + mx) * 4 + 3] / 255; return a ? a * toneFn(xn, yn) : 0; });
+}
+function fitFont(ctx, txt, maxW, maxS, fam = FONT) { let s = maxS; ctx.font = fam(s); const w = ctx.measureText(txt).width; if (w > maxW) s = s * maxW / w; ctx.font = fam(s); return s; }
+function wrapLines(ctx, txt, maxW, s) { ctx.font = FONT(s); const cj = isCJK(txt), words = cj ? [...txt] : txt.split(/\s+/), out = []; let line = ''; for (const w of words) { const tr = line ? line + (cj ? '' : ' ') + w : w; if (ctx.measureText(tr).width > maxW && line) { out.push(line); line = w; } else line = tr; } if (line) out.push(line); return out; }
+const slug = () => (wFlags().map(nameOf).join(' / ') + '   ·   PRIDE FRAME').slice(0, 96);
+function textAndCaption(ctx, A, u, noText) {
+  let { x, y, w, h } = A; const o = WL();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  if (o.caption) { ctx.fillStyle = ink(); ctx.font = MONO(Math.round(14 * u)); ctx.fillText(slug(), x, y + h); h -= 34 * u; }
+  const txt = noText ? '' : wText(); if (!txt) return { x, y, w, h };
+  const s = fitFont(ctx, txt, w, 92 * u * TS[o.tsize || 'm']), lh = s * 1.15;
+  const ty = o.tpos === 'top' ? y + s : o.tpos === 'mid' ? y + h / 2 + s * .35 : y + h;
+  if (o.tpos === 'mid') { const tw = ctx.measureText(txt).width; ctx.fillStyle = ground(); ctx.fillRect(x - 16 * u, ty - s * 1.02, tw + 32 * u, s * 1.35); }
+  ctx.fillStyle = tc('#FF48B0'); ctx.fillText(txt, x + s * .035, ty - s * .03); ctx.fillStyle = ink(); ctx.fillText(txt, x, ty);
+  if (o.tpos === 'top') return { x, y: y + lh + 30 * u, w, h: h - lh - 30 * u };
+  if (o.tpos === 'mid') return { x, y, w, h };
+  return { x, y, w, h: h - lh - 30 * u };
+}
+
+/* ---------- 模板 ---------- */
+const WALL = {
+  /* 包豪斯：格線上的圓、方、半圓、四分之一圓，實色與網點並用，加幾條粗黑線 */
+  bauhaus(ctx, W, H, u, sc, A) {
+    const P = palette(), r = rng(seedOf()), land = W > H, cols = land ? 4 : 3, rows = land ? 3 : 4, gw = A.w / cols, gh = Math.min(A.h / rows, gw * (land ? 1 : 1.15)), y0 = A.y + (A.h - gh * rows) / 2, cell = cellOf(u);
+    const shapes = ['circle', 'half', 'quarter', 'square', 'tri', 'ring', 'halfV', 'dotsq'];
+    let k = 0;
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+      const x = A.x + j * gw, y = y0 + i * gh, s = Math.min(gw, gh), cx = x + gw / 2, cy = y + gh / 2, c = P[k % P.length], sh = shapes[Math.floor(r() * shapes.length)], half = r() < .35; k++;
+      if (r() < .18) continue;
+      ctx.fillStyle = c; ctx.strokeStyle = c;
+      const fillOr = (path) => { if (half) dotsIn(ctx, path, x, y, gw, gh, c, cell, () => .9); else { ctx.beginPath(); path(); ctx.fill(); } };
+      const rot = Math.floor(r() * 4) * Math.PI / 2;
+      if (sh === 'circle') fillOr(() => ctx.arc(cx, cy, s * .42, 0, 6.2832));
+      if (sh === 'half') fillOr(() => { ctx.arc(cx, cy, s * .42, rot, rot + Math.PI); ctx.closePath(); });
+      if (sh === 'halfV') fillOr(() => { ctx.arc(cx, cy + s * .2, s * .42, Math.PI, 2 * Math.PI); ctx.closePath(); });
+      if (sh === 'quarter') { const qx = x + (rot % Math.PI ? gw : 0), qy = y + (rot >= Math.PI ? gh : 0); fillOr(() => { ctx.moveTo(qx, qy); ctx.arc(qx, qy, s * .88, rot, rot + Math.PI / 2); ctx.closePath(); }); }
+      if (sh === 'square') fillOr(() => ctx.rect(cx - s * .36, cy - s * .36, s * .72, s * .72));
+      if (sh === 'tri') fillOr(() => { ctx.moveTo(cx, cy - s * .4); ctx.lineTo(cx + s * .42, cy + s * .34); ctx.lineTo(cx - s * .42, cy + s * .34); ctx.closePath(); });
+      if (sh === 'ring') { ctx.lineWidth = s * .12; ctx.beginPath(); ctx.arc(cx, cy, s * .34, 0, 6.2832); ctx.stroke(); }
+      if (sh === 'dotsq') dots(ctx, x + gw * .1, y + gh * .1, gw * .8, gh * .8, c, cell, () => .85);
+    }
+    ctx.fillStyle = ink(); const lw = 10 * u;
+    ctx.fillRect(A.x, y0 + gh * Math.floor(rows / 2) - lw / 2, A.w * (.55 + r() * .4), lw); ctx.fillRect(A.x + gw * Math.floor(cols / 2) - lw / 2, y0 - 30 * u, lw, gh * rows * (.4 + r() * .5));
+  },
+  /* 孟菲斯：波浪線、三角、點點、鋸齒、彩屑，鋪滿整張 */
+  memphis(ctx, W, H, u, sc, A) {
+    const P = palette(), r = rng(seedOf() + 3), n = Math.round(W * H / (110000 * u * u)) + 18, cell = cellOf(u);
+    const avoid = (x, y) => x > A.x - 20 * u && x < A.x + A.w && y > A.y + A.h - 40 * u && y < A.y + A.h + 60 * u;
+    for (let i = 0; i < n; i++) {
+      const x = r() * W, y = r() * H, s = (40 + r() * 120) * u, c = P[i % P.length], kind = Math.floor(r() * 7), rot = r() * Math.PI; if (avoid(x, y)) continue;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = c; ctx.strokeStyle = c; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if (kind === 0) { ctx.lineWidth = s * .09; ctx.beginPath(); for (let t = 0; t <= 1.001; t += .05) ctx.lineTo(-s + t * 2 * s, Math.sin(t * Math.PI * 3) * s * .22); ctx.stroke(); }
+      if (kind === 1) { ctx.lineWidth = s * .07; ctx.beginPath(); ctx.moveTo(0, -s * .5); ctx.lineTo(s * .45, s * .35); ctx.lineTo(-s * .45, s * .35); ctx.closePath(); ctx.stroke(); }
+      if (kind === 2) { ctx.beginPath(); ctx.moveTo(0, -s * .45); ctx.lineTo(s * .4, s * .3); ctx.lineTo(-s * .4, s * .3); ctx.closePath(); ctx.fill(); }
+      if (kind === 3) { ctx.restore(); dotsIn(ctx, () => ctx.arc(x, y, s * .55, 0, 6.2832), x - s, y - s, 2 * s, 2 * s, c, cell * .9, () => .9); continue; }
+      if (kind === 4) { ctx.lineWidth = s * .08; ctx.beginPath(); for (let k = 0; k <= 6; k++) ctx.lineTo(-s * .8 + k * s * .27, k % 2 ? -s * .18 : s * .18); ctx.stroke(); }
+      if (kind === 5) { ctx.fillRect(-s * .5, -s * .09, s, s * .18); }
+      if (kind === 6) { ctx.beginPath(); ctx.arc(0, 0, s * .28, 0, 6.2832); ctx.fill(); ctx.lineWidth = s * .05; ctx.strokeStyle = ink(); ctx.beginPath(); ctx.arc(s * .08, s * .06, s * .28, 0, 6.2832); ctx.stroke(); }
+      ctx.restore();
+    }
+  },
+  /* 同心圓：每道色帶一圈，實色與網點交錯，圓心偏一邊 */
+  rings(ctx, W, H, u, sc, A) {
+    const S = wFlags().flatMap(f => stripesOf(f).c).slice(0, 14), land = W > H, cx = land ? A.x + A.w * .62 : A.x + A.w * .5, cy = land ? A.y + A.h * .5 : A.y + A.h * .42, R0 = Math.min(A.w, A.h) * (land ? .62 : .5), step = R0 / S.length, cell = cellOf(u);
+    S.forEach((c, i) => { const v = vis(c), ro = R0 - i * step, ri = ro - step + 2 * u, solid = i % 2 === 0;
+      const path = () => { ctx.arc(cx, cy, ro, 0, 6.2832); ctx.arc(cx, cy, Math.max(0, ri), 0, 6.2832, true); };
+      if (solid && v.k === 1) { ctx.fillStyle = v.c; ctx.beginPath(); path(); ctx.fill('evenodd'); } else dotsIn(ctx, path, cx - ro, cy - ro, 2 * ro, 2 * ro, v.c, cell, () => v.k * .95);
+    });
+    ctx.fillStyle = ink(); ctx.fillRect(A.x, cy - 2 * u, A.w * (land ? .42 : .3), 4 * u);
+  },
+  /* 斜帶：色帶以 30 度斜切畫面，網點由濃到淡 */
+  diagonal(ctx, W, H, u, sc, A) {
+    const S = wFlags().flatMap(f => stripesOf(f).c).slice(0, 16), cell = cellOf(u), ang = -30 * Math.PI / 180, L = Math.hypot(W, H), bw = L * .55 / S.length;
+    ctx.save(); ctx.translate(W / 2, H * .46); ctx.rotate(ang);
+    S.forEach((c, i) => { const v = vis(c), y = (i - S.length / 2) * bw; ctx.save(); ctx.beginPath(); ctx.rect(-L, y, 2 * L, bw - 3 * u); ctx.clip(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.scale(sc, sc);
+      if (i % 3 === 1) { ctx.restore(); ctx.save(); ctx.fillStyle = v.k < 1 ? color(v.c, .3) : v.c; ctx.fillRect(-L, y, 2 * L, bw - 3 * u); ctx.restore(); return; }
+      dots(ctx, 0, 0, W, H, v.c, cell, (xn) => v.k * (.25 + .75 * xn)); ctx.restore(); });
+    ctx.restore();
+  },
+  spectrum(ctx, W, H, u, sc, A) {
+    const o = WL(), fl = wFlags(), cell = cellOf(u), g = 22 * u, horiz = o.dir === 'h', R = A;
+    fl.forEach((f, k) => {
+      const S = stripesOf(f), n = fl.length;
+      const bx = horiz ? R.x + k * (R.w - g * (n - 1)) / n + k * g : R.x, by = horiz ? R.y : R.y + k * (R.h - g * (n - 1)) / n + k * g;
+      const bw = horiz ? (R.w - g * (n - 1)) / n : R.w, bh = horiz ? R.h : (R.h - g * (n - 1)) / n;
+      let p = 0;
+      S.c.forEach((c, i) => { const span = S.w[i] / S.tot, v = vis(c);
+        if (horiz) dots(ctx, bx, by + p * bh, bw, span * bh - 3 * u, v.c, cell, (xn, yn) => v.k * (.16 + .84 * Math.pow(Math.sin(Math.PI * yn), .7)));
+        else dots(ctx, bx + p * bw, by, span * bw - 3 * u, bh, v.c, cell, (xn) => v.k * (.16 + .84 * Math.pow(Math.sin(Math.PI * xn), .7)));
+        p += span; });
+    });
+  },
+  type(ctx, W, H, u, sc, A) {
+    const txt = wText() || 'PRIDE', cols = palette();
+    let s = (W > H ? 300 : 330) * u * TS[WL().tsize || 'm'], lines;
+    for (let i = 0; i < 40; i++) { lines = wrapLines(ctx, txt, A.w, s); ctx.font = FONT(s); if (lines.length * s * .98 <= A.h && lines.every(l => ctx.measureText(l).width <= A.w)) break; s *= .93; }
+    const total = lines.length * s * .98, y0 = WL().tpos === 'top' ? A.y : WL().tpos === 'mid' ? A.y + (A.h - total) / 2 : A.y + A.h - total;
+    lines.forEach((l, i) => { const [lc, lx] = mk(W, H, sc); lx.textBaseline = 'top'; lx.font = FONT(s); lx.fillText(l, A.x, y0 + i * s * .98); maskDots(ctx, lc, sc, cols[i % cols.length], Math.max(4 * u, s * .045 * CELL[WL().cell || 'm']), () => .95, W, H); });
+  },
+  swatch(ctx, W, H, u, sc, A) {
+    const fl = wFlags().slice(0, 8), items = fl.flatMap(f => flagCols(f).map(c => ({ c, f }))), n = items.length, land = W > H;
+    const colsN = land ? Math.min(10, Math.max(4, Math.ceil(n / 3))) : (n > 16 ? 5 : n > 9 ? 4 : 3), g = 14 * u, cw = (A.w - g * (colsN - 1)) / colsN, rows = Math.ceil(n / colsN), ch = Math.min(cw * 1.4, (A.h - g * (rows - 1)) / rows);
+    items.forEach((it, i) => {
+      const x = A.x + (i % colsN) * (cw + g), y = A.y + Math.floor(i / colsN) * (ch + g), cc = tc(it.c), low = contrast(cc, ground()) < 1.35;
+      ctx.fillStyle = cc; ctx.fillRect(x, y, cw, ch * .5); if (low) { ctx.strokeStyle = ink(); ctx.lineWidth = u; ctx.strokeRect(x, y, cw, ch * .5); }
+      [1, .66, .38, .16].forEach((k, j) => { const v = low ? { c: ink(), k: .3 * k } : { c: cc, k }; dots(ctx, x + j * cw / 4, y + ch * .5 + 6 * u, cw / 4 - 2 * u, ch * .22, v.c, Math.max(3 * u, cellOf(u) * .6), () => v.k); });
+      ctx.fillStyle = ink(); ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.font = MONO(Math.round(Math.min(15 * u, cw / 9))); ctx.fillText(it.c.toUpperCase(), x, y + ch * .78);
+      ctx.font = MONO(Math.round(Math.min(11 * u, cw / 12))); ctx.fillText(nameOf(it.f).slice(0, 18), x, y + ch * .78 + 20 * u);
+    });
+  },
+  grid(ctx, W, H, u, sc, A) {
+    const G = state.guide || {}, kl = G.kl, land = W > H, rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G'], heads = ['PAST', 'PRESENT', 'IDEAL'];
+    const notes = ['KLEIN SEXUAL ORIENTATION GRID (KLEIN 1978)', '1 OTHER SEX ONLY  ·  4 BOTH EQUALLY  ·  7 SAME SEX ONLY']; if (G.kin != null) notes.push('KINSEY SCALE: ' + G.kin);
+    const gh = land ? A.h : A.h - notes.length * 26 * u - 30 * u, lw = A.w * (land ? .12 : .16), gw = (land ? A.w * .56 : A.w) - lw, cw = gw / 3, chh = (gh - 40 * u) / 7, cell = cellOf(u) * 1.1;
+    ctx.fillStyle = ink(); ctx.font = MONO(Math.round(14 * u)); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center'; heads.forEach((h, j) => ctx.fillText(h, A.x + lw + j * cw + cw / 2, A.y + 24 * u));
+    rows.forEach((r, i) => {
+      const y = A.y + 40 * u + i * chh; ctx.textAlign = 'left'; ctx.fillStyle = ink(); ctx.font = FONT(Math.round(Math.min(chh * .5, 44 * u))); ctx.fillText(r, A.x, y + chh * .65);
+      for (let j = 0; j < 3; j++) {
+        const v = kl && kl[i] ? kl[i][j] : null, x = A.x + lw + j * cw; ctx.strokeStyle = color(ink(), .35); ctx.lineWidth = 1.2 * u; ctx.strokeRect(x + 3 * u, y + 3 * u, cw - 6 * u, chh - 6 * u);
+        if (v) { const d = v - 4; if (d) dots(ctx, x + 6 * u, y + 6 * u, cw - 12 * u, chh - 12 * u, tc(d < 0 ? '#3255A4' : '#FF48B0'), cell, () => Math.abs(d) / 3); ctx.fillStyle = ground(); const bw = 42 * u; ctx.fillRect(x + cw / 2 - bw / 2, y + chh / 2 - bw / 2, bw, bw); ctx.fillStyle = ink(); ctx.textAlign = 'center'; ctx.font = FONT(Math.round(24 * u)); ctx.fillText(v, x + cw / 2, y + chh / 2 + 9 * u); }
+      }
+    });
+    ctx.textAlign = 'left'; ctx.fillStyle = ink(); ctx.font = MONO(Math.round(13 * u));
+    const nx = land ? A.x + lw + gw + 50 * u : A.x, ny = land ? A.y + 60 * u : A.y + gh + 30 * u; notes.forEach((t2, i) => ctx.fillText(t2, nx, ny + i * 26 * u));
+  },
+};
+const FULL = ['memphis', 'diagonal']; // 這兩個模板鋪滿整張，標語另外壓在上面
+function drawWp(ctx, W, H, sc, opt = {}) {
+  const u = Math.min(W, H) / 1000, o = WL(), st = o.style === 'grid' && !(state.guide && state.guide.kl) ? 'bauhaus' : o.style, S = safeBox(W, H);
+  ctx.fillStyle = ground(); ctx.fillRect(0, 0, W, H);
+  if (FULL.includes(st)) { WALL[st](ctx, W, H, u, sc, S); textAndCaption(ctx, S, u); }
+  else if (o.tpos === 'mid' && st !== 'type') { WALL[st](ctx, W, H, u, sc, S); textAndCaption(ctx, S, u); }
+  else { const A = textAndCaption(ctx, S, u, st === 'type'); WALL[st](ctx, W, H, u, sc, st === 'type' ? S : A); }
+  if (opt.guides && o.safe) { ctx.save(); ctx.strokeStyle = '#FF48B0'; ctx.lineWidth = 2 * u; ctx.setLineDash([12 * u, 8 * u]); ctx.strokeRect(S.x, S.y, S.w, S.h); ctx.restore(); }
+}
+
+/* ---------- 介面 ---------- */
+function buildModes() { $('#modes').innerHTML = t('modes').map(([id, n, c]) => `<button class="mode${state.mode === id ? ' on' : ''}" type="button" data-mode="${id}" aria-pressed="${state.mode === id}">${esc(n)}<small>${c}</small></button>`).join(''); }
+$('#modes').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
+function setMode(m) { state.mode = m; buildModes(); const av = m === 'avatar'; $('#avApp').hidden = !av; $('#wpApp').hidden = av; if (av) update(); else { buildWp(); wpUpdate(); } save(); }
+const $$w = s => [...document.querySelectorAll('#wpApp ' + s)];
+function buildWp() {
+  $('#wSteps').innerHTML = t('wSteps').map((s, i) => `<button class="step${i === wstep ? ' on' : ''}${i < wstep ? ' done' : ''}" type="button" data-ws="${i}"><span class="n">0${i + 1}</span><b>${esc(s)}</b></button>`).join('');
+  $$w('[data-wp]').forEach(p => p.classList.toggle('on', +p.dataset.wp === wstep));
+  $('#wGuide').hidden = !state.guide; $('#wGuide').innerHTML = `<span>${esc(t('guideNote'))}</span>`;
+  document.querySelectorAll('#wpApp [data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.textContent = v; });
+  $('#wBack').disabled = wstep === 0; setBtn($('#wNext'), wstep === 4 ? t('download') : t('next'), wstep === 4 ? 'PNG' : '0' + (wstep + 2));
+  [buildSize, buildTpl, buildPick, buildStyle, buildDone][wstep]();
+}
+$('#wSteps').addEventListener('click', e => { const b = e.target.closest('[data-ws]'); if (b) { wstep = +b.dataset.ws; buildWp(); wpUpdate(); } });
+$('#wBack').addEventListener('click', () => { wstep = Math.max(0, wstep - 1); buildWp(); wpUpdate(); });
+$('#wNext').addEventListener('click', () => { if (wstep === 4) return wpExport(); wstep++; buildWp(); wpUpdate(); $('#wpApp .panel').scrollIntoView({ block: 'nearest' }); });
+const ch = () => { wpUpdate(); save(); };
+function buildSize() {
+  const o = WL(), d = detected(); $('#wcw').value = o.cw; $('#wch').value = o.ch; $('#wSafe').checked = !!o.safe;
+  $('#wDetBtn').hidden = !d; if (d) $('#wDetBtn').textContent = t('useDet')(d[0], d[1]);
+}
+$('#wcw').addEventListener('input', e => { WL().cw = +e.target.value; ch(); }); $('#wch').addEventListener('input', e => { WL().ch = +e.target.value; ch(); });
+$('#wDetBtn').addEventListener('click', () => { const d = detected(); if (!d) return; WL().cw = d[0]; WL().ch = d[1]; buildSize(); ch(); });
+$('#wSwap').addEventListener('click', () => { const o = WL();[o.cw, o.ch] = [o.ch, o.cw]; buildSize(); ch(); });
+$('#wSafe').addEventListener('change', e => { WL().safe = e.target.checked; ch(); });
+function thumb(id, pw) {
+  const [W, H] = wsize(), k = Math.min(pw / W, pw / H) * 1.5, cv = document.createElement('canvas'); cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+  requestAnimationFrame(() => { const s0 = WL().style; WL().style = id; const c = cv.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); drawWp(c, W, H, k); WL().style = s0; }); return cv;
+}
+function buildTpl() {
+  const o = WL(), list = WP_STYLES.filter(s => s !== 'grid' || (state.guide && state.guide.kl)), names = t('WST'), box = $('#wStyles'); box.innerHTML = '';
+  list.forEach(id => { const b = document.createElement('button'); b.type = 'button'; b.className = 'look' + (id === o.style ? ' on' : ''); b.appendChild(thumb(id, 120)); b.insertAdjacentHTML('beforeend', `<b>${esc(names[id][0])}</b><small>${esc(names[id][1])}</small>`);
+    b.addEventListener('click', () => { o.style = id; box.querySelectorAll('.look').forEach(x => x.classList.toggle('on', x === b)); ch(); }); box.appendChild(b); });
+  $('#wText').value = o.text || ''; $('#wTextOn').checked = !!o.textOn; buildSloList();
+}
+function buildSloList() {
+  const cats = SLOGANS.filter(g => LANG === 'zh' || g.id !== 'zh');
+  $('#wSloCats').innerHTML = cats.map(g => `<button type="button" class="chip${wSloCat === g.id ? ' on' : ''}" data-wsc="${g.id}">${esc(L2(g))}</button>`).join('');
+  const g = cats.find(x => x.id === wSloCat) || cats[0];
+  $('#wSloList').innerHTML = g.items.map(x => `<button type="button" class="chip${x === WL().text ? ' on' : ''}" data-slo="${esc(x)}">${esc(x)}</button>`).join('');
+}
+$('#wSloCats').addEventListener('click', e => { const b = e.target.closest('[data-wsc]'); if (b) { wSloCat = b.dataset.wsc; buildSloList(); } });
+$('#wText').addEventListener('input', e => { WL().text = e.target.value; ch(); });
+$('#wTextOn').addEventListener('change', e => { WL().textOn = e.target.checked; ch(); });
+function buildPick() {
+  const o = WL();
+  $('#wSel').innerHTML = o.flags.length ? o.flags.map((id, i) => { const f = getFlag(id); return `<span class="wflag">${flagThumb(f)}<span>${esc(L2(f))}</span><button type="button" data-mv="${i}:-1" aria-label="${esc(t('up'))}" ${i ? '' : 'disabled'}>←</button><button type="button" data-mv="${i}:1" aria-label="${esc(t('down'))}" ${i < o.flags.length - 1 ? '' : 'disabled'}>→</button><button type="button" data-rmf="${i}" aria-label="${esc(t('rm'))}">×</button></span>`; }).join('') : `<span class="note">${esc(t('none'))}</span>`;
+  $('#wSelN').textContent = `${o.flags.length} / 8`;
+  $('#wCats').innerHTML = [['all', t('all'), t('all')], ...GROUPS].map(([id, zh, en]) => `<button type="button" class="chip${wCat === id ? ' on' : ''}" data-wc="${id}">${LANG === 'zh' ? zh : en}</button>`).join('');
+  const q = $('#wSearch').value.trim().toLowerCase(), list = FLAGS.filter(f => (wCat === 'all' || inG(f, wCat)) && (!q || f.zh.toLowerCase().includes(q) || f.en.toLowerCase().includes(q) || f.id.includes(q)));
+  $('#wGrid').innerHTML = list.map(f => { const i = o.flags.indexOf(f.id); return `<button type="button" class="fcard${i >= 0 ? ' on' : ''}" data-wf="${f.id}">${flagThumb(f)}<span>${i >= 0 ? `<b class="ord">${i + 1}</b> ` : ''}${esc(L2(f))}<small>${esc(LANG === 'zh' ? f.en : f.zh)}</small></span></button>`; }).join('');
+}
+$('#wpApp').addEventListener('click', e => {
+  const c = e.target.closest('[data-wc]'); if (c) { wCat = c.dataset.wc; buildPick(); return; }
+  const f = e.target.closest('[data-wf]'); if (f) { const o = WL(), i = o.flags.indexOf(f.dataset.wf); if (i >= 0) o.flags.splice(i, 1); else if (o.flags.length < 8) o.flags.push(f.dataset.wf); else toast(t('maxFlags'), true); buildPick(); ch(); return; }
+  const mv = e.target.closest('[data-mv]'); if (mv) { const [i, d] = mv.dataset.mv.split(':').map(Number), a = WL().flags;[a[i], a[i + d]] = [a[i + d], a[i]]; buildPick(); ch(); return; }
+  const r = e.target.closest('[data-rmf]'); if (r) { WL().flags.splice(+r.dataset.rmf, 1); buildPick(); ch(); return; }
+  const s = e.target.closest('[data-slo]'); if (s) { WL().text = s.dataset.slo; WL().textOn = true; $('#wText').value = WL().text; $('#wTextOn').checked = true; buildSloList(); ch(); return; }
+  const op = e.target.closest('[data-opt]'); if (op) { const [k, v] = op.dataset.opt.split('='); WL()[k] = k === 'ang' ? +v : v; op.parentElement.querySelectorAll('[data-opt]').forEach(x => x.classList.toggle('on', x === op)); if (k === 'ground') buildStyle(); ch(); }
+});
+$('#wSearch').addEventListener('input', buildPick);
+/* 風格與細節：每一列都是可以直接點的小圖示 */
+const ico = {
+  dot: n => `<svg viewBox="0 0 40 24" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => [0, 1, 2].map(j => `<circle cx="${6 + i * 7}" cy="${5 + j * 7}" r="${n}" fill="currentColor"/>`).join('')).join('')}</svg>`,
+  ang: a => `<svg viewBox="0 0 40 24" aria-hidden="true"><g transform="rotate(${a} 20 12)">${[-12, -6, 0, 6, 12].map(o => `<line x1="${20 + o}" y1="-6" x2="${20 + o}" y2="30" stroke="currentColor" stroke-width="1.6"/>`).join('')}</g></svg>`,
+  dir: d => `<svg viewBox="0 0 40 24" aria-hidden="true">${[0, 1, 2, 3].map(i => d === 'h' ? `<rect x="4" y="${3 + i * 5}" width="32" height="3.4" fill="currentColor"/>` : `<rect x="${6 + i * 8}" y="2" width="5" height="20" fill="currentColor"/>`).join('')}</svg>`,
+  pos: p => `<svg viewBox="0 0 40 24" aria-hidden="true"><rect x="8" y="1" width="24" height="22" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="11" y="${p === 'top' ? 4 : p === 'mid' ? 10 : 16}" width="18" height="4" fill="currentColor"/></svg>`,
+  sz: z => `<svg viewBox="0 0 40 24" aria-hidden="true"><text x="20" y="18" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="${{ s: 10, m: 15, l: 21 }[z]}" fill="currentColor">Aa</text></svg>`,
+};
+function row(label, key, items) { return `<div class="group"><div class="label"><span>${esc(label)}</span></div><div class="segctl opt">${items.map(([v, lab, ic]) => `<button type="button" data-opt="${key}=${v}" class="${String(WL()[key]) === String(v) ? 'on' : ''}">${ic || ''}<span>${esc(lab)}</span></button>`).join('')}</div></div>`; }
+function buildStyle() {
+  const o = WL(), st = o.style, flagC = [...new Set(wFlags().flatMap(f => f.c))].slice(0, 6);
+  const groundRow = `<div class="group"><div class="label"><span>${esc(t('gGround'))}</span></div><div class="segctl opt swatches"><button type="button" data-opt="ground=paper" class="${o.ground === 'paper' ? 'on' : ''}"><i style="background:${PAPER}"></i><span>${esc(t('gPaper'))}</span></button><button type="button" data-opt="ground=ink" class="${o.ground === 'ink' ? 'on' : ''}"><i style="background:${NIGHT}"></i><span>${esc(t('gInk'))}</span></button>${flagC.map(c => `<button type="button" data-opt="ground=${c}" class="${o.ground === c ? 'on' : ''}" aria-label="${c}"><i style="background:${tc(c)}"></i></button>`).join('')}</div></div>`;
+  $('#wStyleBox').innerHTML = groundRow
+    + (st !== 'swatch' ? row(t('gCell'), 'cell', [['s', t('cS'), ico.dot(1.2)], ['m', t('cM'), ico.dot(2)], ['l', t('cL'), ico.dot(2.9)]]) : '')
+    + (['spectrum', 'type', 'rings', 'diagonal', 'bauhaus', 'memphis', 'grid'].includes(st) ? row(t('gAng'), 'ang', [[0, '0°', ico.ang(0)], [15, '15°', ico.ang(15)], [45, '45°', ico.ang(45)], [75, '75°', ico.ang(75)]]) : '')
+    + (st === 'spectrum' ? row(t('gDir'), 'dir', [['h', t('dH'), ico.dir('h')], ['v', t('dV'), ico.dir('v')]]) : '')
+    + row(t('gTextPos'), 'tpos', [['top', t('tTop'), ico.pos('top')], ['mid', t('tMid'), ico.pos('mid')], ['bot', t('tBot'), ico.pos('bot')]])
+    + row(t('gTextSize'), 'tsize', [['s', t('zS'), ico.sz('s')], ['m', t('zM'), ico.sz('m')], ['l', t('zL'), ico.sz('l')]])
+    + `<div class="toggles" style="margin-top:22px"><label class="tg"><span>${esc(t('capL'))}</span><input type="checkbox" class="switch" id="wCap" role="switch" ${o.caption ? 'checked' : ''}></label></div>`;
+  $('#wCap').addEventListener('change', e => { WL().caption = e.target.checked; ch(); });
+}
+function buildDone() { const nc = wFlags().some(f => f.id === 'progress' || f.id === 'progress-intersex'); $('#wNC').hidden = !nc; $('#wNC').textContent = t('wNC'); $('#wDl').innerHTML = `<span>${esc(t('wDl'))}</span><span class="ar"></span>`; }
+let wpRaf = 0;
+function wpUpdate() {
+  cancelAnimationFrame(wpRaf);
+  wpRaf = requestAnimationFrame(() => {
+    const [W, H] = wsize(), box = $('#wpBox'), avW = Math.max(200, box.parentElement.clientWidth - 8), avH = Math.max(320, Math.min(innerHeight - 260, 760));
+    const css = Math.min(avW / W, avH / H), dpr = Math.min(2, devicePixelRatio || 1), k = css * dpr, cv = $('#wpCv');
+    cv.width = Math.round(W * k); cv.height = Math.round(H * k); cv.style.width = Math.round(W * css) + 'px'; cv.style.height = Math.round(H * css) + 'px';
+    const c = cv.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H); drawWp(c, W, H, k, { guides: true });
+    const o = WL(), st = t('WST')[o.style] || t('WST').bauhaus;
+    $('#wMeta').textContent = st[0]; $('#wSub').textContent = `${W} × ${H} PX`;
+    $('#wcTL').innerHTML = `MODE: WALLPAPER<br>FLAGS: ${String(wFlags().length).padStart(2, '0')}`; $('#wcTR').innerHTML = `TEMPLATE: ${o.style.toUpperCase()}<br>LOOK: ${LOOK[state.look].en.toUpperCase()}`;
+    $('#wcBL').innerHTML = `SAFE_AREA: ${o.safe ? 'SHOWN' : 'HIDDEN'}<br>PROCESSING: LOCAL`; $('#wcBR').innerHTML = `OUTPUT: ${W} × ${H} PX<br>FORMAT: PNG`;
+  });
+}
+addEventListener('resize', () => { if (state.mode !== 'avatar') wpUpdate(); });
+async function wpExport() {
+  try { const [W, H] = wsize(), cv = document.createElement('canvas'); cv.width = W; cv.height = H; drawWp(cv.getContext('2d'), W, H, 1);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png')); showResult(blob, `pride-wallpaper-${W}x${H}-${stamp()}.png`, true);
+  } catch (e) { console.error(e); toast(t('failed'), true); }
+}
+$('#wDl').addEventListener('click', wpExport); $('#wQuick').addEventListener('click', wpExport);
+
+/* 頁尾網點（顏色跟著亮暗模式） */
+function footHT() {
+  const f = document.querySelector('footer'), cv = f.querySelector('.ht'); if (!cv) return; const dpr = Math.min(2, devicePixelRatio || 1), w = f.clientWidth, h = f.clientHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  dots(c, 0, 0, w, h, getComputedStyle(document.documentElement).getPropertyValue('--blue').trim() || '#3255A4', 5, (x, y) => Math.max(0, 1 - y * h / 110) * .7 + Math.max(0, (y - .55) * 1.6) * .5, 45);
+}
+addEventListener('resize', () => { clearTimeout(footHT._t); footHT._t = setTimeout(footHT, 200); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { footHT(); update(); if (state.mode !== 'avatar') buildWp(); });
 
 /* ---------- 啟動 ---------- */
 (() => {

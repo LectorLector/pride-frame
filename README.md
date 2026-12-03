@@ -10,6 +10,13 @@ A single-page tool for making a Pride avatar frame: pick a layout, fill each slo
 - Bilingual interface (follows the browser language; switch in the top bar)
 - Everything runs in the page: photos are never uploaded, nothing is tracked
 - One self-contained file: `index.html`
+- Two modes: avatar frame and wallpaper, sharing flags and slogan data
+- Risograph look shared with the Queer Theory guide: regular halftone screens, misregistration only on solid type
+- Can be opened with a preset from the guide's workshop (state in the `#` of the link; nothing is sent to a server)
+
+### 桌布
+
+桌布有自己的五步流程：尺寸（自訂寬高，預設為偵測到的螢幕尺寸，並標出安全範圍）→ 模板與標語 → 旗幟（1 到 8 面）→ 風格與細節（底色、網點、角度、方向、標語位置與大小，全部點選）→ 完成。模板有包豪斯構成、孟菲斯、同心圓、斜帶、網點光譜、字標、色票（從《酷兒理論導覽》帶入結果時多一種「我的方格」）。介面亮暗跟著系統設定。
 
 ## Licences and credits
 
