@@ -4,7 +4,7 @@ A single-page tool for making a Pride avatar frame: pick a layout, fill each slo
 
 選一個版型，替每一格挑旗幟與標語，套用配色風格，放上照片後下載你的驕傲頭像；頭像框可選圓形、圓角方形或方形。收錄無性戀光譜、無浪漫光譜、關係結構（多重伴侶、開放式關係、酷兒柏拉圖）等旗幟，也可以上傳自己的旗。
 
-- 115 flags — including ace-spectrum, aro-spectrum and relationship-structure flags (polyamory, open relationships, queerplatonic) and many micro-labels
+- 119 flags — including ace-spectrum, aro-spectrum and relationship-structure flags (polyamory, open relationships, queerplatonic) and many micro-labels
 - Upload your own flag: its stripes are read from the image automatically and can be edited; or build one from colours
 - 112 slogans (English, Traditional Chinese, Taiwan Pride themes, solidarity), 13 layouts, 8 looks
 - Bilingual interface (follows the browser language; switch in the top bar)

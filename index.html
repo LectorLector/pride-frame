@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F1F0EC" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1A1828" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="驕傲頭像框產生器｜Pride avatar frame maker">
-<meta property="og:description" content="115 面驕傲旗、13 種版型，照片只在你的瀏覽器裡處理。115 Pride flags, 13 layouts; your photo never leaves the page.">
+<meta property="og:description" content="119 面驕傲旗、13 種版型，照片只在你的瀏覽器裡處理。119 Pride flags, 13 layouts; your photo never leaves the page.">
 <meta property="og:url" content="https://lectorlector.github.io/pride-frame/">
 <meta property="og:image" content="https://lectorlector.github.io/pride-frame/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -755,7 +755,7 @@ const I18N = {
     cbStripes: '色條（由上到下）', cbAdd: '加一條色條', cbName: '旗幟名稱', cbDefault: '我的旗', cbUse: '使用這面旗', cbSave: '儲存並使用', cbDel: '刪除這面旗', cbRead: '已讀出 {n} 條色條', cbBad: '讀不到這張圖片',
     slots: n => `${n} 格`, copied: '設定連結已複製', applied: '已套用', resultTitle: '你的頭像', resultWall: '你的桌布', save: '儲存圖片', close: '關閉', failed: '匯出失敗，請再試一次',
     noPhotoYet: '還沒放照片，先輸出只有框的版本', emptyTitle: '還有格子沒選旗', emptyBody: '還有 {n} 格沒選旗，直接下載的話這些格子會是灰色。', emptyFill: '自動填滿', emptyGo: '仍要下載', pos: { top: '上方', right: '右側', bottom: '下方', left: '左側', ring: '整圈', base: '底圈', bTop: '上方斜帶', bBottom: '下方斜帶', tTop: '上方文字', tBottom: '下方文字', n: i => `第 ${i} 格` },
-    aboutBody: ['旗幟色碼依各旗幟介紹頁與開源配色資料交叉比對；無性戀／無浪漫光譜、關係結構與其他微標籤的旗幟主要依 Vexyl Flags（逐面註明設計者與出處）與 hyfetch 的資料。不少微標籤有好幾個版本，這裡各收一到兩個較常見的。', '自訂旗幟只存在你的瀏覽器裡；分享連結只會帶色條，不會帶圖片。', '進步驕傲旗由 Daniel Quasar 設計（2018），採 CC BY-NC-SA 4.0 授權，限非商業使用；雙性人共融版由 Valentino Vecchietti 設計（2021）。身心障礙驕傲旗由 Ann Magill 設計，已釋出為公眾領域。', '台灣同志遊行歷屆主題取自主辦單位公布的年度主題。', '本頁不蒐集任何資料，照片只在頁面中處理。'],
+    aboutBody: ['旗幟色碼依各旗幟介紹頁與開源配色資料交叉比對；無性戀／無浪漫光譜、關係結構與其他微標籤的旗幟主要依 Vexyl Flags（逐面註明設計者與出處）與 hyfetch 的資料；Bellusromantic 旗依 LGBTQIA+ Wiki 收錄的版本取色。不少微標籤有好幾個版本，這裡各收一到兩個較常見的。', '自訂旗幟只存在你的瀏覽器裡；分享連結只會帶色條，不會帶圖片。', '進步驕傲旗由 Daniel Quasar 設計（2018），採 CC BY-NC-SA 4.0 授權，限非商業使用；雙性人共融版由 Valentino Vecchietti 設計（2021）。身心障礙驕傲旗由 Ann Magill 設計，已釋出為公眾領域。', '台灣同志遊行歷屆主題取自主辦單位公布的年度主題。', '本頁不蒐集任何資料，照片只在頁面中處理。'],
   },
   en: {
     title: 'Pride Frame', download: 'Download', steps: ['Layout', 'Flags & slogans', 'Style', 'Photo', 'Done'],
@@ -781,7 +781,7 @@ const I18N = {
     cbStripes: 'Stripes (top to bottom)', cbAdd: 'Add a stripe', cbName: 'Flag name', cbDefault: 'My flag', cbUse: 'Use this flag', cbSave: 'Save and use', cbDel: 'Delete this flag', cbRead: 'Found {n} stripes', cbBad: "Couldn't read that image",
     slots: n => `${n} slot${n > 1 ? 's' : ''}`, copied: 'Settings link copied', applied: 'Applied', resultTitle: 'Your avatar', resultWall: 'Your wallpaper', save: 'Save image', close: 'Close', failed: 'Export failed — please try again',
     noPhotoYet: 'No photo yet — exporting the frame only', emptyTitle: 'Some slots have no flag', emptyBody: '{n} slot(s) have no flag yet and will come out grey.', emptyFill: 'Fill them for me', emptyGo: 'Download anyway', pos: { top: 'Top', right: 'Right', bottom: 'Bottom', left: 'Left', ring: 'Whole ring', base: 'Base ring', bTop: 'Upper band', bBottom: 'Lower band', tTop: 'Top text', tBottom: 'Bottom text', n: i => `Slot ${i}` },
-    aboutBody: ['Flag colours were cross-checked against flag guides and open colour datasets. Ace/aro-spectrum, relationship and other micro-label flags mostly follow Vexyl Flags (which records each designer and source) and hyfetch. Many micro-labels have several versions; one or two common ones are included here.', 'Custom flags stay in your browser; a settings link carries their stripes but not the image.', 'The Progress Pride flag is by Daniel Quasar (2018), licensed CC BY-NC-SA 4.0 for non-commercial use; the intersex-inclusive version is by Valentino Vecchietti (2021). The Disability Pride flag by Ann Magill is in the public domain.', 'Taiwan Pride themes are the annual themes announced by the organisers.', 'This page collects no data; your photo is processed only within the page.'],
+    aboutBody: ['Flag colours were cross-checked against flag guides and open colour datasets. Ace/aro-spectrum, relationship and other micro-label flags mostly follow Vexyl Flags (which records each designer and source) and hyfetch; the bellusromantic flag is sampled from the version on the LGBTQIA+ Wiki. Many micro-labels have several versions; one or two common ones are included here.', 'Custom flags stay in your browser; a settings link carries their stripes but not the image.', 'The Progress Pride flag is by Daniel Quasar (2018), licensed CC BY-NC-SA 4.0 for non-commercial use; the intersex-inclusive version is by Valentino Vecchietti (2021). The Disability Pride flag by Ann Magill is in the public domain.', 'Taiwan Pride themes are the annual themes announced by the organisers.', 'This page collects no data; your photo is processed only within the page.'],
   },
 };
 let LANG = (() => { try { const s = localStorage.getItem('prideFrame.lang'); if (s) return s; } catch (e) { } return (navigator.languages || [navigator.language || 'en']).some(l => /^zh/i.test(l)) ? 'zh' : 'en'; })();
@@ -940,6 +940,7 @@ const FLAGS = [
   { id: 'quoiromantic', g: 'aro', zh: '疑浪漫（Quoi）', en: 'Quoiromantic', c: ['#000000', '#FFFFFF', '#97DE30', '#4DCFE4'] },
   { id: 'alloaro', g: 'aro', zh: '有性的無浪漫（Alloaro）', en: 'Alloaro', c: ['#3DA542', '#A8D379', '#FFFFFF', '#FAE34B', '#E8BA00'] },
   { id: 'recipromantic', g: 'aro', zh: '互向浪漫（Recipro）', en: 'Recipromantic', c: ['#E84771', '#EFB2DB', '#ADF6B1', '#FFFFFF', '#000000'] },
+  { id: 'bellusromantic', g: 'aro', zh: '喜浪漫舉動（Bellus）', en: 'Bellusromantic', c: ['#9E5AAF', '#D38DE3', '#E8B5F7', '#F9E0FE', '#FFFFFF', '#FED8F1', '#FCC3E4', '#F7A9D9', '#E685C2'] },
   { id: 'polyam', g: 'relation', zh: '多重伴侶', en: 'Polyamory (2022)', c: ['#009FE3', '#E50051', '#340C46'], decor: 'polyam' },
   { id: 'polyam-pi', g: 'relation', zh: '多重伴侶（π 舊版）', en: 'Polyamory (π, 1995)', c: ['#0000FF', '#FF0000', '#000000'], decor: 'pi' },
   { id: 'open', g: 'relation', zh: '開放式關係', en: 'Open relationship', c: ['#71EF71', '#C3C3C3', '#FFBC51'], decor: 'openheart', decorColor: '#FF2067' },
