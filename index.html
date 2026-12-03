@@ -315,6 +315,7 @@ footer .wm{position:absolute;left:max(4vw,16px);bottom:-.17em;font-size:clamp(15
   footer{height:220px}
 }
 #miniPrev{display:none}
+@media (max-width:900px){.panel{padding-bottom:124px}}
 @media (max-width:900px){#miniPrev{display:block;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:96px;height:96px;padding:0;border:2px solid var(--dk,#222);border-radius:50%;background:var(--lt,#f2efe9);box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:60;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .2s,transform .2s,border-radius .3s;overflow:hidden}#miniPrev.on{opacity:1;transform:none;pointer-events:auto}#miniPrev.sh-rounded{border-radius:24%}#miniPrev.sh-square{border-radius:6%}#miniPrev svg{width:100%;height:100%;display:block}body:has(.sheet-wrap.on) #miniPrev{display:none}}
 @media (max-width:480px){ .corner{font-size:9.5px} .op{grid-template-columns:minmax(0,1fr)} .op .m{text-align:left} .sheet-foot .btn.primary{min-width:0} }
 @media (max-width:600px){.hidem{display:none}}
@@ -744,7 +745,7 @@ const I18N = {
     addFlag: '上傳或自訂旗幟', customTag: '自訂', edit: '編輯', cbBack: '返回旗幟列表', cbUpload: '上傳旗幟圖片', cbUpload2: '換一張圖片', cbUseImg: '旗面用原圖',
     cbStripes: '色條（由上到下）', cbAdd: '加一條色條', cbName: '旗幟名稱', cbDefault: '我的旗', cbUse: '使用這面旗', cbSave: '儲存並使用', cbDel: '刪除這面旗', cbRead: '已讀出 {n} 條色條', cbBad: '讀不到這張圖片',
     slots: n => `${n} 格`, copied: '設定連結已複製', applied: '已套用', resultTitle: '你的頭像', resultWall: '你的桌布', save: '儲存圖片', close: '關閉', failed: '匯出失敗，請再試一次',
-    noPhotoYet: '還沒放照片，先輸出只有框的版本', pos: { top: '上方', right: '右側', bottom: '下方', left: '左側', ring: '整圈', base: '底圈', bTop: '上方斜帶', bBottom: '下方斜帶', tTop: '上方文字', tBottom: '下方文字', n: i => `第 ${i} 格` },
+    noPhotoYet: '還沒放照片，先輸出只有框的版本', emptyTitle: '還有格子沒選旗', emptyBody: '還有 {n} 格沒選旗，直接下載的話這些格子會是灰色。', emptyFill: '自動填滿', emptyGo: '仍要下載', pos: { top: '上方', right: '右側', bottom: '下方', left: '左側', ring: '整圈', base: '底圈', bTop: '上方斜帶', bBottom: '下方斜帶', tTop: '上方文字', tBottom: '下方文字', n: i => `第 ${i} 格` },
     aboutBody: ['旗幟色碼依各旗幟介紹頁與開源配色資料交叉比對；無性戀／無浪漫光譜、關係結構與其他微標籤的旗幟主要依 Vexyl Flags（逐面註明設計者與出處）與 hyfetch 的資料。不少微標籤有好幾個版本，這裡各收一到兩個較常見的。', '自訂旗幟只存在你的瀏覽器裡；分享連結只會帶色條，不會帶圖片。', '進步驕傲旗由 Daniel Quasar 設計（2018），採 CC BY-NC-SA 4.0 授權，限非商業使用；雙性人共融版由 Valentino Vecchietti 設計（2021）。身心障礙驕傲旗由 Ann Magill 設計，已釋出為公眾領域。', '台灣同志遊行歷屆主題取自主辦單位公布的年度主題。', '本頁不蒐集任何資料，照片只在頁面中處理。'],
   },
   en: {
@@ -770,7 +771,7 @@ const I18N = {
     addFlag: 'Upload or make a flag', customTag: 'Custom', edit: 'Edit', cbBack: 'Back to flags', cbUpload: 'Upload a flag image', cbUpload2: 'Use another image', cbUseImg: 'Use the image for Flag pattern',
     cbStripes: 'Stripes (top to bottom)', cbAdd: 'Add a stripe', cbName: 'Flag name', cbDefault: 'My flag', cbUse: 'Use this flag', cbSave: 'Save and use', cbDel: 'Delete this flag', cbRead: 'Found {n} stripes', cbBad: "Couldn't read that image",
     slots: n => `${n} slot${n > 1 ? 's' : ''}`, copied: 'Settings link copied', applied: 'Applied', resultTitle: 'Your avatar', resultWall: 'Your wallpaper', save: 'Save image', close: 'Close', failed: 'Export failed — please try again',
-    noPhotoYet: 'No photo yet — exporting the frame only', pos: { top: 'Top', right: 'Right', bottom: 'Bottom', left: 'Left', ring: 'Whole ring', base: 'Base ring', bTop: 'Upper band', bBottom: 'Lower band', tTop: 'Top text', tBottom: 'Bottom text', n: i => `Slot ${i}` },
+    noPhotoYet: 'No photo yet — exporting the frame only', emptyTitle: 'Some slots have no flag', emptyBody: '{n} slot(s) have no flag yet and will come out grey.', emptyFill: 'Fill them for me', emptyGo: 'Download anyway', pos: { top: 'Top', right: 'Right', bottom: 'Bottom', left: 'Left', ring: 'Whole ring', base: 'Base ring', bTop: 'Upper band', bBottom: 'Lower band', tTop: 'Top text', tBottom: 'Bottom text', n: i => `Slot ${i}` },
     aboutBody: ['Flag colours were cross-checked against flag guides and open colour datasets. Ace/aro-spectrum, relationship and other micro-label flags mostly follow Vexyl Flags (which records each designer and source) and hyfetch. Many micro-labels have several versions; one or two common ones are included here.', 'Custom flags stay in your browser; a settings link carries their stripes but not the image.', 'The Progress Pride flag is by Daniel Quasar (2018), licensed CC BY-NC-SA 4.0 for non-commercial use; the intersex-inclusive version is by Valentino Vecchietti (2021). The Disability Pride flag by Ann Magill is in the public domain.', 'Taiwan Pride themes are the annual themes announced by the organisers.', 'This page collects no data; your photo is processed only within the page.'],
   },
 };
@@ -1308,12 +1309,8 @@ function drawSegment(cfg, s, geom, b0, b1, uid, ctx, full) {
     } else if (s.style === 'flag') {
       inner += wrapFlag(fl, b0, b1, r0, r1, uid, ctx, hasText);
     } else if (s.style === 'gradient') {
-      const n = Math.max(12, Math.ceil(span / 1.5)), list = cols.length > 1 ? cols : [cols[0], cols[0]];
-      for (let i = 0; i < n; i++) {
-        const a0 = b0 - 3 + (span + 6) * i / n, a1 = b0 - 3 + (span + 6) * (i + 1) / n + .4, pos = ((i + .5) / n) * (list.length - 1), k = Math.min(list.length - 2, Math.floor(pos));
-        const [xa, ya] = P(r1 + 40, a0), [xb, yb] = P(r1 + 40, a1);
-        inner += `<path d="M${C},${C} L${f2(xa)},${f2(ya)} L${f2(xb)},${f2(yb)} Z" fill="${mixLab(tone(list[k]), tone(list[k + 1]), pos - k)}"/>`;
-      }
+      const list = (cols.length > 1 ? cols : [cols[0], cols[0]]).map(c => tone(c));
+      inner += htSweep(list, b0 - 3, b1 + 3, r0, r1, full);
     }
     out += `<g clip-path="url(#${cid})">${inner}</g>`;
     if (hasText) { const sh = sub(bandR0, bandR1); out += `<path d="${sh.d}" fill-rule="${sh.fill}" fill="${tone(sc.bg)}"/>`; }
@@ -1381,6 +1378,20 @@ function drawBanner(cfg, b, rIn, rOut, uid, ctx) {
   }
   return out + '</g></g>';
 }
+// 網點漸變：色塊之間用網點過渡（平面印刷），不用連續漸層
+function htSweep(list, A0, A1, ri, ro, wrap) {
+  const n = list.length, sec = (A1 - A0) / n, st = Math.max(3.5, Math.min(9, sec * Math.PI / 180 * (ri + ro) / 2 / 6)), rows = [];
+  let g = '';
+  for (let k = 0; k < n; k++) { const a0 = A0 + k * sec - .3, a1 = A0 + (k + 1) * sec + .3, m = Math.max(2, Math.ceil((a1 - a0) / 3)); let d = `M${C},${C}`; for (let j = 0; j <= m; j++) { const [x, y] = P(ro + 80, a0 + (a1 - a0) * j / m); d += ` L${f2(x)},${f2(y)}`; } g += `<path d="${d} Z" fill="${list[k]}"/>`; }
+  for (let r = ri + st / 2; r < ro + st; r += st) rows.push(r);
+  const nb = wrap ? n : n - 1, w = sec * .56;
+  for (let k = 0; k < nb; k++) {
+    const B = A0 + (k + 1) * sec, cur = list[k], nxt = list[(k + 1) % n];
+    rows.forEach((r, ri2) => { const da = st / r * 57.2958, off = (ri2 % 2) * da / 2;
+      for (let a = B - w / 2 + off; a < B + w / 2; a += da) { const t = (a - (B - w / 2)) / w, rad = st * .74 * (t < .5 ? t / .5 : (1 - t) / .5); if (rad < .5) continue; const [x, y] = P(r, a); g += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(rad)}" fill="${t < .5 ? nxt : cur}"/>`; } });
+  }
+  return g;
+}
 function render(cfg, opt = {}) {
   TONE = cfg.tone; SHP = SHAPES[cfg.shape] || 2;
   const uid = 'p' + (UID++), ctx = { defs: [], hits: [] };
@@ -1410,13 +1421,8 @@ function render(cfg, opt = {}) {
     if (!fl) body += `<path d="${annulus(segIn, segOut)}" fill-rule="evenodd" fill="${GHOST[0]}"/>`;
     else if (cfg.base === 'flag') { const h = 2 * R, w = h * 1.5; body += `<g clip-path="url(#${cid})">${flagRect(fl, C - w / 2, C - h / 2, w, h, uid)}</g>`; }
     else {
-      const cols = fl.c.length > 1 ? fl.c : [fl.c[0], fl.c[0]]; let g = ''; const n = 240;
-      for (let i = 0; i < n; i++) {
-        const tt = (i + .5) / n, a0 = -90 + 360 * i / n, a1 = -90 + 360 * (i + 1) / n + .5, pos = tt * cols.length, k = Math.floor(pos) % cols.length;
-        const [xa, ya] = P(R + 40, a0), [xb, yb] = P(R + 40, a1);
-        g += `<path d="M${C},${C} L${f2(xa)},${f2(ya)} L${f2(xb)},${f2(yb)} Z" fill="${mixLab(tone(cols[k]), tone(cols[(k + 1) % cols.length]), pos - Math.floor(pos))}"/>`;
-      }
-      body += `<g clip-path="url(#${cid})">${g}</g>`;
+      const cols = (fl.c.length > 1 ? fl.c : [fl.c[0], fl.c[0]]).map(c => tone(c));
+      body += `<g clip-path="url(#${cid})">${htSweep(cols, -90, 270, segIn, segOut, true)}</g>`;
     }
   } else {
     const segs = cfg.segments, total = segs.reduce((a, s) => a + (s.span || 1), 0), full = segs.length === 1;
@@ -1492,8 +1498,10 @@ const previewEl = $('#preview');
 const miniEl = document.createElement('button'); miniEl.type = 'button'; miniEl.id = 'miniPrev'; miniEl.setAttribute('aria-label', 'Preview'); document.body.appendChild(miniEl);
 miniEl.addEventListener('click', () => previewEl.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }));
 let miniOut = false;
-new IntersectionObserver(es => { es.forEach(e => { miniOut = !e.isIntersecting && previewEl.offsetParent !== null; miniEl.classList.toggle('on', miniOut); if (miniOut) drawMini(); }); }, { threshold: .15 }).observe(previewEl);
-function drawMini() { if (!miniOut) return; miniEl.className = 'on' + (state.shape && state.shape !== 'circle' ? ' sh-' + state.shape : ''); miniEl.innerHTML = render(buildCfg(state), { photo, placeholder: !photo }); }
+let miniFoot = false;
+new IntersectionObserver(es => { es.forEach(e => { miniOut = !e.isIntersecting && previewEl.offsetParent !== null; miniEl.classList.toggle('on', miniOut && !miniFoot); if (miniOut) drawMini(); }); }, { threshold: .15 }).observe(previewEl);
+{ const fo = new IntersectionObserver(es => { miniFoot = es.some(e => e.isIntersecting) || [...document.querySelectorAll('footer, .stance')].some(x => { const r = x.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }); miniEl.classList.toggle('on', miniOut && !miniFoot); }); document.querySelectorAll('footer, .stance').forEach(x => fo.observe(x)); }
+function drawMini() { if (!miniOut) return; miniEl.className = (miniFoot ? '' : 'on') + (state.shape && state.shape !== 'circle' ? ' sh-' + state.shape : ''); miniEl.innerHTML = render(buildCfg(state), { photo, placeholder: !photo }); }
 
 function loadState() {
   try { if (location.hash.length > 4) { const s = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))); if (s.v === 2 && LAYOUT[s.layout]) return s; } } catch (e) { }
@@ -1555,8 +1563,9 @@ function setStep(i) {
   setBtn($('#navNext'), step === 4 ? t('download') : t('next'), step === 4 ? 'PNG' : '0' + (step + 2));
   if (step === 1) renderSlotList();
   if (step === 2) buildLooks();
-  update();
+  update(); paneTop($('#panel'));
 }
+function paneTop(p) { if (!p) return; p.scrollTop = 0; p.querySelectorAll('.pane.on,[data-wp].on').forEach(x => x.scrollTop = 0); const r = p.getBoundingClientRect(); if (r.top < 0) scrollBy({ top: r.top - 8, behavior: 'instant' }); }
 $('#navBack').addEventListener('click', () => setStep(step - 1));
 $('#navNext').addEventListener('click', () => { if (step === 4) doExport('png-1080'); else setStep(step + 1); });
 
@@ -1955,7 +1964,16 @@ function showResult(blob, name, isImg) {
   const wall = name.startsWith('pride-wallpaper');
   openDlg(t(wall ? 'resultWall' : 'resultTitle'), isImg ? `<div class="result${wall ? ' wall' : ''}"><img src="${url}" alt=""></div>` : '', `<span class="grow" style="flex:1"></span><a class="btn primary" data-k="${name.endsWith('svg') ? 'SVG' : 'PNG'}" href="${url}" download="${name}"><span>${t('save')}</span><span class="ar"></span></a>`);
 }
-async function doExport(kind) {
+function emptySlots() { return state.slots.filter(s => s.kind !== 'text' && !s.flag); }
+function fillEmpty() { const used = state.slots.map(s => s.flag).filter(Boolean), pool = ['rainbow', 'trans', 'bi', 'pan', 'lesbian', 'nonbinary', 'intersex', 'ace', 'gay', 'aro'].filter(id => getFlag(id) && !used.includes(id)); let k = 0; state.slots.forEach(s => { if (s.kind !== 'text' && !s.flag) s.flag = pool.length ? pool[k++ % pool.length] : (used[0] || 'rainbow'); }); }
+async function doExport(kind, force) {
+  const em = kind !== 'frame-svg' ? emptySlots().length : 0;
+  if (em && !force) {
+    openDlg(t('emptyTitle'), `<p>${esc(t('emptyBody').replace('{n}', em))}</p>`, `<span class="grow" style="flex:1"></span><button class="btn" type="button" id="emAuto">${esc(t('emptyFill'))}</button><button class="btn primary" type="button" id="emGo">${esc(t('emptyGo'))}</button>`);
+    $('#emAuto').onclick = () => { fillEmpty(); $('#dlg').classList.remove('on'); if (typeof renderSlotList === 'function' && step === 1) renderSlotList(); update(); doExport(kind, true); };
+    $('#emGo').onclick = () => { $('#dlg').classList.remove('on'); doExport(kind, true); };
+    return;
+  }
   try {
     if (kind === 'frame-svg') { showResult(new Blob([render(buildCfg(state), { size: 1080 })], { type: 'image/svg+xml' }), `pride-frame-${stamp()}.svg`, true); return; }
     if (kind.startsWith('png') && !photo) toast(t('noPhotoYet'));
@@ -2224,7 +2242,7 @@ const WALL = {
       const S = stripesOf(f), inRow = Math.min(cols, n - Math.floor(k / cols) * cols), cx = A.x + (A.w - inRow * cw) / 2 + (k % cols + .5) * cw + (r() - .5) * cw * .12, cy = A.y + (Math.floor(k / cols) + .5) * ch + (r() - .5) * ch * .12;
       ctx.save(); ctx.translate(cx, cy); ctx.rotate((r() - .5) * .22);
       const pw = sw + 22 * u, phh = sh + 22 * u, hole = 5 * u, gapP = 15 * u;
-      ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.fillRect(-pw / 2 + 5 * u, -phh / 2 + 7 * u, pw, phh);
+      ctx.fillStyle = INK; ctx.fillRect(-pw / 2 + 5 * u, -phh / 2 + 5 * u, pw, phh);
       ctx.fillStyle = '#FBF8F2'; ctx.fillRect(-pw / 2, -phh / 2, pw, phh);
       ctx.fillStyle = ground();
       for (let x = -pw / 2; x <= pw / 2 + .1; x += gapP) { ctx.beginPath(); ctx.arc(x, -phh / 2, hole, 0, 6.2832); ctx.arc(x, phh / 2, hole, 0, 6.2832); ctx.fill(); }
@@ -2273,11 +2291,11 @@ function buildWp() {
   $('#wGuide').hidden = !state.guide; $('#wGuide').innerHTML = `<span>${esc(t('guideNote'))}</span>`;
   document.querySelectorAll('#wpApp [data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.textContent = v; });
   $('#wBack').disabled = wstep === 0; setBtn($('#wNext'), wstep === 4 ? t('download') : t('next'), wstep === 4 ? 'PNG' : '0' + (wstep + 2));
-  [buildSize, buildTpl, buildPick, buildStyle, buildDone][wstep]();
+  [buildSize, buildTpl, buildPick, buildStyle, buildDone][wstep](); paneTop($('#wpApp .panel'));
 }
 $('#wSteps').addEventListener('click', e => { const b = e.target.closest('[data-ws]'); if (b) { wstep = +b.dataset.ws; buildWp(); wpUpdate(); } });
 $('#wBack').addEventListener('click', () => { wstep = Math.max(0, wstep - 1); buildWp(); wpUpdate(); });
-$('#wNext').addEventListener('click', () => { if (wstep === 4) return wpExport(); wstep++; buildWp(); wpUpdate(); $('#wpApp .panel').scrollIntoView({ block: 'nearest' }); });
+$('#wNext').addEventListener('click', () => { if (wstep === 4) return wpExport(); wstep++; buildWp(); wpUpdate(); });
 const ch = () => { wpUpdate(); save(); };
 function buildSize() {
   const o = WL(), d = detected(); $('#wcw').value = o.cw; $('#wch').value = o.ch; $('#wSafe').checked = !!o.safe;
