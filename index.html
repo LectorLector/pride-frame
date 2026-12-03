@@ -1297,7 +1297,8 @@ function drawSegment(cfg, s, geom, b0, b1, uid, ctx, full) {
   return out;
 }
 function drawBanner(cfg, b, rIn, rOut, uid, ctx) {
-  const th = b.angle, p = b.dist * R, bw = b.width * R, cid = uid + '-bn' + (UID++), yc = C - p;
+  // 細環時把斜帶往外推，讓標語那一條落在環上，不會被照片圓切掉
+  const th = b.angle, bw = b.width * R, p = Math.sign(b.dist) * Math.max(Math.abs(b.dist * R), rIn + bw * .25 + 2), cid = uid + '-bn' + (UID++), yc = C - p;
   ctx.defs.push(`<clipPath id="${cid}"><path d="${annulus(rIn, rOut)}" clip-rule="evenodd"/></clipPath>`);
   const rect = (y0, y1, col) => `<rect x="-600" y="${f2(y0)}" width="2280" height="${f2(y1 - y0 + .7)}" fill="${col}"/>`;
   const ap = Math.abs(p), rm = (rIn + rOut) / 2;
@@ -1321,11 +1322,23 @@ function drawBanner(cfg, b, rIn, rOut, uid, ctx) {
   let out = `<g clip-path="url(#${cid})"><g transform="rotate(${f2(th)} ${C} ${C})">${inner}`;
   if (hasText) {
     const ty = TYPES[cfg.type] || TYPES.modern, txt = b.text.trim().toUpperCase(), sp = isCJK(txt) ? Math.max(ty.sp, .3) : ty.sp;
-    let fs = bandH * .6, avail;
-    if (ap >= rIn) avail = 2 * Math.sqrt(Math.max(0, (rOut - 4) ** 2 - (ap + fs * .45) ** 2)) * .92;
-    else avail = (Math.sqrt(Math.max(0, rOut * rOut - ap * ap)) - Math.sqrt(Math.max(0, rIn * rIn - ap * ap))) * .86;
-    const w = textWidth(txt, fs, ty.w, ty.css, sp); if (w > avail && avail > 0) fs *= avail / w;
-    out += `<text x="${f2(C + along)}" y="${f2(yc + fs * .355)}" text-anchor="middle" font-family="${esc(ty.css)}" font-size="${f2(fs)}" font-weight="${ty.w}" letter-spacing="${f2(sp * fs)}" fill="${fgc}">${esc(txt)}</text>`;
+    const cjk = isCJK(txt), hf = cjk ? .5 : .38, sgn = p > 0 ? -1 : 1, pad = 6;
+    const lo = ap - bandH / 2 + 2, hi = ap + bandH / 2 - 2, wAt = f => textWidth(txt, f, ty.w, ty.css, sp);
+    const room = (f, d) => {
+      const ya = d - hf * f, yb = d + hf * f; if (ya < lo || yb > hi || yb >= rOut - pad) return null;
+      const xb = Math.sqrt((rOut - pad) ** 2 - yb * yb);
+      if (ya >= rIn + pad) return { w: 2 * xb, x: 0 };
+      const xa = Math.sqrt(Math.max(0, (rIn + pad) ** 2 - ya * ya)); return xb > xa ? { w: xb - xa, x: (xa + xb) / 2 } : null;
+    };
+    let fs = 0, tx = along, td = ap;
+    for (let i = 0; i <= 24; i++) {
+      const d = lo + (hi - lo) * i / 24; let a = 0, b = bandH * .62;
+      for (let k = 0; k < 18; k++) { const m = (a + b) / 2, r = room(m, d); if (r && wAt(m) <= r.w) a = m; else b = m; }
+      if (a > fs) { const r = room(a, d); fs = a; tx = r.x; td = d; }
+    }
+    if (fs < 1) { fs = bandH * .3; }
+    const ycT = C + sgn * td;
+    out += `<text x="${f2(C + tx)}" y="${f2(ycT + fs * (cjk ? .36 : .355))}" text-anchor="middle" font-family="${esc(ty.css)}" font-size="${f2(fs)}" font-weight="${ty.w}" letter-spacing="${f2(sp * fs)}" fill="${fgc}">${esc(txt)}</text>`;
   }
   return out + '</g></g>';
 }
