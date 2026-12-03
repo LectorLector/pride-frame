@@ -2262,10 +2262,10 @@ const WALL = {
   },
   grid(ctx, W, H, u, sc, A) {
     const g = guideSct(); if (!g) return;
-    const zh = LANG === 'zh', L = { f: zh ? '女性\n陰柔特質' : 'WOMEN,\nFEMININE', m: zh ? '男性\n陽剛特質' : 'MEN,\nMASCULINE', d: zh ? '非二元・性別多元' : 'NON-BINARY, GENDER-DIVERSE', x: zh ? '性別\n不是重點' : 'GENDER\nNOT THE POINT',
+    const zh = LANG === 'zh', L = { f: zh ? '女性\n陰柔特質' : 'WOMEN,\nFEMININE', m: zh ? '男性\n陽剛特質' : 'MEN,\nMASCULINE', d: zh ? '非二元・性別多元' : 'NON-BINARY, GENDER-DIVERSE', x: zh ? '性別\n不是重點' : 'GENDER\nNOT THE POINT', xTop: zh ? '中心：性別不是重點' : 'CENTRE: GENDER IS NOT THE POINT',
       nur: zh ? '情感（溫暖、照顧、親近）' : 'NURTURANCE (WARMTH, CARE)', ero: zh ? '情慾（性方面的吸引）' : 'EROTICISM (SEXUAL ATTRACTION)', none: zh ? '：很少或沒有' : ': RARELY OR NEVER', pnT: zh ? '伴侶人數' : 'PARTNER NUMBER', pn: zh ? ['沒有', '一位', '多位', '不是重點'] : ['NONE', 'ONE', 'SEVERAL', 'ANY'], pnG: ['0', '1', '2+', '—'],
       font: (px, w) => `${w || 500} ${px}px 'Archivo','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif`, big: px => FONT(px) };
-    const K = { ink: INK, paper: PAPER, blue: tc('#3255A4'), pink: tc('#FF48B0') }, note = zh ? '參考 van Anders (2015) 性配置理論' : 'AFTER VAN ANDERS (2015), SEXUAL CONFIGURATIONS THEORY';
+    const K = { ink: INK, paper: PAPER, blue: tc('#3255A4'), pink: tc('#FF48B0'), faint: '#B9B5AD' }, note = zh ? '參考 van Anders (2015) 性配置理論' : 'AFTER VAN ANDERS (2015), SEXUAL CONFIGURATIONS THEORY';
     const meas = c => cfgDraw(c, 0, 0, 100, g, L, K) / 100, k = meas(document.createElement('canvas').getContext('2d')), pad = 26 * u;
     const Sw = Math.min(A.w - 2 * pad, (A.h - 2 * pad - 40 * u) / k), ch = Sw * k, x0 = A.x + (A.w - Sw) / 2, y0 = A.y + (A.h - ch - 40 * u) / 2;
     ctx.fillStyle = INK; ctx.fillRect(x0 - pad + 8 * u, y0 - pad + 8 * u, Sw + 2 * pad, ch + 2 * pad);
@@ -2274,48 +2274,44 @@ const WALL = {
     ctx.fillStyle = ink(); ctx.font = MONO(Math.round(13 * u)); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(note, A.x + A.w / 2, y0 + ch + pad + 36 * u);
   },
 };
-/* 性配置圖（參考 van Anders 2015 性配置理論的簡化版）：雙色孔版印刷感，藍＝情感、粉＝情慾，兩版刻意錯位 */
+/* 性配置圖（參考 van Anders 2015 性配置理論的簡化版）
+   只用網點構圖：不畫輪廓線、不在網點上墊白底。沒選的區塊是淡墨小網點，選了的換成藍（情感）或粉（情慾）大網點，兩版網角不同、刻意錯位。 */
 function cfgDraw(c,x,y,S,d,L,K){
- const fs=Math.round(S/27),R=S*.25,cx=x+S/2,cy=y+fs*3.2+R,ri=R*.38,cell=Math.max(5.5,S/64),mis=Math.max(2,S/170),
-  sec={f:[150,270],m:[270,390],d:[30,150]},A=a=>a*Math.PI/180,sh=Math.max(4,S/110),lw=Math.max(2,S/230);
- const inside=(k,px,py)=>{const dx=px-cx,dy=py-cy,r=Math.hypot(dx,dy);if(k==='x')return r<=ri-cell*.35;if(r<ri+cell*.35||r>R-cell*.35)return false;let a=(Math.atan2(dy,dx)*180/Math.PI+360)%360;const[s0,s1]=sec[k];return(a>=s0&&a<=s1)||(a+360>=s0&&a+360<=s1)};
- // 兩版用不同網角：藍版 0°、粉版 45°
- const dots=(test,bx,by,bw,bh,col,off,ang)=>{c.fillStyle=col;c.beginPath();const ca=Math.cos(ang),sa=Math.sin(ang),ex=Math.hypot(bw,bh),mx=bx+bw/2,my=by+bh/2,rad=cell*.4;
-  for(let j=-ex/cell;j<=ex/cell;j++)for(let i=-ex/cell;i<=ex/cell;i++){const u=i*cell,v=j*cell,px=mx+u*ca-v*sa+off,py=my+u*sa+v*ca+off;if(px<bx||px>bx+bw||py<by||py>by+bh)continue;if(test(px-off,py-off)){c.moveTo(px+rad,py);c.arc(px,py,rad,0,6.2832)}}c.fill()};
- const strands=[['nur',K.blue,0,0],['ero',K.pink,mis,Math.PI/4]];
- const font=(px,w)=>L.font(px,w);
- c.save();c.textBaseline='middle';c.lineJoin='miter';
- // 圓盤：實色墨影＋紙底
- c.fillStyle=K.ink;c.beginPath();c.arc(cx+sh,cy+sh,R,0,6.2832);c.fill();
- c.fillStyle=K.paper;c.beginPath();c.arc(cx,cy,R,0,6.2832);c.fill();
- c.globalCompositeOperation='multiply';
- for(const[s,col,off,ang]of strands){for(const k of((d[s]&&d[s].g)||[])){if(k==='n')continue;dots((px,py)=>inside(k,px,py),cx-R-mis,cy-R-mis,2*R+2*mis,2*R+2*mis,col,off,ang)}}
- c.globalCompositeOperation='source-over';
- c.strokeStyle=K.ink;c.lineWidth=lw;c.beginPath();c.arc(cx,cy,R,0,6.2832);c.stroke();c.beginPath();c.arc(cx,cy,ri,0,6.2832);c.stroke();
- for(const a of[150,270,30]){c.beginPath();c.moveTo(cx+ri*Math.cos(A(a)),cy+ri*Math.sin(A(a)));c.lineTo(cx+R*Math.cos(A(a)),cy+R*Math.sin(A(a)));c.stroke()}
- // 區塊標籤：粗黑字，緊貼區塊外緣
+ const fs=Math.round(S/27),cell=Math.max(5.5,S/64),mis=Math.max(2,S/170),A=a=>a*Math.PI/180;
+ const R=S*.27,cx=x+S/2,cy=y+fs*3.6+R,ri=R*.36,gap=cell*1.1;
+ const sec={f:[150,270],m:[270,390],d:[30,150]};
+ const ang=(px,py)=>(Math.atan2(py-cy,px-cx)*180/Math.PI+360)%360;
+ const inSec=(k,px,py)=>{const r=Math.hypot(px-cx,py-cy);if(k==='x')return r<=ri;if(r<ri+gap||r>R)return false;const a=ang(px,py),[s0,s1]=sec[k],arc=gap/r*180/Math.PI/2;return(a>=s0+arc&&a<=s1-arc)||(a+360>=s0+arc&&a+360<=s1-arc)};
+ const field=(test,bx,by,bw,bh,col,rad,off,an)=>{c.fillStyle=col;c.beginPath();const ca=Math.cos(an),sa=Math.sin(an),ex=Math.ceil(Math.hypot(bw,bh)/2/cell+1),mx=bx+bw/2,my=by+bh/2;
+  for(let j=-ex;j<=ex;j++)for(let i=-ex;i<=ex;i++){const u=i*cell,v=j*cell,px=mx+u*ca-v*sa,py=my+u*sa+v*ca;if(!test(px,py))continue;c.moveTo(px+off+rad,py+off);c.arc(px+off,py+off,rad,0,6.2832)}c.fill()};
+ const big=cell*.42,small=cell*.17,BL=[K.blue,0,0],PK=[K.pink,mis,Math.PI/4];
+ const has=(s,kind,k)=>((d[s]&&d[s][kind])||[]).includes(k);
+ const paint=(test,bx,by,bw,bh,on)=>{const n=has('nur',...on),e=has('ero',...on);
+  if(!n&&!e){field(test,bx,by,bw,bh,K.faint||'#b9b5ad',small,0,0);return}
+  c.globalCompositeOperation='multiply';if(n)field(test,bx,by,bw,bh,BL[0],big,BL[1],BL[2]);if(e)field(test,bx,by,bw,bh,PK[0],big,PK[1],PK[2]);c.globalCompositeOperation='source-over'};
+ c.save();c.textBaseline='middle';
+ for(const k of['f','m','d','x'])paint((px,py)=>inSec(k,px,py),cx-R,cy-R,2*R,2*R,['g',k]);
+ // 標籤一律放在圓外，不壓在網點上
  c.fillStyle=K.ink;
- const lab=(t,px,py,al,sz,w)=>{c.font=font(sz,w);c.textAlign=al;const ls=String(t).split('\n');ls.forEach((ln,i)=>c.fillText(ln,px,py+(i-(ls.length-1)/2)*sz*1.18))};
- lab(L.f,cx+(R+fs*.8)*Math.cos(A(215)),cy+(R+fs*.8)*Math.sin(A(215)),'right',fs*1.15,900);
- lab(L.m,cx+(R+fs*.8)*Math.cos(A(325)),cy+(R+fs*.8)*Math.sin(A(325)),'left',fs*1.15,900);
- lab(L.d,cx,cy+R+fs*1.5,'center',fs*1.15,900);
- {const xs=String(L.x).split('\n'),sz=Math.round(fs*.82);c.font=font(sz,900);const tw=Math.max(...xs.map(t=>c.measureText(t).width))+sz*.7,th=sz*1.15*xs.length+sz*.35;
-  c.fillStyle=K.paper;c.fillRect(cx-tw/2,cy-th/2,tw,th);c.fillStyle=K.ink;c.textAlign='center';xs.forEach((ln,i)=>c.fillText(ln,cx,cy+(i-(xs.length-1)/2)*sz*1.15))}
- // 伴侶人數：四張有實色墨影的票
- let yy=cy+R+fs*3.4;c.textAlign='left';c.font=font(fs,900);c.fillStyle=K.ink;c.fillText(L.pnT,x,yy);yy+=fs*1.1;
- const keys=['0','1','m','x'],gap=S*.03,bw=(S-3*gap-sh)/4,bh=S*.13;
- keys.forEach((k,i)=>{const bx=x+i*(bw+gap);c.fillStyle=K.ink;c.fillRect(bx+sh,yy+sh,bw,bh);c.fillStyle=K.paper;c.fillRect(bx,yy,bw,bh);
-  c.globalCompositeOperation='multiply';for(const[s,col,off,ang]of strands){if(((d[s]&&d[s].n)||[]).includes(k))dots(()=>true,bx+cell*.5,yy+cell*.5,bw-cell,bh*.62-cell*.5,col,off,ang)}c.globalCompositeOperation='source-over';
-  c.strokeStyle=K.ink;c.lineWidth=lw;c.strokeRect(bx,yy,bw,bh);c.beginPath();c.moveTo(bx,yy+bh*.62);c.lineTo(bx+bw,yy+bh*.62);c.stroke();
-  c.textAlign='center';c.fillStyle=K.ink;c.font=L.big(Math.round(bh*.36));const g=L.pnG[i],gw=c.measureText(g).width+bh*.14;c.fillStyle=K.paper;c.fillRect(bx+bw/2-gw/2,yy+bh*.31-bh*.2,gw,bh*.4);c.fillStyle=K.ink;c.fillText(g,bx+bw/2,yy+bh*.32);
-  c.font=font(Math.round(fs*.78),500);c.fillText(L.pn[i],bx+bw/2,yy+bh*.81)});
- yy+=bh+sh+fs*1.6;
- // 圖例：兩塊色票並排
- const sw=fs*1.6;
- [['nur',K.blue,L.nur,0,0],['ero',K.pink,L.ero,mis,Math.PI/4]].forEach(([s,col,t,off,ang],i)=>{const ly=yy+i*(sw+fs*.5);c.strokeStyle=K.ink;c.lineWidth=lw;
-  dots(()=>true,x,ly,sw,sw,col,0,ang);c.strokeRect(x,ly,sw,sw);
-  const none=((d[s]&&d[s].g)||[]).includes('n');c.fillStyle=K.ink;c.textAlign='left';c.font=font(Math.round(fs*.9),500);c.fillText(t+(none?L.none:''),x+sw+fs*.6,ly+sw/2)});
- yy+=2*sw+fs*.5+fs*.6;c.restore();return yy-y}
+ const lab=(t,px,py,al,sz,w)=>{c.font=L.font(sz,w);c.textAlign=al;const ls=String(t).split('\n');ls.forEach((ln,i)=>c.fillText(ln,px,py+(i-(ls.length-1)/2)*sz*1.2))};
+ lab(L.f,cx+(R+fs*.7)*Math.cos(A(205)),cy+(R+fs*.7)*Math.sin(A(205)),'right',fs*1.1,900);
+ lab(L.m,cx+(R+fs*.7)*Math.cos(A(335)),cy+(R+fs*.7)*Math.sin(A(335)),'left',fs*1.1,900);
+ lab(L.d,cx,cy+R+fs*1.3,'center',fs*1.1,900);
+ lab(L.xTop||String(L.x).replace('\n',''),cx,y+fs*1.2,'center',fs*.95,900);
+ // 上方標籤到中心圓：一列小墨點引線（點，不是線）
+ c.fillStyle=K.ink;for(let yy=y+fs*2.1;yy<cy-ri-cell*.6;yy+=cell*.9){const r0=Math.hypot(0,yy-cy);if(r0<=R+cell*.5&&r0>ri+gap*.2)continue;c.beginPath();c.arc(cx,yy,small*1.3,0,6.2832);c.fill()}
+ // 伴侶人數
+ let yy=cy+R+fs*3.3;c.textAlign='left';c.font=L.font(fs,900);c.fillStyle=K.ink;c.fillText(L.pnT,x,yy);yy+=fs*1.2;
+ const keys=['0','1','m','x'],g2=S*.03,bw=(S-3*g2)/4,bh=S*.085;
+ keys.forEach((k,i)=>{const bx=x+i*(bw+g2);paint((px,py)=>px>=bx&&px<=bx+bw&&py>=yy&&py<=yy+bh,bx,yy,bw,bh,['n',k]);
+  c.fillStyle=K.ink;c.textAlign='left';c.font=L.big(Math.round(fs*1.25));c.fillText(L.pnG[i],bx,yy+bh+fs*1.05);
+  const gw=c.measureText(L.pnG[i]).width;c.font=L.font(Math.round(fs*.82),500);c.fillText(L.pn[i],bx+gw+fs*.4,yy+bh+fs*1.1)});
+ yy+=bh+fs*2.6;
+ // 圖例
+ const sw=fs*1.5;
+ [['nur',BL,L.nur],['ero',PK,L.ero]].forEach(([s,[col,off,an],t],i)=>{const ly=yy+i*(sw+fs*.55);field((px,py)=>px>=x&&px<=x+sw&&py>=ly&&py<=ly+sw,x,ly,sw,sw,col,big,0,an);
+  const none=((d[s]&&d[s].g)||[]).includes('n');c.fillStyle=K.ink;c.textAlign='left';c.font=L.font(Math.round(fs*.9),500);c.fillText(t+(none?L.none:''),x+sw+fs*.6,ly+sw/2)});
+ yy+=2*sw+fs*.55+fs*.6;c.restore();return yy-y}
 function guideSct() { const g = state.guide && state.guide.sct; return g && g.nur && g.ero ? g : null; }
 const FULL = ['memphis', 'diagonal']; // 這兩個模板鋪滿整張，標語另外壓在上面
 function drawWp(ctx, W, H, sc, opt = {}) {
