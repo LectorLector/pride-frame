@@ -2119,7 +2119,7 @@ const WALL = {
   },
   grid(ctx, W, H, u, sc, A) {
     const G = state.guide || {}, kl = G.kl, land = W > H, rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G'], heads = ['PAST', 'PRESENT', 'IDEAL'];
-    const notes = ['KLEIN SEXUAL ORIENTATION GRID (KLEIN 1978)', '1 OTHER SEX ONLY  ·  4 BOTH EQUALLY  ·  7 SAME SEX ONLY']; if (G.kin != null) notes.push('KINSEY SCALE: ' + G.kin);
+    const notes = ['KLEIN SEXUAL ORIENTATION GRID (KLEIN 1978)', '1 OTHER SEX ONLY  ·  4 BOTH EQUALLY  ·  7 SAME SEX ONLY'];
     const gh = land ? A.h : A.h - notes.length * 26 * u - 30 * u, lw = A.w * (land ? .12 : .16), gw = (land ? A.w * .56 : A.w) - lw, cw = gw / 3, chh = (gh - 40 * u) / 7, cell = cellOf(u) * 1.1;
     ctx.fillStyle = ink(); ctx.font = MONO(Math.round(14 * u)); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center'; heads.forEach((h, j) => ctx.fillText(h, A.x + lw + j * cw + cw / 2, A.y + 24 * u));
     rows.forEach((r, i) => {
