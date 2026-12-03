@@ -83,11 +83,12 @@ p{margin:0 0 12px}
 .pv .vline{left:50%}.pv .hline{top:50%}
 .corner{position:absolute;font:10.5px/1.55 var(--mono);text-transform:uppercase;letter-spacing:.05em}
 .corner.tl{top:0;left:0}.corner.tr{top:0;right:0;text-align:right}.corner.bl{bottom:0;left:0}.corner.br{bottom:0;right:0;text-align:right}
-#preview{position:relative;width:86%;margin:0 auto;aspect-ratio:1/1;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;z-index:1}
+#preview{position:relative;width:86%;margin:0 auto;aspect-ratio:1/1;border-radius:50%;transition:border-radius .3s ease;touch-action:none;user-select:none;-webkit-user-select:none;z-index:1}
 #preview svg{display:block;width:100%;height:100%}
 #preview .hits path{cursor:pointer}
 #preview.has-photo{cursor:grab}
 #preview.dragging{cursor:grabbing}
+#preview.sh-rounded,#preview.sh-rounded.dropping::after{border-radius:22%}#preview.sh-square,#preview.sh-square.dropping::after{border-radius:3%}
 #preview.dropping::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px dashed var(--dk)}
 .stage-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;border-top:2px solid var(--dk);padding-top:12px;margin-top:8px;position:relative}
 .stage-meta::before{content:"";position:absolute;left:-7px;top:-8px;width:12px;height:12px;border:1px solid var(--dk);border-radius:50%;background:var(--lt)}
@@ -313,6 +314,8 @@ footer .wm{position:absolute;left:max(4vw,16px);bottom:-.17em;font-size:clamp(15
   .exports .btn.primary{min-width:0;width:100%}
   footer{height:220px}
 }
+#miniPrev{display:none}
+@media (max-width:900px){#miniPrev{display:block;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:96px;height:96px;padding:0;border:2px solid var(--dk,#222);border-radius:50%;background:var(--lt,#f2efe9);box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:60;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .2s,transform .2s,border-radius .3s;overflow:hidden}#miniPrev.on{opacity:1;transform:none;pointer-events:auto}#miniPrev.sh-rounded{border-radius:24%}#miniPrev.sh-square{border-radius:6%}#miniPrev svg{width:100%;height:100%;display:block}body:has(.sheet-wrap.on) #miniPrev{display:none}}
 @media (max-width:480px){ .corner{font-size:9.5px} .op{grid-template-columns:minmax(0,1fr)} .op .m{text-align:left} .sheet-foot .btn.primary{min-width:0} }
 @media (max-width:600px){.hidem{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -543,6 +546,7 @@ input[type=color]#cGcol{width:64px;height:36px;border:1px solid var(--dk);paddin
       <div class="op"><h2 data-i18n="p2h"></h2><p class="m" data-code="p2"></p><span class="xh"></span></div>
       <p class="lead" data-i18n="p2l"></p>
       <div class="looks" id="looks"></div>
+      <div class="group"><div class="label"><span data-i18n="shape"></span><span>SHAPE</span></div><div class="segctl" id="shapeCtl"></div></div>
       <div class="group"><div class="label"><span data-i18n="width"></span><span>WIDTH</span></div><div class="segctl" id="widthCtl"></div></div>
       <div class="group"><div class="label"><span data-i18n="joins"></span><span>JOIN</span></div><div class="segctl" id="jointCtl"></div></div>
       <div class="group"><div class="label"><span data-i18n="details"></span><span>DETAIL</span></div>
@@ -727,6 +731,7 @@ const I18N = {
     p4h: '完成', p4l: '下載你的頭像，或只下載頭像框。',
     suggest: '推薦搭配', shuffle: '隨機搭配', width: '粗細', joins: '接縫', details: '細節', type: '字體',
     gaps: '色塊之間留白縫', rim: '照片外圍描邊',
+    shape: '形狀', shCircle: '圓形', shRounded: '圓角方形', shSquare: '方形',
     wS: '細', wM: '中', wL: '粗', jStraight: '平直', jSlant: '斜切', jArrow: '箭頭',
     choosePhoto: '選擇照片', replace: '更換', remove: '移除', center: '置中', zoomIn: '放大', zoomOut: '縮小',
     dragNote: '在預覽中拖曳照片調整位置。', privacy: '照片只在這個頁面上處理，不會上傳。',
@@ -752,6 +757,7 @@ const I18N = {
     p4h: 'Done', p4l: 'Download your avatar, or just the frame.',
     suggest: 'Suggested set', shuffle: 'Shuffle', width: 'Width', joins: 'Joins', details: 'Details', type: 'Type',
     gaps: 'White gaps between parts', rim: 'Outline around photo',
+    shape: 'Shape', shCircle: 'Circle', shRounded: 'Rounded', shSquare: 'Square',
     wS: 'Thin', wM: 'Medium', wL: 'Bold', jStraight: 'Straight', jSlant: 'Slant', jArrow: 'Arrow',
     choosePhoto: 'Choose a photo', replace: 'Replace', remove: 'Remove', center: 'Center', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
     dragNote: 'Drag the photo in the preview to reposition.', privacy: 'Your photo stays on this page and is never uploaded.',
@@ -779,7 +785,16 @@ const C = 540, R = 530;
 let UID = 0;
 const f2 = n => Math.round(n * 100) / 100;
 const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
-const P = (r, a) => [C + r * Math.cos(rad(a)), C + r * Math.sin(rad(a))];
+let SHP = 2;   // 超橢圓指數：2＝圓形，越大越接近方形
+const SHAPES = { circle: 2, rounded: 5, square: 26 };
+const shK = (c, s, n) => n === 2 ? 1 : Math.pow(Math.pow(Math.abs(c), n) + Math.pow(Math.abs(s), n), -1 / n);
+const P = (r, a) => { const t = rad(a), c = Math.cos(t), s = Math.sin(t), k = shK(c, s, SHP); return [C + r * c * k, C + r * s * k]; };
+// 沿形狀取樣的折線（a0→a1）
+function shPts(r, a0, a1, n) { const N = n || Math.max(8, Math.ceil(Math.abs(a1 - a0) / 1.5)), out = []; for (let i = 0; i <= N; i++) out.push(P(r, a0 + (a1 - a0) * i / N)); return out; }
+const ptsD = (pts, close) => 'M' + pts.map(p => f2(p[0]) + ',' + f2(p[1])).join(' L') + (close ? ' Z' : '');
+function shapeD(r, n) { const keep = SHP; if (n != null) SHP = n; const d = SHP === 2 ? `M${f2(C + r)},${C} A${r},${r} 0 1 1 ${f2(C - r)},${C} A${r},${r} 0 1 1 ${f2(C + r)},${C} Z` : ptsD(shPts(r, 0, 360, 240).slice(0, -1), true); SHP = keep; return d; }
+const clipShape = r => SHP === 2 ? `<circle cx="${C}" cy="${C}" r="${r}"/>` : `<path d="${shapeD(r)}"/>`;
+function polyLen(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const $ = s => document.querySelector(s);
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -825,7 +840,7 @@ const GORDER = Object.fromEntries(GROUPS.map((g, i) => [g[0], i]));
 const inG = (f, g) => Array.isArray(f.g) ? f.g.includes(g) : f.g === g;
 const FLAGS = [
   { id: 'rainbow', g: 'core', zh: '彩虹旗', en: 'Rainbow', c: ['#E40303', '#FF8C00', '#FFED00', '#008026', '#004CFF', '#732982'] },
-  { id: 'progress-intersex', g: 'core', zh: '雙性人共融進步旗', en: 'Intersex-Inclusive Progress', c: ['#E22016', '#F28917', '#EFE524', '#78B82A', '#2C58A4', '#6D2380'], decor: 'progress-intersex' },
+  { id: 'progress-intersex', g: 'core', zh: '間性人共融進步旗', en: 'Intersex-Inclusive Progress', c: ['#E22016', '#F28917', '#EFE524', '#78B82A', '#2C58A4', '#6D2380'], decor: 'progress-intersex' },
   { id: 'progress', g: 'core', zh: '進步驕傲旗', en: 'Progress Pride', c: ['#E40303', '#FF8C00', '#FFED00', '#008026', '#004DFF', '#750787'], decor: 'progress' },
   { id: 'philly', g: 'core', zh: '費城彩虹旗', en: 'Philadelphia', c: ['#000000', '#784F17', '#E40303', '#FF8C00', '#FFED00', '#008026', '#004CFF', '#732982'] },
   { id: 'baker8', g: 'core', zh: '1978 八色彩虹旗', en: '1978 Rainbow', c: ['#FF69B4', '#FF0000', '#FF8E00', '#FFFF00', '#008E00', '#00C0C0', '#400098', '#8E008E'] },
@@ -835,7 +850,7 @@ const FLAGS = [
   { id: 'questioning', g: ['core', 'gender', 'orient', 'relation', 'other'], zh: '探索中', en: 'Questioning', c: ['#EC732E', '#F4EB24', '#55B047', '#4B63AD'], decor: 'question', prefer: 'flag' },
   { id: 'trans', g: 'gender', zh: '跨性別', en: 'Transgender', c: ['#5BCEFA', '#F5A9B8', '#FFFFFF', '#F5A9B8', '#5BCEFA'] },
   { id: 'nonbinary', g: 'gender', zh: '非二元', en: 'Non-binary', c: ['#FCF434', '#FFFFFF', '#9C59D1', '#2C2C2C'] },
-  { id: 'intersex', g: 'gender', zh: '雙性人', en: 'Intersex', c: ['#FFD800'], decor: 'circle' },
+  { id: 'intersex', g: 'gender', zh: '間性人（又稱雙性人）', en: 'Intersex', c: ['#FFD800'], decor: 'circle' },
   { id: 'genderqueer', g: 'gender', zh: '性別酷兒', en: 'Genderqueer', c: ['#B57EDC', '#FFFFFF', '#4A8123'] },
   { id: 'genderfluid', g: 'gender', zh: '性別流動', en: 'Genderfluid', c: ['#FF76A4', '#FFFFFF', '#C011D7', '#000000', '#2F3CBE'] },
   { id: 'genderflux', g: 'gender', zh: '性別波動', en: 'Genderflux', c: ['#F47594', '#F2A2B9', '#CECECE', '#7CE0F6', '#3DCCF8', '#FFF48E'] },
@@ -1072,8 +1087,8 @@ function makeGeom(cfg, rIn, rOut) {
   const ang = (b, r, side) => b + deg((off((r - mid) / half, b) + side * cfg.gap / 2) / r);
   return { rIn, rOut, half, mid, ang };
 }
-const annulus = (ri, ro) => `M${f2(C + ro)},${C} A${ro},${ro} 0 1 1 ${f2(C - ro)},${C} A${ro},${ro} 0 1 1 ${f2(C + ro)},${C} Z M${f2(C + ri)},${C} A${ri},${ri} 0 1 0 ${f2(C - ri)},${C} A${ri},${ri} 0 1 0 ${f2(C + ri)},${C} Z`;
-function sector(ri, ro, a0, a1) { const [x0, y0] = P(ro, a0), [x1, y1] = P(ro, a1), [x2, y2] = P(ri, a1), [x3, y3] = P(ri, a0); const lg = a1 - a0 > 180 ? 1 : 0; return `M${f2(x0)},${f2(y0)} A${ro},${ro} 0 ${lg} 1 ${f2(x1)},${f2(y1)} L${f2(x2)},${f2(y2)} A${ri},${ri} 0 ${lg} 0 ${f2(x3)},${f2(y3)} Z`; }
+const annulus = (ri, ro) => SHP !== 2 ? ptsD(shPts(ro, 0, 360, 240).slice(0, -1), true) + ' ' + ptsD(shPts(ri, 360, 0, 240).slice(0, -1), true) : `M${f2(C + ro)},${C} A${ro},${ro} 0 1 1 ${f2(C - ro)},${C} A${ro},${ro} 0 1 1 ${f2(C + ro)},${C} Z M${f2(C + ri)},${C} A${ri},${ri} 0 1 0 ${f2(C - ri)},${C} A${ri},${ri} 0 1 0 ${f2(C + ri)},${C} Z`;
+function sector(ri, ro, a0, a1) { if (SHP !== 2) return ptsD(shPts(ro, a0, a1).concat(shPts(ri, a1, a0)), true); const [x0, y0] = P(ro, a0), [x1, y1] = P(ro, a1), [x2, y2] = P(ri, a1), [x3, y3] = P(ri, a0); const lg = a1 - a0 > 180 ? 1 : 0; return `M${f2(x0)},${f2(y0)} A${ro},${ro} 0 ${lg} 1 ${f2(x1)},${f2(y1)} L${f2(x2)},${f2(y2)} A${ri},${ri} 0 ${lg} 0 ${f2(x3)},${f2(y3)} Z`; }
 function polar(geom, b0, b1, ra, rb, full) {
   if (full) return { d: annulus(ra, rb), pts: [P(rb, 0), P(rb, 90), P(rb, 180), P(rb, 270)], fill: 'evenodd' };
   const pts = [], nA = Math.max(6, Math.ceil(Math.abs(b1 - b0) / 1.2)), nE = 10;
@@ -1189,13 +1204,13 @@ function arcText(cfg, uid, mid, spanDeg, rT, txt, fs, color, ctx) {
   txt = txt.toUpperCase();
   const sp = isCJK(txt) ? Math.max(ty.sp, .3) : ty.sp;
   const bottom = Math.sin(rad(mid)) > 0.05;
-  const avail = rad(Math.min(spanDeg, 359)) * rT * 0.9;
+  const avail = (SHP === 2 ? rad(Math.min(spanDeg, 359)) * rT : polyLen(shPts(rT, mid - Math.min(spanDeg, 359) / 2, mid + Math.min(spanDeg, 359) / 2))) * 0.9;
   const w = textWidth(txt, fs, ty.w, ty.css, sp);
   if (w > avail) fs *= avail / w;
   const rb = bottom ? rT + 0.355 * fs : rT - 0.355 * fs, half = Math.min(spanDeg, 358) / 2, id = uid + '-t' + (UID++);
   const a0 = mid - half, a1 = mid + half, lg = half * 2 > 180 ? 1 : 0;
   const [x0, y0] = P(rb, bottom ? a1 : a0), [x1, y1] = P(rb, bottom ? a0 : a1);
-  ctx.defs.push(`<path id="${id}" d="M${f2(x0)},${f2(y0)} A${f2(rb)},${f2(rb)} 0 ${lg} ${bottom ? 0 : 1} ${f2(x1)},${f2(y1)}" fill="none"/>`);
+  ctx.defs.push(SHP === 2 ? `<path id="${id}" d="M${f2(x0)},${f2(y0)} A${f2(rb)},${f2(rb)} 0 ${lg} ${bottom ? 0 : 1} ${f2(x1)},${f2(y1)}" fill="none"/>` : `<path id="${id}" d="${ptsD(bottom ? shPts(rb, a1, a0) : shPts(rb, a0, a1))}" fill="none"/>`);
   return `<text font-family="${esc(ty.css)}" font-size="${f2(fs)}" font-weight="${ty.w}" letter-spacing="${f2(sp * fs)}" fill="${color}"><textPath href="#${id}" xlink:href="#${id}" startOffset="50%" text-anchor="middle">${esc(txt)}</textPath></text>`;
 }
 // 旗面：把整面旗「繞」在這一格的弧帶上——色條順著弧走，圖示（愛心、星、箭頭、問號…）保持原比例，
@@ -1227,6 +1242,19 @@ function wrapFlag(fl, b0, b1, ra, rb, uid, ctx, plain) {
   const a0 = b0 - mDeg, a1 = b1 + mDeg, N = Math.max(12, Math.ceil((a1 - a0) / 1.8)), da = (a1 - a0) / N, sw = rad(da) * rb + 7;
   ctx.defs.push(`<g id="${sid}">${flagStrip(fl, L, T, E, uid, plain)}</g><clipPath id="${cid}"><rect x="${f2(-sw / 2)}" y="-.5" width="${f2(sw)}" height="${f2(T + 1)}"/></clipPath>`);
   let out = '';
+  if (SHP !== 2) {
+    // 方形：弧長、切線都用取樣算；色條長度改成實際長度
+    const len = (r, x0, x1) => polyLen(shPts(r, x0, x1, 24));
+    const Ls = len(rm, b0, b1), Es = len(rm, b0 - mDeg, b0);
+    ctx.defs.push(`<g id="${sid}s">${flagStrip(fl, Ls, T, Es, uid, plain)}</g>`);
+    for (let i = 0; i < N; i++) {
+      const a = a0 + da * (i + .5), sx = (a >= b0 ? 1 : -1) * len(rm, b0, a), xs = flip ? Ls - sx : sx;
+      const [px, py] = P(flip ? ra : rb, a), [qa, qb] = P(rm, a - .3), [qc, qd] = P(rm, a + .3), tg = deg(Math.atan2(qd - qb, qc - qa));
+      const w = Math.hypot(...[0, 1].map(j => P(rb, a + da / 2)[j] - P(rb, a - da / 2)[j])) + 7;
+      out += `<g transform="translate(${f2(px)} ${f2(py)}) rotate(${f2(flip ? tg - 180 : tg)})"><clipPath id="${cid}${i}"><rect x="${f2(-w / 2)}" y="-.5" width="${f2(w)}" height="${f2(T + 1)}"/></clipPath><g clip-path="url(#${cid}${i})"><use href="#${sid}s" xlink:href="#${sid}s" x="${f2(-xs)}" opacity=".999"/></g></g>`;
+    }
+    return out;
+  }
   for (let i = 0; i < N; i++) {
     const a = a0 + da * (i + .5), sx = rad(a - b0) * rm, xs = flip ? L - sx : sx;
     const [px, py] = P(flip ? ra : rb, a);
@@ -1298,7 +1326,7 @@ function drawSegment(cfg, s, geom, b0, b1, uid, ctx, full) {
 }
 function drawBanner(cfg, b, rIn, rOut, uid, ctx) {
   // 細環時把斜帶往外推，讓標語那一條落在環上，不會被照片圓切掉
-  const th = b.angle, bw = b.width * R, p = Math.sign(b.dist) * Math.max(Math.abs(b.dist * R), rIn + bw * .25 + 2), cid = uid + '-bn' + (UID++), yc = C - p;
+  const th = b.angle, bw = b.width * R, kn = shK(Math.sin(rad(b.angle)), Math.cos(rad(b.angle)), SHP), p = Math.sign(b.dist) * Math.max(SHP === 2 ? Math.abs(b.dist * R) : 0, rIn * kn + bw * .25 + 2), cid = uid + '-bn' + (UID++), yc = C - p;
   ctx.defs.push(`<clipPath id="${cid}"><path d="${annulus(rIn, rOut)}" clip-rule="evenodd"/></clipPath>`);
   const rect = (y0, y1, col) => `<rect x="-600" y="${f2(y0)}" width="2280" height="${f2(y1 - y0 + .7)}" fill="${col}"/>`;
   const ap = Math.abs(p), rm = (rIn + rOut) / 2;
@@ -1324,7 +1352,18 @@ function drawBanner(cfg, b, rIn, rOut, uid, ctx) {
     const ty = TYPES[cfg.type] || TYPES.modern, txt = b.text.trim().toUpperCase(), sp = isCJK(txt) ? Math.max(ty.sp, .3) : ty.sp;
     const cjk = isCJK(txt), hf = cjk ? .5 : .38, sgn = p > 0 ? -1 : 1, pad = 6;
     const lo = ap - bandH / 2 + 2, hi = ap + bandH / 2 - 2, wAt = f => textWidth(txt, f, ty.w, ty.css, sp);
-    const room = (f, d) => {
+    const cT = Math.cos(rad(th)), sT = Math.sin(rad(th));
+    const nrm = (x, y) => { const X = x * cT - y * sT, Y = x * sT + y * cT; return Math.pow(Math.pow(Math.abs(X), SHP) + Math.pow(Math.abs(Y), SHP), 1 / SHP); };
+    const room = SHP !== 2 ? (f, d) => {
+      // 方形：沿帶子掃描，找文字上下緣都落在環上的最長一段
+      const ys = [sgn * (d - hf * f), sgn * d, sgn * (d + hf * f)]; if (d - hf * f < lo || d + hf * f > hi) return null;
+      let best = null, st = null;
+      for (let x = -560; x <= 562; x += 6) {
+        const ok = x <= 560 && ys.every(y => { const n = nrm(x, y); return n >= rIn + pad && n <= rOut - pad; });
+        if (ok && st === null) st = x; if (!ok && st !== null) { if (!best || x - 6 - st > best.w) best = { w: x - 6 - st, x: (x - 6 + st) / 2 }; st = null; }
+      }
+      return best;
+    } : (f, d) => {
       const ya = d - hf * f, yb = d + hf * f; if (ya < lo || yb > hi || yb >= rOut - pad) return null;
       const xb = Math.sqrt((rOut - pad) ** 2 - yb * yb);
       if (ya >= rIn + pad) return { w: 2 * xb, x: 0 };
@@ -1343,7 +1382,7 @@ function drawBanner(cfg, b, rIn, rOut, uid, ctx) {
   return out + '</g></g>';
 }
 function render(cfg, opt = {}) {
-  TONE = cfg.tone;
+  TONE = cfg.tone; SHP = SHAPES[cfg.shape] || 2;
   const uid = 'p' + (UID++), ctx = { defs: [], hits: [] };
   const rIn = R * (1 - cfg.thickness);
   let segIn = rIn, segOut = R, trIn = 0, trOut = 0;
@@ -1355,10 +1394,10 @@ function render(cfg, opt = {}) {
   let body = '';
   if (opt.photo) {
     const ph = opt.photo, sc = (2 * R) / Math.min(ph.w, ph.h) * ph.zoom, w = ph.w * sc, h = ph.h * sc;
-    ctx.defs.push(`<clipPath id="${uid}-ph"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath>`);
+    ctx.defs.push(`<clipPath id="${uid}-ph">${clipShape(R)}</clipPath>`);
     body += `<image class="ph" href="${ph.src}" x="${f2(C - w / 2 + ph.x)}" y="${f2(C - h / 2 + ph.y)}" width="${f2(w)}" height="${f2(h)}" preserveAspectRatio="none" clip-path="url(#${uid}-ph)"/>`;
   } else if (opt.placeholder) {
-    ctx.defs.push(`<clipPath id="${uid}-pc"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath>`);
+    ctx.defs.push(`<clipPath id="${uid}-pc">${clipShape(R)}</clipPath>`);
     body += `<g clip-path="url(#${uid}-pc)"><rect width="1080" height="1080" fill="${opt.wire ? '#EDEBE6' : '#DAD7D0'}"/><circle cx="540" cy="455" r="150" fill="#F6F5F2"/><ellipse cx="540" cy="930" rx="320" ry="260" fill="#F6F5F2"/></g>`;
   }
   if (cfg.gap > 0 && cfg.gapColor !== 'transparent') body += `<path d="${annulus(rIn, R)}" fill-rule="evenodd" fill="${cfg.gapColor}"/>`;
@@ -1396,7 +1435,7 @@ function render(cfg, opt = {}) {
       else if (tr.wire) { const sh = sector(rm - (trOut - trIn) * .12, rm + (trOut - trIn) * .12, top ? -120 : 60, top ? -60 : 120); body += `<path d="${sh}" fill="#D6D0C7"/>`; }
     });
   }
-  if (cfg.rim) body += `<circle cx="${C}" cy="${C}" r="${f2(rIn - 2)}" fill="none" stroke="${cfg.gapColor === 'transparent' ? '#FFFFFF' : cfg.gapColor}" stroke-width="5"/>`;
+  if (cfg.rim) body += SHP !== 2 ? `<path d="${shapeD(rIn - 2)}" fill="none" stroke="${cfg.gapColor === 'transparent' ? '#FFFFFF' : cfg.gapColor}" stroke-width="5"/>` : `<circle cx="${C}" cy="${C}" r="${f2(rIn - 2)}" fill="none" stroke="${cfg.gapColor === 'transparent' ? '#FFFFFF' : cfg.gapColor}" stroke-width="5"/>`;
   // 互動層：點格子、編號、目前選取
   let over = '';
   if (opt.interactive || opt.badges) {
@@ -1410,6 +1449,7 @@ function render(cfg, opt = {}) {
       over += `<g pointer-events="none"><circle cx="${f2(h.cx)}" cy="${f2(h.cy)}" r="${r}" fill="${filled ? '#141414' : '#E9E6DF'}" stroke="${filled ? '#E9E6DF' : '#141414'}" stroke-width="${filled ? 4 : 3}" ${filled ? '' : 'stroke-dasharray="7 6"'}/><text x="${f2(h.cx)}" y="${f2(h.cy + r * .34)}" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,Menlo,monospace" font-weight="500" font-size="${r * .9}" fill="${filled ? '#E9E6DF' : '#141414'}">${filled ? num : '+'}</text></g>`;
     });
   }
+  SHP = 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1080" width="${opt.size || 1080}" height="${opt.size || 1080}"><defs>${ctx.defs.join('')}</defs>${body}${over}</svg>`;
 }
 
@@ -1418,13 +1458,13 @@ function render(cfg, opt = {}) {
    ================================================================ */
 function blankSlots(L) { return L.slots.map(d => ({ kind: d.kind, flag: null, text: d.kind === 'text' && d.def ? d.def[1] : '', textOn: d.kind === 'text', pattern: 'auto', textCapable: d.text || d.kind === 'text' })); }
 function suggestedSlots(L) { return L.slots.map(d => ({ kind: d.kind, flag: d.def ? d.def[0] : null, text: d.def && d.def[1] ? d.def[1] : '', textOn: !!(d.def && d.def[1]), pattern: 'auto', textCapable: d.text || d.kind === 'text' })); }
-function initialState() { return { v: 2, layout: 'quad', slots: suggestedSlots(LAYOUT.quad), look: 'soft', width: 'm', gaps: false, rim: false, joint: 'arrow', type: 'modern', custom: [] }; }
+function initialState() { return { v: 2, layout: 'quad', slots: suggestedSlots(LAYOUT.quad), look: 'soft', width: 'm', shape: 'circle', gaps: false, rim: false, joint: 'arrow', type: 'modern', custom: [] }; }
 function buildCfg(st, opts = {}) {
   const L = LAYOUT[st.layout], look = LOOK[opts.look || st.look];
   let sl = st.slots.map(s => Object.assign({}, s));
   if (opts.wire) sl = sl.map((s, i) => Object.assign(s, { flag: null, text: s.kind === 'text' ? '' : s.text, textOn: !!(L.slots[i].text || s.kind === 'text'), textCapable: true, _wire: true }));
   const cfg = {
-    thickness: WIDTHS[st.width] || .19, start: -90,
+    thickness: WIDTHS[st.width] || .19, start: -90, shape: st.shape || 'circle',
     joint: st.joint === 'arrow' ? (L.arrow || 'cw') : st.joint, jointDepth: st.joint === 'slant' ? .7 : .95,
     gap: st.gaps ? 5 : 0, gapColor: st.gaps ? look.gap : 'transparent', rim: st.rim,
     tone: opts.wire ? { sat: 1, comp: 0, target: .7, lift: 0, warm: 0, dark: 0 } : look.tone, textMode: look.text, trackColor: look.track, trackFg: look.trackFg,
@@ -1448,6 +1488,12 @@ registerCustom();
 state.slots.forEach(s => { if (s.flag && !getFlag(s.flag)) s.flag = null; });
 let photo = null, step = 0, sheetSlot = 0, sheetGuided = false, flagCat = 'all', sloCat = 'theme';
 const previewEl = $('#preview');
+// 手機：主預覽捲出畫面時，右下角顯示小預覽，點一下回到預覽
+const miniEl = document.createElement('button'); miniEl.type = 'button'; miniEl.id = 'miniPrev'; miniEl.setAttribute('aria-label', 'Preview'); document.body.appendChild(miniEl);
+miniEl.addEventListener('click', () => previewEl.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }));
+let miniOut = false;
+new IntersectionObserver(es => { es.forEach(e => { miniOut = !e.isIntersecting && previewEl.offsetParent !== null; miniEl.classList.toggle('on', miniOut); if (miniOut) drawMini(); }); }, { threshold: .15 }).observe(previewEl);
+function drawMini() { if (!miniOut) return; miniEl.className = 'on' + (state.shape && state.shape !== 'circle' ? ' sh-' + state.shape : ''); miniEl.innerHTML = render(buildCfg(state), { photo, placeholder: !photo }); }
 
 function loadState() {
   try { if (location.hash.length > 4) { const s = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))); if (s.v === 2 && LAYOUT[s.layout]) return s; } } catch (e) { }
@@ -1461,11 +1507,12 @@ function save() {
 const filledMap = () => state.slots.map(s => s.kind === 'text' ? !!(s.text && s.textOn !== false) : !!s.flag);
 let raf = 0;
 function update() {
+  previewEl.classList.toggle('sh-rounded', state.shape === 'rounded'); previewEl.classList.toggle('sh-square', state.shape === 'square');
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(() => {
     const sheetOpen = $('#sheet').classList.contains('on');
     previewEl.innerHTML = render(buildCfg(state), { photo, placeholder: !photo, interactive: true, badges: step === 1 || sheetOpen, filled: filledMap(), highlight: sheetOpen ? sheetSlot : null });
-    previewEl.classList.toggle('has-photo', !!photo);
+    previewEl.classList.toggle('has-photo', !!photo); drawMini();
     if (sheetOpen) $('#sheetMini').innerHTML = render(buildCfg(state), { photo, placeholder: !photo, highlight: sheetSlot, badges: false, interactive: true });
     const L = LAYOUT[state.layout];
     $('#metaName').textContent = L2(L); $('#metaSub').textContent = L2(LOOK[state.look]) + ' · ' + t({ s: 'wS', m: 'wM', l: 'wL' }[state.width]);
@@ -1798,6 +1845,8 @@ function segctl(el, items, cur, onPick) {
   el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); onPick(b.dataset.v); }));
 }
 function buildCtl() {
+  const shIco = r => `<svg viewBox="0 0 34 22"><rect x="8" y="2" width="18" height="18" rx="${r}" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`;
+  segctl($('#shapeCtl'), [['circle', t('shCircle'), shIco(9)], ['rounded', t('shRounded'), shIco(5)], ['square', t('shSquare'), shIco(1)]], state.shape || 'circle', v => { state.shape = v; update(); buildLooks(); if (typeof buildLayouts === 'function') buildLayouts(); });
   segctl($('#widthCtl'), [['s', t('wS'), ring(2)], ['m', t('wM'), ring(4)], ['l', t('wL'), ring(6.5)]], state.width, v => { state.width = v; update(); buildLooks(); });
   segctl($('#jointCtl'), [['straight', t('jStraight'), jIco.straight], ['slant', t('jSlant'), jIco.slant], ['arrow', t('jArrow'), jIco.arrow]], state.joint, v => { state.joint = v; update(); buildLooks(); });
   $('#tgGaps').checked = !!state.gaps; $('#tgRim').checked = !!state.rim;
@@ -1856,7 +1905,7 @@ $('#file').addEventListener('change', e => { loadPhoto(e.target.files[0]); e.tar
 
 // 預覽互動：點格子開彈窗；在照片上拖曳、雙指縮放
 const pointers = new Map(); let drag = null, pinch = null, downAt = null;
-function ptInRing(e) { const r = previewEl.getBoundingClientRect(), k = 1080 / r.width, x = (e.clientX - r.left) * k - C, y = (e.clientY - r.top) * k - C, d = Math.hypot(x, y); return d >= R * (1 - (WIDTHS[state.width] || .19)) - 4 && d <= R + 6; }
+function ptInRing(e) { const r = previewEl.getBoundingClientRect(), k = 1080 / r.width, x = (e.clientX - r.left) * k - C, y = (e.clientY - r.top) * k - C, n = SHAPES[state.shape] || 2, d = n === 2 ? Math.hypot(x, y) : Math.pow(Math.pow(Math.abs(x), n) + Math.pow(Math.abs(y), n), 1 / n); return d >= R * (1 - (WIDTHS[state.width] || .19)) - 4 && d <= R + 6; }
 previewEl.addEventListener('pointerdown', e => {
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   previewEl.setPointerCapture(e.pointerId);
@@ -1892,9 +1941,9 @@ function svgToImage(svg) { return new Promise((res, rej) => { const url = URL.cr
 async function exportPNG(size, withPhoto) {
   const cv = document.createElement('canvas'); cv.width = cv.height = size; const ctx = cv.getContext('2d'), k = size / 1080;
   if (withPhoto && photo) {
-    ctx.save(); ctx.beginPath(); ctx.arc(C * k, C * k, R * k, 0, Math.PI * 2); ctx.clip();
+    ctx.save(); ctx.scale(k, k); ctx.clip(new Path2D(shapeD(R, SHAPES[state.shape] || 2)));
     const sc = (2 * R) / Math.min(photo.w, photo.h) * photo.zoom, w = photo.w * sc, h = photo.h * sc;
-    ctx.drawImage(photo.img, (C - w / 2 + photo.x) * k, (C - h / 2 + photo.y) * k, w * k, h * k); ctx.restore();
+    ctx.drawImage(photo.img, C - w / 2 + photo.x, C - h / 2 + photo.y, w, h); ctx.restore();
   }
   ctx.drawImage(await svgToImage(render(buildCfg(state), { size })), 0, 0, size, size);
   return new Promise(res => cv.toBlob(res, 'image/png'));
@@ -1948,7 +1997,7 @@ Object.assign(I18N.zh, {
   gPaper: '紙白', gInk: '墨黑', cS: '細', cM: '中', cL: '粗', dH: '橫', dV: '直', tTop: '上', tMid: '中', tBot: '下', zS: '小', zM: '中', zL: '大',
   w4h: '完成', w4l: '下載 PNG，設成手機或電腦的桌布。', wDl: '下載桌布 PNG',
   wNC: '這張圖用到進步驕傲旗：依 CC BY-NC-SA 4.0，限非商業使用。', guideNote: '已帶入《酷兒理論導覽》探索工作室的結果：頭像框與桌布用你的克萊恩方格配色，桌布多一種「我的方格」模板。旗幟和標語都可以再換。',
-  WST: { bauhaus: ['包豪斯構成', '圓、方、半圓排進格線'], memphis: ['孟菲斯', '波浪、三角與點點，明亮跳躍'], rings: ['同心圓', '每道色帶一圈，實色與網點交錯'], diagonal: ['斜帶', '色帶斜斜穿過畫面'], spectrum: ['網點光譜', '每條色帶印成一道網點漸層'], type: ['字標', '標語放大，用旗的顏色網點填字'], swatch: ['色票', '每個顏色一張色票，附網點階調'], grid: ['我的方格', '探索工作室的克萊恩方格'] },
+  WST: { waves: ['波浪', '色帶起伏成一道道波'], arches: ['拱門', '色帶疊成半圓拱，從底部升起'], weave: ['編織', '直橫色帶上下交錯'], stamps: ['郵票', '每面旗做成一張有齒孔的郵票'], bauhaus: ['包豪斯構成', '圓、方、半圓排進格線'], memphis: ['孟菲斯', '波浪、三角與點點，明亮跳躍'], rings: ['同心圓', '每道色帶一圈，實色與網點交錯'], diagonal: ['斜帶', '色帶斜斜穿過畫面'], spectrum: ['網點光譜', '每條色帶印成一道網點漸層'], type: ['字標', '標語放大，用旗的顏色網點填字'], swatch: ['色票', '每個顏色一張色票，附網點階調'], grid: ['我的方格', '探索工作室的克萊恩方格'] },
 });
 Object.assign(I18N.en, {
   modes: [['avatar', 'Avatar frame', 'AVATAR'], ['wall', 'Wallpaper', 'WALLPAPER']],
@@ -1963,12 +2012,12 @@ Object.assign(I18N.en, {
   gPaper: 'Paper', gInk: 'Ink', cS: 'Fine', cM: 'Medium', cL: 'Coarse', dH: 'Across', dV: 'Down', tTop: 'Top', tMid: 'Middle', tBot: 'Bottom', zS: 'Small', zM: 'Medium', zL: 'Large',
   w4h: 'Done', w4l: 'Download the PNG and set it as your wallpaper.', wDl: 'Download wallpaper PNG',
   wNC: 'This image uses the Progress Pride flag: CC BY-NC-SA 4.0, non-commercial use only.', guideNote: 'Loaded from the Queer Theory guide workshop: the avatar frame and wallpaper use colours from your Klein grid, and the wallpaper gets a "My grid" template. Every flag and slogan can be changed.',
-  WST: { bauhaus: ['Bauhaus', 'Circles, squares and half-circles on a grid'], memphis: ['Memphis', 'Squiggles, triangles and dots, bright and loose'], rings: ['Rings', 'One ring per stripe, solid and halftone in turn'], diagonal: ['Diagonal', 'Stripes cutting across the frame'], spectrum: ['Halftone spectrum', 'Each stripe printed as a halftone band'], type: ['Wordmark', 'Your slogan, large, filled with flag-coloured dots'], swatch: ['Swatches', 'A swatch per colour, with halftone tints'], grid: ['My grid', 'The Klein grid from the workshop'] },
+  WST: { waves: ['Waves', 'Stripes rolling as waves'], arches: ['Arches', 'Stripes stacked into rising arches'], weave: ['Weave', 'Stripes woven over and under'], stamps: ['Stamps', 'Each flag as a perforated stamp'], bauhaus: ['Bauhaus', 'Circles, squares and half-circles on a grid'], memphis: ['Memphis', 'Squiggles, triangles and dots, bright and loose'], rings: ['Rings', 'One ring per stripe, solid and halftone in turn'], diagonal: ['Diagonal', 'Stripes cutting across the frame'], spectrum: ['Halftone spectrum', 'Each stripe printed as a halftone band'], type: ['Wordmark', 'Your slogan, large, filled with flag-coloured dots'], swatch: ['Swatches', 'A swatch per colour, with halftone tints'], grid: ['My grid', 'The Klein grid from the workshop'] },
 });
 I18N.zh.aboutBody.push('桌布把旗幟拆成色帶、網點與幾何形狀重新構成（參考包豪斯與孟菲斯的造形語彙），旗幟設計權屬各設計者。含進步驕傲旗的作品請只作非商業使用。', '這個網站可以和《酷兒理論導覽》聯動：在導覽的探索工作室做完量表，可以把結果帶進來當作預設。兩個網站各自獨立運作。');
 I18N.en.aboutBody.push('Wallpapers take the flags apart into stripes, halftone and geometric shapes (borrowing the visual vocabulary of Bauhaus and Memphis); flag designs belong to their creators. Keep anything with the Progress Pride flag non-commercial.', 'This site can link with the Queer Theory guide: results from its workshop can be brought in as a starting point. The two sites work independently.');
 
-const WP_STYLES = ['bauhaus', 'memphis', 'rings', 'diagonal', 'spectrum', 'type', 'swatch', 'grid'];
+const WP_STYLES = ['bauhaus', 'memphis', 'rings', 'diagonal', 'spectrum', 'type', 'swatch', 'waves', 'arches', 'weave', 'stamps', 'grid'];
 const INK = '#24222D', PAPER = '#F1F0EC', NIGHT = '#1D1B24';
 if (!state.mode || state.mode === 'frame') state.mode = state.mode === 'frame' ? 'wall' : 'avatar';
 function detected() { const d = Math.min(3, devicePixelRatio || 1); let w = Math.round(screen.width * d), h = Math.round(screen.height * d); if (!(w > 300 && h > 300)) return null; const k = Math.min(1, 4096 / Math.max(w, h)); return [Math.round(w * k), Math.round(h * k)]; }
@@ -2130,6 +2179,61 @@ const WALL = {
       [1, .66, .38, .16].forEach((k, j) => { const v = low ? { c: ink(), k: .3 * k } : { c: cc, k }; dots(ctx, x + j * cw / 4, y + ch * .5 + 6 * u, cw / 4 - 2 * u, ch * .22, v.c, Math.max(3 * u, cellOf(u) * .6), () => v.k); });
       ctx.fillStyle = ink(); ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.font = MONO(Math.round(Math.min(15 * u, cw / 9))); ctx.fillText(it.c.toUpperCase(), x, y + ch * .78);
       ctx.font = MONO(Math.round(Math.min(11 * u, cw / 12))); ctx.fillText(nameOf(it.f).slice(0, 18), x, y + ch * .78 + 20 * u);
+    });
+  },
+  /* 波浪：每道色帶變成起伏的波，實色與網點交錯，鋪滿整張 */
+  waves(ctx, W, H, u, sc, A) {
+    const S = wFlags().flatMap(f => stripesOf(f).c).slice(0, 14), n = S.length, cell = cellOf(u), r = rng(seedOf() + 11);
+    const top = A.y + 40 * u, bot = A.y + A.h, bh = (bot - top) / (n + .6), amp = Math.min(bh * 1.1, 70 * u), wl = W * (.55 + r() * .25), ph = r() * 6.28;
+    S.forEach((c, i) => {
+      const v = vis(c), y0 = top + i * bh, path = () => { ctx.moveTo(-10, bot); for (let x = -10; x <= W + 10; x += 8 * u) ctx.lineTo(x, y0 + Math.sin(x / wl * 6.2832 + ph + i * .35) * amp); ctx.lineTo(W + 10, bot); ctx.closePath(); };
+      if (i % 2 === 0 && v.k === 1) { ctx.fillStyle = v.c; ctx.beginPath(); path(); ctx.fill(); }
+      else { ctx.fillStyle = ground(); ctx.beginPath(); path(); ctx.fill(); dotsIn(ctx, path, 0, y0 - amp, W, bot - y0 + amp, v.c, cell, () => v.k * .9); }
+    });
+    ctx.fillStyle = ink(); ctx.fillRect(A.x, bot - 3 * u, A.w, 6 * u);
+  },
+  /* 拱門：色帶疊成同心半圓拱，從畫面底部升起 */
+  arches(ctx, W, H, u, sc, A) {
+    const S = wFlags().flatMap(f => stripesOf(f).c).slice(0, 12), n = S.length, cell = cellOf(u), land = W > H;
+    const cx = A.x + A.w / 2, base = A.y + A.h, R0 = Math.min(A.w / 2, A.h * (land ? .95 : .62)), step = R0 / (n + 2);
+    S.forEach((c, i) => {
+      const v = vis(c), ro = R0 - i * step, ri = Math.max(0, ro - step + 3 * u);
+      const path = () => { ctx.moveTo(cx - ro, base); ctx.arc(cx, base, ro, Math.PI, 2 * Math.PI); ctx.lineTo(cx + ri, base); ctx.arc(cx, base, ri, 2 * Math.PI, Math.PI, true); ctx.closePath(); };
+      if (i % 3 !== 1 && v.k === 1) { ctx.fillStyle = v.c; ctx.beginPath(); path(); ctx.fill(); } else dotsIn(ctx, path, cx - ro, base - ro, 2 * ro, ro, v.c, cell, () => v.k * .95);
+    });
+    ctx.fillStyle = ink(); ctx.fillRect(A.x, base - 3 * u, A.w, 6 * u);
+  },
+  /* 編織：直向與橫向的色帶上下交錯，像織布 */
+  weave(ctx, W, H, u, sc, A) {
+    const S = wFlags().flatMap(f => stripesOf(f).c).slice(0, 8), n = Math.max(3, S.length), cell = cellOf(u);
+    const bw = Math.min(A.w, A.h) / (n + 1.5), gap = 8 * u, cols = Math.floor((A.w + gap) / (bw + gap)), rows = Math.floor((A.h + gap) / (bw + gap));
+    const ox = A.x + (A.w - cols * (bw + gap) + gap) / 2, oy = A.y + (A.h - rows * (bw + gap) + gap) / 2, col = k => vis(S[k % S.length]);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 6 * u; ctx.shadowOffsetY = 2 * u;
+    for (let i = 0; i < rows; i++) { const v = col(i); ctx.fillStyle = v.k === 1 ? v.c : color(v.c, .4); ctx.fillRect(ox - gap, oy + i * (bw + gap), cols * (bw + gap) + gap, bw); }
+    for (let j = 0; j < cols; j++) { const v = col(j + 2), x = ox + j * (bw + gap);
+      for (let i = 0; i < rows; i++) { if ((i + j) % 2) continue; const y = oy + i * (bw + gap);
+        ctx.fillStyle = ground(); ctx.fillRect(x - 1, y - gap, bw + 2, bw + 2 * gap);
+        if (v.k === 1) { ctx.fillStyle = v.c; ctx.fillRect(x, y - gap, bw, bw + 2 * gap); } else dots(ctx, x, y - gap, bw, bw + 2 * gap, v.c, cell, () => v.k * .95); } }
+    ctx.restore();
+  },
+  /* 郵票：每面旗做成一張有齒孔的郵票，微微歪斜散在畫面上 */
+  stamps(ctx, W, H, u, sc, A) {
+    const fl = wFlags().slice(0, 9), r = rng(seedOf() + 29), n = fl.length, land = W > H;
+    let cols = 1, sw = 0; for (let c = 1; c <= n; c++) { const rr = Math.ceil(n / c), z = Math.min(A.w / c * .8, A.h / rr * .7 / .74); if (z > sw) { sw = z; cols = c; } } const rows = Math.ceil(n / cols), cw = A.w / cols, ch = A.h / rows, sh = sw * .74;
+    fl.forEach((f, k) => {
+      const S = stripesOf(f), inRow = Math.min(cols, n - Math.floor(k / cols) * cols), cx = A.x + (A.w - inRow * cw) / 2 + (k % cols + .5) * cw + (r() - .5) * cw * .12, cy = A.y + (Math.floor(k / cols) + .5) * ch + (r() - .5) * ch * .12;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate((r() - .5) * .22);
+      const pw = sw + 22 * u, phh = sh + 22 * u, hole = 5 * u, gapP = 15 * u;
+      ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.fillRect(-pw / 2 + 5 * u, -phh / 2 + 7 * u, pw, phh);
+      ctx.fillStyle = '#FBF8F2'; ctx.fillRect(-pw / 2, -phh / 2, pw, phh);
+      ctx.fillStyle = ground();
+      for (let x = -pw / 2; x <= pw / 2 + .1; x += gapP) { ctx.beginPath(); ctx.arc(x, -phh / 2, hole, 0, 6.2832); ctx.arc(x, phh / 2, hole, 0, 6.2832); ctx.fill(); }
+      for (let y = -phh / 2; y <= phh / 2 + .1; y += gapP) { ctx.beginPath(); ctx.arc(-pw / 2, y, hole, 0, 6.2832); ctx.arc(pw / 2, y, hole, 0, 6.2832); ctx.fill(); }
+      let y = -sh / 2; S.c.forEach((c, i) => { const h = sh * S.w[i] / S.tot; ctx.fillStyle = tc(c); ctx.fillRect(-sw / 2, y, sw, h + .5); y += h; });
+      ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = u; ctx.strokeRect(-sw / 2, -sh / 2, sw, sh);
+      ctx.fillStyle = INK; ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.font = MONO(Math.round(Math.max(10 * u, sw / 18)));
+      ctx.fillText(nameOf(f).toUpperCase().slice(0, 22), -sw / 2, sh / 2 + 4 * u);
+      ctx.restore();
     });
   },
   grid(ctx, W, H, u, sc, A) {
