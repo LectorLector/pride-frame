@@ -6,6 +6,15 @@
 <title>驕傲頭像框｜Pride Frame</title>
 <meta name="description" content="Make a Pride avatar frame: pick a layout, fill it with Pride flags and slogans, choose a look. 選版型、填旗幟、配風格，做出你的驕傲頭像。">
 <meta name="theme-color" content="#141414">
+<meta property="og:type" content="website">
+<meta property="og:title" content="驕傲頭像框產生器｜Pride avatar frame maker">
+<meta property="og:description" content="105 面驕傲旗、13 種版型，照片只在你的瀏覽器裡處理。105 Pride flags, 13 layouts; your photo never leaves the page.">
+<meta property="og:url" content="https://lectorlector.github.io/pride-frame/">
+<meta property="og:image" content="https://lectorlector.github.io/pride-frame/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('enter');setTimeout(()=>document.documentElement.classList.remove('enter'),1800)</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Cg fill='none' stroke-width='8'%3E%3Ccircle cx='32' cy='32' r='20' stroke='%23E40303' stroke-dasharray='21 105'/%3E%3Ccircle cx='32' cy='32' r='20' stroke='%23FF8C00' stroke-dasharray='21 105' stroke-dashoffset='-21'/%3E%3Ccircle cx='32' cy='32' r='20' stroke='%23FFED00' stroke-dasharray='21 105' stroke-dashoffset='-42'/%3E%3Ccircle cx='32' cy='32' r='20' stroke='%23008026' stroke-dasharray='21 105' stroke-dashoffset='-63'/%3E%3Ccircle cx='32' cy='32' r='20' stroke='%23004CFF' stroke-dasharray='21 105' stroke-dashoffset='-84'/%3E%3Ccircle cx='32' cy='32' r='20' stroke='%23732982' stroke-dasharray='22 105' stroke-dashoffset='-105'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* 字型：Archivo Black、Archivo、JetBrains Mono（SIL OFL 1.1，內嵌拉丁子集）；中文使用系統的思源黑體／蘋方／微軟正黑 */
@@ -210,6 +219,9 @@ p{margin:0 0 12px}
 .chips{display:flex;gap:2px;flex-wrap:wrap}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--dk)}
 .chips.scroll::-webkit-scrollbar{display:none}
+.chips.scroll .chip{flex:none}
+/* 滑鼠操作的裝置：分類直接換行全部攤開，不必橫向捲動 */
+@media (hover:hover) and (pointer:fine){.chips.scroll{flex-wrap:wrap;overflow:visible}}
 .chips.scroll .chip+.chip{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--dk) 25%,transparent)}
 .chips.scroll .chip.on,.chips.scroll .chip.on+.chip{box-shadow:none}
 .chip{border:0;background:none;color:inherit;padding:0 12px;min-height:40px;font:500 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
@@ -223,6 +235,34 @@ p{margin:0 0 12px}
 .fcard:hover{background:var(--lt2)}
 .fcard.on{background:var(--hatch)}
 .fcard.on::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--dk)}
+[hidden]{display:none!important}
+.fcard.add .ph{aspect-ratio:3/2;display:grid;place-items:center;outline:1px dashed color-mix(in srgb,var(--dk) 60%,transparent);outline-offset:-1px;font:300 34px/1 var(--mono)}
+.fwrap{position:relative;display:grid}
+.fwrap .fcard{height:100%}
+.fedit{position:absolute;top:16px;right:14px;border:0;background:var(--dk);color:var(--lt);font:500 10px/1 var(--mono);letter-spacing:.06em;padding:5px 6px;min-height:0}
+.fedit:hover{background:color-mix(in srgb,var(--dk) 80%,var(--lt))}
+.cbox{border-top:1px solid var(--dk);padding-top:6px}
+.cb-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.cb-head .m{font:500 10.5px var(--mono);letter-spacing:.06em}
+.cb-grid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:start}
+.cb-prev svg{width:100%;height:auto;display:block;outline:1px solid color-mix(in srgb,var(--dk) 25%,transparent)}
+.cb-prev{margin-bottom:10px}
+.cbox .label{display:flex;justify-content:space-between;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--dk);padding-bottom:6px}
+.cb-sw{display:grid}
+.sw{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid color-mix(in srgb,var(--dk) 30%,transparent)}
+.sw .n{font:500 10.5px var(--mono);opacity:.6;width:18px}
+.sw input[type=color]{-webkit-appearance:none;appearance:none;width:52px;height:30px;padding:0;border:1px solid var(--dk);border-radius:0;background:none;cursor:pointer}
+.sw input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.sw input[type=color]::-webkit-color-swatch{border:0;border-radius:0}
+.sw input[type=color]::-moz-color-swatch{border:0;border-radius:0}
+.sw .hex{font:500 12px var(--mono);flex:1;letter-spacing:.04em}
+.sw .x{border:0;background:none;color:inherit;font:400 18px/1 var(--mono);width:44px;min-height:44px}
+.sw .x:hover{background:var(--lt2)}
+.cb-name{margin-top:14px}
+.cb-foot{display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:12px;border-top:1px solid var(--dk)}
+.cb-foot .grow{flex:1}
+#sheet.editing .sheet-foot,#sheet.editing #secText{display:none}
+@media (max-width:620px){.cb-grid{grid-template-columns:1fr}.cb-prev{max-width:240px}}
 .sub-sec{margin-top:24px}
 .sub-sec .label{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--dk);padding-bottom:6px;margin-bottom:8px}
 #secText .tg{border-top:1px solid var(--dk)}
@@ -275,6 +315,85 @@ footer .wm{position:absolute;left:max(4vw,16px);bottom:-.17em;font-size:clamp(15
 @media (max-width:480px){ .corner{font-size:9.5px} .op{grid-template-columns:minmax(0,1fr)} .op .m{text-align:left} .sheet-foot .btn.primary{min-width:0} }
 @media (max-width:600px){.hidem{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============ 細節打磨：動作、對焦、對比、觸控尺寸（design taste） ============ */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--ease-enter:cubic-bezier(.22,1,.36,1);--m-in:150ms;--m-out:120ms;--m-press:90ms;--mut:#5C5A56}
+/* 對焦：實線 2px，淺底用墨色、深底用骨白；格狀卡片向內描，避免被鄰格蓋住 */
+:focus-visible{outline:2px solid var(--dk);outline-offset:2px}
+.dark :focus-visible,.step.on:focus-visible,.btn.primary:focus-visible,.segctl button.on:focus-visible,.chip.on:focus-visible{outline-color:var(--dk)}
+.dark :focus-visible{outline-color:var(--lt)}
+.fcard:focus-visible,.layout:focus-visible,.look:focus-visible,.type:focus-visible,.slot:focus-visible{outline-offset:-4px}
+.skip{position:fixed;left:12px;top:10px;z-index:100;background:var(--lt);color:var(--dk);font:600 14px var(--tc);padding:10px 14px;transform:translateY(-200%)}
+.skip:focus{transform:none}
+/* 灰字至少 4.5:1 */
+.step .n{opacity:1;color:var(--mut)}
+.step.on .n{color:color-mix(in srgb,var(--lt) 72%,var(--dk))}
+.rail-note,.slot .go,.sw .n{opacity:1;color:var(--mut)}
+/* 標頭：說清楚這是什麼 */
+.nav .nid{opacity:1;display:grid;gap:1px;line-height:1.2}
+.nav .ttl{margin:0;font:700 15px/1.25 var(--tc);letter-spacing:.02em}
+.nav .seg{flex:none;white-space:nowrap}
+.nav .nid{flex:0 1 auto}
+.nav .nid .m{opacity:.72;font-size:10.5px}
+/* 動作：滑鼠移上去往上一步、按下去沉一點；卡片浮 2px；箭頭線往前 3px */
+.btn,.chip,.step,.segctl button,.fcard,.layout,.look,.type,.slot,.rail-btn,.icon-btn,.seg span{transition:background-color var(--m-out) var(--ease),color var(--m-out) var(--ease),transform var(--m-out) var(--ease),border-color var(--m-out) var(--ease)}
+.btn.primary .ar{transition:transform var(--m-out) var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover,.rail-btn:hover:not(:disabled){transform:translateY(-1px);transition-duration:var(--m-in)}
+  .btn.primary:hover .ar{transform:translateX(3px);transition-duration:var(--m-in)}
+  .fcard:hover,.layout:hover,.look:hover,.type:hover,.slot:hover{transform:translateY(-2px);transition-duration:180ms}
+  .chip:hover,.step:hover:not(.on),.segctl button:hover:not(.on){background:var(--lt2)}
+}
+.btn:active,.rail-btn:active:not(:disabled){transform:translateY(1px) scale(.985);transition-duration:var(--m-press)}
+.fcard:active,.layout:active,.look:active,.type:active,.slot:active,.chip:active,.step:active,.segctl button:active{transform:scale(.985);transition-duration:var(--m-press)}
+/* 切換步驟：內容淡入上移 6px，200ms */
+.pane.on{animation:pane .2s var(--ease) both}
+@keyframes pane{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 第一次打開：標題從遮罩裡升起，預覽從 .98 落定，約 1.1 秒，之後不再動 */
+@media (prefers-reduced-motion:no-preference){
+  html.enter #preview{animation:settle .9s var(--ease-enter) both}
+  html.enter .pane.on .op h2{animation:rise .7s var(--ease-enter) both}
+  html.enter .pane.on .op .m,html.enter .pane.on .lead{animation:up .52s var(--ease-enter) .35s both}
+  html.enter .nav .ttl{animation:up .52s var(--ease-enter) .1s both}
+}
+@keyframes settle{from{transform:scale(.98)}to{transform:none}}
+@keyframes rise{from{transform:translateY(.5em);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0 0 -20% 0)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* 版型列：箭頭放在列下方，跟著顯示目前範圍 */
+.rail{scroll-snap-type:x proximity}
+.rail-foot{display:flex;align-items:center;gap:2px;margin-top:10px}
+.rail-foot .rail-note{margin:0 auto 0 0}
+.rail-btn{position:static;display:inline-grid;place-items:center;width:52px;height:44px;border:1px solid var(--dk);background:none;color:var(--dk)}
+.rail-btn svg{width:20px;height:12px}
+.rail-btn:hover:not(:disabled){background:var(--dk);color:var(--lt)}
+.rail-btn:disabled{opacity:.3;cursor:default}
+/* 頁尾：文字在上、大字標在下，不再互相壓到 */
+footer{height:auto;padding:28px max(4vw,16px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 24px;align-items:start}
+footer .corner{position:static}
+footer .corner .btn{min-height:44px}
+footer .wm{position:static;grid-column:1/-1;display:block;margin:36px 0 -.17em;font-size:clamp(150px,28vw,380px)}
+/* 標語欄位的標籤 */
+.txt-k{display:block;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+/* 觸控：可點的東西至少 44px 高 */
+@media (pointer:coarse){
+  .step,.chip,.slo .chip{min-height:44px}
+  .fedit{min-height:44px;min-width:44px;top:8px;right:8px}
+}
+@media (max-width:900px){
+  .nav .nid{display:grid}
+  .nav .nid .m{display:none}
+  .rail-foot .rail-btn{display:none}
+}
+@media (max-width:600px){
+  .step:not(.on) b{display:none}
+  .step{padding:0 10px}
+  footer{grid-template-columns:minmax(0,1fr)}
+  footer .corner.r{text-align:left}
+}
+@media (max-width:380px){
+  #mcTR,#mcBR{display:none}
+  .nav .ttl{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -282,9 +401,10 @@ footer .wm{position:absolute;left:max(4vw,16px);bottom:-.17em;font-size:clamp(15
   <filter id="ink" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".45" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="1.6" intercept="-.18"/></feComponentTransfer></filter>
 </svg>
 
+<a class="skip" href="#panel" data-i18n="skip"></a>
 <header class="nav dark">
-  <span class="wm">pride</span>
-  <span class="m nid">FRAME_BUILDER · v3.0<br>LGBTQIA+ AVATAR RING</span>
+  <span class="wm" aria-hidden="true">pride</span>
+  <div class="nid"><h1 class="ttl" data-i18n="h1"></h1><span class="m" id="hFact"></span></div>
   <span class="grow"></span>
   <button class="seg" id="langBtn" type="button" role="switch" aria-checked="true" aria-label="繁體中文 / English"><span><b>繁中</b></span><i>/</i><span><b>EN</b></span></button>
 </header>
@@ -304,7 +424,7 @@ footer .wm{position:absolute;left:max(4vw,16px);bottom:-.17em;font-size:clamp(15
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="panel" tabindex="-1">
     <span class="xh"></span>
     <nav class="steps" id="steps" aria-label="Steps"></nav>
 
@@ -312,11 +432,9 @@ footer .wm{position:absolute;left:max(4vw,16px);bottom:-.17em;font-size:clamp(15
       <div class="op"><h2 data-i18n="p0h"></h2><p class="m" data-code="p0"></p><span class="xh"></span></div>
       <p class="lead" data-i18n="p0l"></p>
       <div class="rail-wrap">
-        <button class="rail-btn l" type="button" data-rail="-1" aria-label="Previous">&lt;</button>
         <div class="rail" id="rail"></div>
-        <button class="rail-btn r" type="button" data-rail="1" aria-label="Next">&gt;</button>
       </div>
-      <p class="m rail-note">SCROLL → MORE LAYOUTS</p>
+      <div class="rail-foot"><p class="m rail-note" id="railNote">SCROLL → MORE LAYOUTS</p><button class="rail-btn" type="button" data-rail="-1" aria-label="Previous layouts"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><button class="rail-btn" type="button" data-rail="1" aria-label="Next layouts"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
     </div>
 
     <div class="pane" data-pane="1">
@@ -375,8 +493,8 @@ footer .wm{position:absolute;left:max(4vw,16px);bottom:-.17em;font-size:clamp(15
 
 <footer class="dark">
   <div class="corner"><span data-i18n="foot"></span><br><span id="footCount"></span><br>FONTS: SIL OFL 1.1 · ©2026<br><button class="btn" type="button" id="aboutBtn" data-i18n="about"></button></div>
-  <div class="corner r hidem">PROCESSING: LOCAL<br>NO_UPLOAD · NO_TRACKING<br>TAIPEI · 25.04° N 121.56° E</div>
-  <span class="wm">pride</span>
+  <div class="corner r">PROCESSING: LOCAL<br>NO_UPLOAD · NO_TRACKING<br><a class="btn" href="https://github.com/LectorLector/pride-frame" data-i18n="source"></a></div>
+  <span class="wm" aria-hidden="true">pride</span>
 </footer>
 
 <!-- 選旗與標語 -->
@@ -393,11 +511,30 @@ footer .wm{position:absolute;left:max(4vw,16px);bottom:-.17em;font-size:clamp(15
         <div class="fi"><label class="k" for="flagSearch"><span>SEARCH_FLAG</span><span id="flagCount"></span></label><input type="search" id="flagSearch" autocomplete="off"></div>
         <div class="chips scroll" id="flagCats"></div>
         <div class="flag-grid" id="flagGrid"></div>
+        <div class="cbox" id="cbox" hidden>
+          <div class="cb-head"><span class="m">CUSTOM_FLAG</span><button class="btn ghost" id="cbBack" type="button" data-i18n="cbBack"></button></div>
+          <div class="cb-grid">
+            <div>
+              <div class="cb-prev" id="cbPrev"></div>
+              <button class="btn" id="cbFileBtn" type="button"></button>
+              <label class="tg" id="cbImgRow"><span data-i18n="cbUseImg"></span><input type="checkbox" class="switch" id="cbUseImg" role="switch"></label>
+            </div>
+            <div>
+              <div class="label"><span data-i18n="cbStripes"></span><span class="m" id="cbCount"></span></div>
+              <div class="cb-sw" id="cbSw"></div>
+              <button class="btn" id="cbAdd" type="button" data-i18n="cbAdd"></button>
+              <div class="fi cb-name"><label class="k" for="cbName"><span data-i18n="cbName"></span></label><input type="text" class="text-input" id="cbName" maxlength="24" autocomplete="off"></div>
+            </div>
+          </div>
+          <div class="cb-foot"><button class="btn" id="cbDel" type="button" data-i18n="cbDel"></button><span class="grow"></span><button class="btn primary" id="cbUse" type="button" data-k="OK"></button></div>
+          <input type="file" id="flagFile" accept="image/*" hidden>
+        </div>
         <div class="sub-sec" id="patternSec"><div class="label" data-i18n="pattern"></div><div class="segctl" id="patternCtl"></div></div>
       </section>
       <section class="sub-sec" id="secText">
-        <label class="tg"><span id="textOnLabel"></span><input type="checkbox" class="switch" id="textOn" role="switch"></label>
+        <label class="tg"><span id="textOnLabel">加上標語</span><input type="checkbox" class="switch" id="textOn" role="switch"></label>
         <div id="textBox">
+          <label class="k txt-k" for="textInput" data-i18n="textLbl"></label>
           <input type="text" class="text-input" id="textInput" maxlength="60" autocomplete="off">
           <div class="chips scroll" id="sloCats"></div>
           <div class="slo" id="sloList"></div>
@@ -408,7 +545,7 @@ footer .wm{position:absolute;left:max(4vw,16px);bottom:-.17em;font-size:clamp(15
       <button class="btn" id="sheetClear" type="button" data-i18n="clear"></button>
       <span class="grow"></span>
       <button class="btn ghost" id="sheetPrev" type="button" data-i18n="prevSlot"></button>
-      <button class="btn primary" id="sheetNext" type="button" data-k="S02"></button>
+      <button class="btn primary" id="sheetNext" type="button" data-k="S02"><span>Next</span></button>
     </div>
   </div>
 </div>
@@ -447,10 +584,12 @@ const I18N = {
     pattern: '排列方式', pAuto: '自動', pConc: '同心', pStraight: '直條', pFlag: '旗面', pGrad: '漸層',
     search: '搜尋旗幟', all: '全部', clear: '清除此格', prevSlot: '上一格', nextSlot: '下一格', done: '完成',
     addText: '加上標語', showText: '顯示文字', textPh: '或自己輸入標語', slotOf: (i, n) => `第 ${i} 格，共 ${n} 格`,
-    empty: '尚未選擇', noText: '無標語', textOnly: '文字',
+    empty: '尚未選擇', noText: '無標語', textOnly: '文字', h1: '驕傲頭像框產生器', hFact: n => `${n} 面驕傲旗 · 照片不上傳`, skip: '跳到設定', source: '原始碼', textLbl: '標語文字',
+    addFlag: '上傳或自訂旗幟', customTag: '自訂', edit: '編輯', cbBack: '返回旗幟列表', cbUpload: '上傳旗幟圖片', cbUpload2: '換一張圖片', cbUseImg: '旗面用原圖',
+    cbStripes: '色條（由上到下）', cbAdd: '加一條色條', cbName: '旗幟名稱', cbDefault: '我的旗', cbUse: '使用這面旗', cbSave: '儲存並使用', cbDel: '刪除這面旗', cbRead: '已讀出 {n} 條色條', cbBad: '讀不到這張圖片',
     slots: n => `${n} 格`, copied: '設定連結已複製', applied: '已套用', resultTitle: '你的頭像', save: '儲存圖片', close: '關閉', failed: '匯出失敗，請再試一次',
     noPhotoYet: '還沒放照片，先輸出只有框的版本', pos: { top: '上方', right: '右側', bottom: '下方', left: '左側', ring: '整圈', base: '底圈', bTop: '上方斜帶', bBottom: '下方斜帶', tTop: '上方文字', tBottom: '下方文字', n: i => `第 ${i} 格` },
-    aboutBody: ['旗幟色碼依各旗幟介紹頁與開源配色資料交叉比對；小眾旗幟在不同來源可能略有差異。', '進步驕傲旗由 Daniel Quasar 設計（2018），採 CC BY-NC-SA 4.0 授權，限非商業使用；雙性人共融版由 Valentino Vecchietti 設計（2021）。身心障礙驕傲旗由 Ann Magill 設計，已釋出為公眾領域。', '台灣同志遊行歷屆主題取自主辦單位公布的年度主題。', '本頁不蒐集任何資料，照片只在頁面中處理。'],
+    aboutBody: ['旗幟色碼依各旗幟介紹頁與開源配色資料交叉比對；無性戀／無浪漫光譜、關係結構與其他微標籤的旗幟主要依 Vexyl Flags（逐面註明設計者與出處）與 hyfetch 的資料。不少微標籤有好幾個版本，這裡各收一到兩個較常見的。', '自訂旗幟只存在你的瀏覽器裡；分享連結只會帶色條，不會帶圖片。', '進步驕傲旗由 Daniel Quasar 設計（2018），採 CC BY-NC-SA 4.0 授權，限非商業使用；雙性人共融版由 Valentino Vecchietti 設計（2021）。身心障礙驕傲旗由 Ann Magill 設計，已釋出為公眾領域。', '台灣同志遊行歷屆主題取自主辦單位公布的年度主題。', '本頁不蒐集任何資料，照片只在頁面中處理。'],
   },
   en: {
     title: 'Pride Frame', download: 'Download', steps: ['Layout', 'Flags & slogans', 'Style', 'Photo', 'Done'],
@@ -470,10 +609,12 @@ const I18N = {
     pattern: 'Pattern', pAuto: 'Auto', pConc: 'Rings', pStraight: 'Stripes', pFlag: 'Flag', pGrad: 'Gradient',
     search: 'Search flags', all: 'All', clear: 'Clear slot', prevSlot: 'Previous', nextSlot: 'Next slot', done: 'Done',
     addText: 'Add a slogan', showText: 'Show text', textPh: 'Or type your own', slotOf: (i, n) => `Slot ${i} of ${n}`,
-    empty: 'Not chosen', noText: 'No slogan', textOnly: 'Text',
+    empty: 'Not chosen', noText: 'No slogan', textOnly: 'Text', h1: 'Pride avatar frame maker', hFact: n => `${n} Pride flags · photo stays on your device`, skip: 'Skip to settings', source: 'Source code', textLbl: 'Slogan text',
+    addFlag: 'Upload or make a flag', customTag: 'Custom', edit: 'Edit', cbBack: 'Back to flags', cbUpload: 'Upload a flag image', cbUpload2: 'Use another image', cbUseImg: 'Use the image for Flag pattern',
+    cbStripes: 'Stripes (top to bottom)', cbAdd: 'Add a stripe', cbName: 'Flag name', cbDefault: 'My flag', cbUse: 'Use this flag', cbSave: 'Save and use', cbDel: 'Delete this flag', cbRead: 'Found {n} stripes', cbBad: "Couldn't read that image",
     slots: n => `${n} slot${n > 1 ? 's' : ''}`, copied: 'Settings link copied', applied: 'Applied', resultTitle: 'Your avatar', save: 'Save image', close: 'Close', failed: 'Export failed — please try again',
     noPhotoYet: 'No photo yet — exporting the frame only', pos: { top: 'Top', right: 'Right', bottom: 'Bottom', left: 'Left', ring: 'Whole ring', base: 'Base ring', bTop: 'Upper band', bBottom: 'Lower band', tTop: 'Top text', tBottom: 'Bottom text', n: i => `Slot ${i}` },
-    aboutBody: ['Flag colours were cross-checked against flag guides and open colour datasets; some smaller flags vary slightly between sources.', 'The Progress Pride flag is by Daniel Quasar (2018), licensed CC BY-NC-SA 4.0 for non-commercial use; the intersex-inclusive version is by Valentino Vecchietti (2021). The Disability Pride flag by Ann Magill is in the public domain.', 'Taiwan Pride themes are the annual themes announced by the organisers.', 'This page collects no data; your photo is processed only within the page.'],
+    aboutBody: ['Flag colours were cross-checked against flag guides and open colour datasets. Ace/aro-spectrum, relationship and other micro-label flags mostly follow Vexyl Flags (which records each designer and source) and hyfetch. Many micro-labels have several versions; one or two common ones are included here.', 'Custom flags stay in your browser; a settings link carries their stripes but not the image.', 'The Progress Pride flag is by Daniel Quasar (2018), licensed CC BY-NC-SA 4.0 for non-commercial use; the intersex-inclusive version is by Valentino Vecchietti (2021). The Disability Pride flag by Ann Magill is in the public domain.', 'Taiwan Pride themes are the annual themes announced by the organisers.', 'This page collects no data; your photo is processed only within the page.'],
   },
 };
 let LANG = (() => { try { const s = localStorage.getItem('prideFrame.lang'); if (s) return s; } catch (e) { } return (navigator.languages || [navigator.language || 'en']).some(l => /^zh/i.test(l)) ? 'zh' : 'en'; })();
@@ -528,7 +669,9 @@ function textWidth(txt, fs, weight, family, sp) { mctx.font = `${weight} ${fs}px
 /* ================================================================
    旗幟資料（色碼由上到下）
    ================================================================ */
-const GROUPS = [['core', '彩虹與綜合', 'Rainbow & combined'], ['gender', '性別認同', 'Gender'], ['orient', '性傾向與浪漫傾向', 'Orientation'], ['community', '社群', 'Community'], ['mix', '色帶組合', 'Colour sets']];
+const GROUPS = [['core', '彩虹與綜合', 'Rainbow & combined'], ['gender', '性別認同', 'Gender'], ['orient', '性傾向與浪漫傾向', 'Orientation'], ['ace', '無性戀光譜', 'Ace spectrum'], ['aro', '無浪漫光譜', 'Aro spectrum'], ['relation', '關係結構', 'Relationships'], ['community', '社群', 'Community'], ['mine', '自訂旗幟', 'Your flags'], ['mix', '色帶組合', 'Colour sets']];
+const GORDER = Object.fromEntries(GROUPS.map((g, i) => [g[0], i]));
+const inG = (f, g) => Array.isArray(f.g) ? f.g.includes(g) : f.g === g;
 const FLAGS = [
   { id: 'rainbow', g: 'core', zh: '彩虹旗', en: 'Rainbow', c: ['#E40303', '#FF8C00', '#FFED00', '#008026', '#004CFF', '#732982'] },
   { id: 'progress-intersex', g: 'core', zh: '雙性人共融進步旗', en: 'Intersex-Inclusive Progress', c: ['#E22016', '#F28917', '#EFE524', '#78B82A', '#2C58A4', '#6D2380'], decor: 'progress-intersex' },
@@ -538,6 +681,7 @@ const FLAGS = [
   { id: 'baker9', g: 'core', zh: '2017 九色彩虹旗', en: '2017 Rainbow', c: ['#CD66FF', '#FF6599', '#FF0000', '#FF8E00', '#FFFF00', '#008E00', '#00C0C0', '#400098', '#8E008E'] },
   { id: 'pastel', g: 'core', zh: '粉彩彩虹', en: 'Pastel Rainbow', c: ['#F59679', '#F9CE7B', '#FCF37C', '#9FFD7C', '#7BA1FB', '#AC7CFA'] },
   { id: 'queer', g: 'core', zh: '酷兒', en: 'Queer', c: ['#000000', '#9AD9EA', '#00A3E8', '#B5E51D', '#FFFFFF', '#FFC90E', '#FC6667', '#FEAEC9', '#000000'] },
+  { id: 'questioning', g: 'core', zh: '探索中', en: 'Questioning', c: ['#EC732E', '#F4EB24', '#55B047', '#4B63AD'], decor: 'question', prefer: 'flag' },
   { id: 'trans', g: 'gender', zh: '跨性別', en: 'Transgender', c: ['#5BCEFA', '#F5A9B8', '#FFFFFF', '#F5A9B8', '#5BCEFA'] },
   { id: 'nonbinary', g: 'gender', zh: '非二元', en: 'Non-binary', c: ['#FCF434', '#FFFFFF', '#9C59D1', '#2C2C2C'] },
   { id: 'intersex', g: 'gender', zh: '雙性人', en: 'Intersex', c: ['#FFD800'], decor: 'circle' },
@@ -555,6 +699,19 @@ const FLAGS = [
   { id: 'neutrois', g: 'gender', zh: '中性', en: 'Neutrois', c: ['#FFFFFF', '#2F9D1D', '#000000'] },
   { id: 'maverique', g: 'gender', zh: '獨性', en: 'Maverique', c: ['#FFF433', '#FFFFFF', '#F49621'] },
   { id: 'gnc', g: 'gender', zh: '性別不從眾', en: 'Gender Nonconforming', c: ['#50284D', '#96467B', '#5C96F7', '#FFE6F7', '#5C96F7', '#96467B', '#50284D'], w: [4, 1, 1, 1, 1, 1, 4] },
+  { id: 'xenogender', g: 'gender', zh: '異種性別', en: 'Xenogender', c: ['#FF6691', '#FF9897', '#FFB783', '#FBFEA7', '#84BBFF', '#9D84FF', '#A316FE'] },
+  { id: 'genderfae', g: 'gender', zh: '仙子性別', en: 'Genderfae', c: ['#97C3A5', '#C3DEAE', '#F9FACD', '#FFFFFF', '#FCA2C4', '#DB8AE4', '#A97EDD'] },
+  { id: 'genderfaun', g: 'gender', zh: '牧神性別', en: 'Genderfaun', c: ['#FDC689', '#FFF09B', '#FAF9CD', '#FFFFFF', '#8EDED9', '#8CACDE', '#9782EC'] },
+  { id: 'gendervoid', g: 'gender', zh: '虛空性別', en: 'Gendervoid', c: ['#08114A', '#4A484B', '#000000', '#4A484B', '#08114A'] },
+  { id: 'graygender', g: 'gender', zh: '灰性別', en: 'Graygender', c: ['#BFBEBE', '#FFFFFF', '#082384', '#FFFFFF', '#515151'], w: [4, 1, 4, 1, 4] },
+  { id: 'trigender', g: 'gender', zh: '三性別', en: 'Trigender', c: ['#FF95C5', '#9581FF', '#67D966', '#9581FF', '#FF95C5'] },
+  { id: 'polygender', g: 'gender', zh: '多性別', en: 'Polygender', c: ['#000000', '#939393', '#ED94C5', '#F5ED81', '#64BBE6'] },
+  { id: 'multigender', g: 'gender', zh: '複數性別', en: 'Multigender', c: ['#3F47CC', '#00A3E8', '#FB7F27', '#00A3E8', '#3F47CC'] },
+  { id: 'androgyne', g: 'gender', zh: '兩性兼具', en: 'Androgyne', c: ['#FE007F', '#9832FF', '#00B8E7'] },
+  { id: 'boyflux', g: 'gender', zh: '男性通量', en: 'Boyflux', c: ['#D6E9F9', '#6FABF5', '#02366F', '#9FEDAA', '#02366F', '#6FABF5', '#D6E9F9'] },
+  { id: 'girlflux', g: 'gender', zh: '女性通量', en: 'Girlflux', c: ['#F9E6D6', '#F3526C', '#C00310', '#E9C587', '#C00310', '#F3526C', '#F9E6D6'] },
+  { id: 'aporagender', g: 'gender', zh: '離性別', en: 'Aporagender', c: ['#F37CCA', '#E1BDF0', '#FFF982', '#E1BDF0', '#7BBBDD'] },
+  { id: 'transneutral', g: 'gender', zh: '跨中性', en: 'Transneutral', c: ['#74DFFF', '#FFFDB3', '#FFFC75', '#FFF200', '#FFFC75', '#FFFDB3', '#FE8CBF'] },
   { id: 'lesbian', g: 'orient', zh: '女同志', en: 'Lesbian', c: ['#D52D00', '#FF9A56', '#FFFFFF', '#D362A4', '#A30262'] },
   { id: 'lesbian7', g: 'orient', zh: '女同志（七色）', en: 'Lesbian (7-stripe)', c: ['#D52D00', '#EF7627', '#FF9A56', '#FFFFFF', '#D162A4', '#B55690', '#A30262'] },
   { id: 'gay', g: 'orient', zh: '男同志', en: 'Gay men', c: ['#078D70', '#26CEAA', '#98E8C1', '#FFFFFF', '#7BADE2', '#5049CC', '#3D1A78'] },
@@ -562,22 +719,74 @@ const FLAGS = [
   { id: 'pan', g: 'orient', zh: '泛性戀', en: 'Pansexual', c: ['#FF218C', '#FFD800', '#21B1FF'] },
   { id: 'polysexual', g: 'orient', zh: '多性戀', en: 'Polysexual', c: ['#F714BA', '#01D66A', '#1594F6'] },
   { id: 'omni', g: 'orient', zh: '全性戀', en: 'Omnisexual', c: ['#FE9ACE', '#FF53BF', '#200044', '#6760FE', '#8EA6FF'] },
-  { id: 'ace', g: 'orient', zh: '無性戀', en: 'Asexual', c: ['#000000', '#A3A3A3', '#FFFFFF', '#800080'] },
-  { id: 'aro', g: 'orient', zh: '無浪漫傾向', en: 'Aromantic', c: ['#3DA542', '#A7D379', '#FFFFFF', '#A9A9A9', '#000000'] },
-  { id: 'aroace', g: 'orient', zh: '無性無浪漫', en: 'Aroace', c: ['#E28C00', '#ECCD00', '#FFFFFF', '#62AEDC', '#203856'] },
-  { id: 'demisexual', g: 'orient', zh: '半性戀', en: 'Demisexual', c: ['#FFFFFF', '#6E0070', '#D2D2D2'], w: [2, 1, 2], decor: 'hoist', decorColor: '#000000' },
-  { id: 'demiromantic', g: 'orient', zh: '半浪漫', en: 'Demiromantic', c: ['#FFFFFF', '#338B37', '#D2D2D2'], w: [2, 1, 2], decor: 'hoist', decorColor: '#000000' },
-  { id: 'graysexual', g: 'orient', zh: '灰性戀', en: 'Graysexual', c: ['#740194', '#AEB1AA', '#FFFFFF', '#AEB1AA', '#740194'] },
   { id: 'abrosexual', g: 'orient', zh: '流性戀', en: 'Abrosexual', c: ['#46D294', '#A3E9CA', '#FFFFFF', '#F78BB3', '#EE1766'] },
-  { id: 'polyam', g: 'orient', zh: '多重伴侶', en: 'Polyamory', c: ['#009FE3', '#E50051', '#340C46'], decor: 'polyam' },
+  { id: 'biromantic', g: 'orient', zh: '雙浪漫', en: 'Biromantic', c: ['#E55AA2', '#A48CBA', '#597DC6'], w: [2, 1, 2], decor: 'romheart', heart: ['#D70170', '#734F95', '#0038A7'] },
+  { id: 'panromantic', g: 'orient', zh: '泛浪漫', en: 'Panromantic', c: ['#FF90C6', '#FFEC80', '#90D8FF'], decor: 'romheart', heart: ['#FF218C', '#FFD800', '#21B1FF'] },
+  { id: 'polyromantic', g: 'orient', zh: '多浪漫', en: 'Polyromantic', c: ['#F983DB', '#78E8AE', '#82C3FB'], decor: 'romheart', heart: ['#F714BA', '#01D66A', '#1594F6'] },
+  { id: 'homoromantic', g: 'orient', zh: '同浪漫', en: 'Homoromantic', c: ['#F28181', '#FFC680', '#FFF680', '#80C093', '#80A6FF', '#BA83C3'] },
+  { id: 'omniromantic', g: 'orient', zh: '全浪漫', en: 'Omniromantic', c: ['#FFC8E4', '#FFA1DB', '#887399', '#ABA7FF', '#C0CEFF'], decor: 'romheart', heart: ['#FE9ACE', '#FF53BF', '#200044', '#6760FE', '#8EA6FF'] },
+  { id: 'multiromantic', g: 'orient', zh: '多元浪漫', en: 'Multiromantic', c: ['#9C77E9', '#DCDCDC', '#C0F0FC', '#FFA4EA'], decor: 'romheart', heart: ['#724EC8', '#FFFFFF', '#A0EFFE', '#FF3D9A'] },
+  { id: 'abroromantic', g: 'orient', zh: '流浪漫', en: 'Abroromantic', c: ['#BAE5C9', '#DAF2E4', '#FBFBFB', '#F3CADB', '#ECA2B7'] },
+  { id: 'sapphic', g: 'orient', zh: '莎芙（Sapphic）', en: 'Sapphic', c: ['#FD8BA8', '#FBF2FF', '#FD8BA8'], decor: 'emblem', emblem: 'violet' },
+  { id: 'achillean', g: 'orient', zh: '阿基里斯（Achillean）', en: 'Achillean', c: ['#9AC6E9', '#FAFDEA', '#9AC6E9'], decor: 'emblem', emblem: 'carnation' },
+  { id: 'androsexual', g: 'orient', zh: '慕男性', en: 'Androsexual', c: ['#00CCFF', '#603524', '#B899DF'] },
+  { id: 'gynesexual', g: 'orient', zh: '慕女性', en: 'Gynesexual', c: ['#F5A9B8', '#8F3F2B', '#5B943A'] },
+  { id: 'autosexual', g: 'orient', zh: '自性戀', en: 'Autosexual', c: ['#99D9EA', '#7F7F7F'] },
+  { id: 'unlabeled', g: 'orient', zh: '不設標籤', en: 'Unlabeled', c: ['#DCFDE0', '#FDFEF6', '#D8F0FA', '#FEE0BC'] },
+  { id: 'ace', g: 'ace', zh: '無性戀', en: 'Asexual', c: ['#000000', '#A3A3A3', '#FFFFFF', '#800080'] },
+  { id: 'ace-spectrum', g: 'ace', zh: '無性戀光譜旗', en: 'Ace spectrum', c: ['#151847', '#7657AE', '#DA92B4', '#FFECED'] },
+  { id: 'graysexual', g: 'ace', zh: '灰性戀', en: 'Graysexual', c: ['#740194', '#AEB1AA', '#FFFFFF', '#AEB1AA', '#740194'] },
+  { id: 'demisexual', g: 'ace', zh: '半性戀', en: 'Demisexual', c: ['#FFFFFF', '#6E0070', '#D2D2D2'], w: [2, 1, 2], decor: 'hoist', decorColor: '#000000' },
+  { id: 'aceflux', g: 'ace', zh: '無性通量（Aceflux）', en: 'Aceflux', c: ['#C82067', '#EC6D87', '#F9D1E1', '#91479B', '#800080'] },
+  { id: 'acespike', g: 'ace', zh: '無性突發（Acespike）', en: 'Acespike', c: ['#000000', '#FFFFFF', '#000000'], w: [1, 2, 1], decor: 'spike', decorColor: '#800080', prefer: 'flag' },
+  { id: 'aegosexual', g: 'ace', zh: '自我缺位性戀（Aego）', en: 'Aegosexual', c: ['#000000', '#A3A3A3', '#FFFFFF', '#800080'], decor: 'aego', prefer: 'flag' },
+  { id: 'cupiosexual', g: 'ace', zh: '渴性戀（Cupio）', en: 'Cupiosexual', c: ['#A0A0A0', '#C8BFE6', '#FFFFFF', '#FFB3DA'] },
+  { id: 'fraysexual', g: 'ace', zh: '褪性戀（Fray）', en: 'Fraysexual', c: ['#3D69B3', '#9AE6DC', '#FFFFFF', '#636363'] },
+  { id: 'akoisexual', g: 'ace', zh: '單向性戀（Litho / Akoi）', en: 'Lithosexual / Akoisexual', c: ['#F9485E', '#FEA06A', '#FEF44C', '#FFFFFF', '#000000'] },
+  { id: 'alloace', g: 'ace', zh: '有浪漫的無性戀（Alloace）', en: 'Alloace', c: ['#C40000', '#F96C6C', '#FFFFFF', '#800080'] },
+  { id: 'aroace', g: ['ace', 'aro'], zh: '無性無浪漫（Aroace）', en: 'Aroace', c: ['#E28C00', '#ECCD00', '#FFFFFF', '#62AEDC', '#203856'] },
+  { id: 'aroace-spectrum', g: ['ace', 'aro'], zh: '無性無浪漫光譜旗', en: 'Aroace spectrum', c: ['#79C49B', '#EAFDFB', '#635A9F', '#11263E'] },
+  { id: 'aspec', g: ['ace', 'aro'], zh: 'A-spec 光譜旗', en: 'A-spec', c: ['#000000', '#3DA542', '#800080', '#999999'], decor: 'aspec', prefer: 'flag' },
+  { id: 'aroaceflux', g: ['ace', 'aro'], zh: '無性無浪漫通量', en: 'Aroaceflux', c: ['#F8575D', '#FE7C85', '#FFCDE5', '#6B8FD5', '#3B3F94'] },
+  { id: 'aro', g: 'aro', zh: '無浪漫傾向', en: 'Aromantic', c: ['#3DA542', '#A7D379', '#FFFFFF', '#A9A9A9', '#000000'] },
+  { id: 'aro-spectrum', g: 'aro', zh: '無浪漫光譜旗', en: 'Aro spectrum', c: ['#3F9F52', '#97CF7C', '#F2FCCF', '#186264', '#052127'] },
+  { id: 'grayromantic', g: 'aro', zh: '灰浪漫', en: 'Grayromantic', c: ['#339933', '#B3B3B3', '#FFFFFF', '#B3B3B3', '#339933'] },
+  { id: 'demiromantic', g: 'aro', zh: '半浪漫', en: 'Demiromantic', c: ['#FFFFFF', '#338B37', '#D2D2D2'], w: [2, 1, 2], decor: 'hoist', decorColor: '#000000' },
+  { id: 'aroflux', g: 'aro', zh: '無浪漫通量（Aroflux）', en: 'Aroflux', c: ['#D5205C', '#EB736F', '#EFE6B0', '#A9D275', '#3CA648'] },
+  { id: 'arospike', g: 'aro', zh: '無浪漫突發（Arospike）', en: 'Arospike', c: ['#000000', '#FFFFFF', '#000000'], w: [1, 2, 1], decor: 'spike', decorColor: '#3DA542', prefer: 'flag' },
+  { id: 'aegoromantic', g: 'aro', zh: '自我缺位浪漫（Aego）', en: 'Aegoromantic', c: ['#000000', '#959595', '#FFFFFF', '#087D16'], decor: 'aego', prefer: 'flag' },
+  { id: 'cupioromantic', g: 'aro', zh: '渴浪漫（Cupio）', en: 'Cupioromantic', c: ['#FCA9A3', '#FDC5C0', '#FFFFFF', '#C8BFE6', '#A0A0A0'] },
+  { id: 'frayromantic', g: 'aro', zh: '褪浪漫（Fray）', en: 'Frayromantic', c: ['#636363', '#BABABA', '#FFFFFF', '#94E7D2', '#226C90'] },
+  { id: 'lithromantic', g: 'aro', zh: '單向浪漫（Litho / Akoi）', en: 'Lithromantic / Akoiromantic', c: ['#E94A53', '#F79F5F', '#F9F746', '#FFFFFF', '#2A2A2A'] },
+  { id: 'quoiromantic', g: 'aro', zh: '疑浪漫（Quoi）', en: 'Quoiromantic', c: ['#000000', '#FFFFFF', '#97DE30', '#4DCFE4'] },
+  { id: 'alloaro', g: 'aro', zh: '有性的無浪漫（Alloaro）', en: 'Alloaro', c: ['#3DA542', '#A8D379', '#FFFFFF', '#FAE34B', '#E8BA00'] },
+  { id: 'polyam', g: 'relation', zh: '多重伴侶', en: 'Polyamory (2022)', c: ['#009FE3', '#E50051', '#340C46'], decor: 'polyam' },
+  { id: 'polyam-pi', g: 'relation', zh: '多重伴侶（π 舊版）', en: 'Polyamory (π, 1995)', c: ['#0000FF', '#FF0000', '#000000'], decor: 'pi' },
+  { id: 'open', g: 'relation', zh: '開放式關係', en: 'Open relationship', c: ['#71EF71', '#C3C3C3', '#FFBC51'], decor: 'openheart', decorColor: '#FF2067' },
+  { id: 'open-2015', g: 'relation', zh: '開放式關係（2015 原版配色）', en: 'Open relationship (2015 colours)', c: ['#B5E51D', '#C3C3C3', '#FFA346'], decor: 'openheart', decorColor: '#DB0F0F' },
+  { id: 'qpr', g: 'relation', zh: '酷兒柏拉圖（QPR）', en: 'Queerplatonic', c: ['#FFF87D', '#FFAEDE', '#FFFFFF', '#7F7F7F', '#0F0F0F'] },
+  { id: 'qpr-heart', g: 'relation', zh: '酷兒柏拉圖（愛心版）', en: 'Queerplatonic (heart)', c: ['#FF93C9', '#2A2A2A', '#7F7F7F', '#FFFFFF', '#7F7F7F', '#2A2A2A', '#FF93C9'], decor: 'heart', decorColor: '#FFF200' },
+  { id: 'polyfidelity', g: 'relation', zh: '封閉式多重伴侶', en: 'Polyfidelity', c: ['#E3E359', '#C79461', '#9630DA'] },
+  { id: 'aroamory', g: ['relation', 'aro'], zh: '無浪漫的多重關係（Aroamory）', en: 'Aroamory', c: ['#ED1B24', '#3DA542', '#A8D379', '#FFFFFF', '#A9A9A9', '#000000'] },
+  { id: 'singleish', g: 'relation', zh: '類單身（Singleish）', en: 'Singleish', c: ['#70397D', '#A5FFFF', '#7D7A8D', '#A5FFFF', '#70397D'] },
+  { id: 'group-rel', g: 'relation', zh: '群體關係', en: 'Group relationship', c: ['#ADAEFF', '#C7BFE6', '#FEAEC9', '#9AD9EA', '#EFE3AF', '#FFFFA5'] },
   { id: 'ally', g: 'community', zh: '直同盟', en: 'Straight Ally', c: ['#000000', '#FFFFFF', '#000000', '#FFFFFF', '#000000', '#FFFFFF'], decor: 'ally' },
   { id: 'disability', g: 'community', zh: '身心障礙驕傲', en: 'Disability Pride', c: ['#CF7280', '#EEDE77', '#E8E8E8', '#7BC2E0', '#3BB07D'], decor: 'disability', bg: '#595959' },
   { id: 'bear', g: 'community', zh: '熊族', en: 'Bear', c: ['#623804', '#D56300', '#FEDD63', '#FEE6B8', '#FFFFFF', '#555555', '#000000'] },
   { id: 'leather', g: 'community', zh: '皮革族', en: 'Leather', c: ['#000000', '#2A2A7F', '#000000', '#2A2A7F', '#FFFFFF', '#2A2A7F', '#000000', '#2A2A7F', '#000000'] },
+  { id: 'butch', g: 'community', zh: 'T（Butch）', en: 'Butch', c: ['#D62C00', '#F07528', '#FF9B57', '#FFFCEE', '#FFCD88', '#FFAD09', '#A16F00'] },
+  { id: 'femme', g: 'community', zh: '婆（Femme）', en: 'Femme', c: ['#8D25AC', '#A359BB', '#C384D7', '#FFFFFF', '#E7BFE8', '#CF72C2', '#A12B96'] },
+  { id: 'femboy', g: 'community', zh: 'Femboy', en: 'Femboy', c: ['#D460A7', '#E4ADCD', '#FFFFFF', '#57CEF8', '#FFFFFF', '#E4ADCD', '#D460A7'] },
+  { id: 'tomboy', g: 'community', zh: 'Tomboy', en: 'Tomboy', c: ['#2F3FB9', '#613A03', '#FEFEFE', '#F1A9B7', '#FEFEFE', '#613A03', '#2F3FB9'] },
   { id: 'poc', g: 'mix', zh: '黑棕（有色人種）', en: 'Black & Brown', c: ['#000000', '#784F17', '#000000'] },
   { id: 'chevron', g: 'mix', zh: '進步旗箭頭五色', en: 'Progress chevron', c: ['#FFFFFF', '#F5A9B8', '#5BCEFA', '#784F17', '#000000'] },
   { id: 'pi12', g: 'mix', zh: '進步旗十二色', en: 'Progress, all 12', c: ['#FDD817', '#FFFFFF', '#F4AEC8', '#7BCCE5', '#945516', '#000000', '#E22016', '#F28917', '#EFE524', '#78B82A', '#2C58A4', '#6D2380'] },
 ];
+const EMBLEMS = {
+  // 莎芙旗的紫羅蘭（Commons，公眾領域）；阿基里斯旗的綠康乃馨（Kautr、Intervex，CC0）
+  violet: { vb: "656.2 330.6 288.9 298.5", w: .1806, h: .3109, body: "<path fill=\"#c76bc5\" d=\"m 856.40048,629.09862 c -8.11414,-0.78461 -15.88646,-3.62855 -22.96048,-8.40148 -3.85315,-2.59977 -11.24781,-9.99328 -13.70003,-13.69788 -8.77043,-13.2497 -14.36986,-38.28647 -16.52269,-73.87821 l -0.28067,-4.64 2.6904,-2.62515 c 4.91987,-4.80058 9.60934,-8.20455 15.59008,-11.31645 l 3.45709,-1.79879 3.42291,0.92506 c 14.3136,3.86838 31.37606,9.76 42.5983,14.70906 13.26282,5.84892 23.04605,12.13859 27.77411,17.85596 2.24906,2.71965 5.436,9.18957 7.25588,14.73031 5.34598,16.27625 5.18227,32.91977 -0.44586,45.33238 -2.3577,5.19978 -6.88826,10.57808 -11.53933,13.69863 -4.5728,3.06803 -14.31222,6.8136 -21.14614,8.13232 -6.22685,1.2016 -10.92131,1.48403 -16.19357,0.97424 z\"/><path fill=\"#c76bc5\" d=\"m 702.72,515.5049 c -12.31085,-0.58644 -22.75331,-2.51332 -27.688,-5.10909 -8.1273,-4.2752 -14.6592,-13.99347 -17.22019,-25.62039 -1.26077,-5.72396 -1.60547,-9.23904 -1.58237,-16.13542 0.0341,-10.18157 1.57306,-20.23046 4.45952,-29.12 3.39718,-10.4625 12.15005,-19.02643 22.51104,-22.02515 4.16003,-1.20403 7.38573,-1.60829 12.64,-1.5841 17.67536,0.0814 35.74637,8.58528 54.4,25.59962 8.84307,8.06595 19.11626,19.8896 25.52752,29.38022 2.06442,3.056 2.1687,3.30317 2.49341,5.90848 0.75667,6.07165 -0.91303,14.0553 -4.5176,21.60093 -2.07408,4.34179 -3.77802,6.87526 -5.30122,7.88214 -7.37881,4.87757 -24.22518,8.18548 -47.00211,9.22919 -7.69779,0.35273 -11.20493,0.35152 -18.72,-0.006 z\"/><path fill=\"#c76bc5\" d=\"m 877.75213,515.518 c -25.2745,-1.20887 -44.6409,-5.76784 -48.34173,-11.37997 -5.38429,-8.16496 -8.62432,-19.72208 -7.66778,-27.35069 0.37988,-3.02963 0.84567,-3.86445 6.06333,-10.86739 12.57111,-16.87245 27.64288,-31.01344 42.34723,-39.73197 17.6122,-10.44266 36.65549,-13.21552 50.44909,-7.34579 8.44058,3.59177 15.68336,11.55654 18.68922,20.55216 4.43533,13.27369 5.78646,31.68736 3.23414,44.07651 -1.40265,6.80874 -4.24499,13.45373 -7.7775,18.18266 -3.26848,4.37548 -7.61309,7.97248 -11.57306,9.58156 -2.40393,0.9768 -7.23891,2.20039 -11.17507,2.82807 -8.38326,1.33683 -23.38816,1.97424 -34.24787,1.45485 z\"/><circle fill=\"#f996c9\" cx=\"800.14044\" cy=\"495.73035\" r=\"21.451553\"/><path fill=\"#fff71e\" d=\"m 797.95018,508.46795 c -6.64791,-1.14 -11.64989,-8.09648 -10.45792,-14.54435 1.61609,-8.74228 10.57779,-13.32986 18.46134,-9.45056 4.77613,2.35024 7.6991,7.98595 6.85626,13.21942 -1.15088,7.14634 -7.82026,11.98262 -14.85968,10.77549 z\"/><path fill=\"#c76bc5\" d=\"m 795.84,466.87341 c -1.848,-0.1225 -3.97674,-0.32858 -4.73053,-0.45795 -3.19197,-0.54794 -11.66163,-7.24999 -21.02947,-16.64064 -18.05168,-18.09565 -30.84189,-37.9978 -35.20355,-54.77824 -2.04967,-7.88567 -2.4672,-16.12493 -1.14106,-22.51658 2.31991,-11.18134 9.07683,-20.4431 20.52669,-28.136 10.34666,-6.95168 21.45642,-11.15968 34.37792,-13.02115 4.93021,-0.71027 16.48826,-0.68928 22.08,0.0401 17.06378,2.22573 34.05059,10.16403 44.45741,20.77597 5.89453,6.01069 9.86566,13.55885 11.28822,21.45616 0.69248,3.84438 0.67907,11.1911 -0.0278,15.20496 -1.68429,9.56403 -5.63283,19.57898 -11.74653,29.7935 -9.89734,16.53607 -28.15856,36.60464 -41.33552,45.42666 -3.21881,2.15501 -4.12524,2.45805 -8.08195,2.70182 -1.58061,0.0974 -3.59382,0.22141 -4.47382,0.27562 -0.88,0.0542 -3.112,-0.003 -4.96,-0.12419 z\"/>" },
+  carnation: { vb: "0 0 3200 1926.4", full: true, body: "<path d=\"m 86.427343,50.733357 c -0.290461,1.389628 0.781508,1.672247 1.754719,2.245218 0.530254,0.312175 0.945519,0.944148 1.590214,1.017737 0.633673,0.07233 0.987139,-0.394264 1.480544,-0.689989 0.324952,-0.194719 0.705945,-0.254653 1.041645,-0.426451 0.767525,-0.392838 1.182954,-1.081894 1.206588,-1.927175 -0.644201,0.353137 -1.209988,0.85729 -1.919223,1.083923 -1.866802,0.596659 -3.602548,-0.405395 -5.154487,-1.303263 z\" fill=\"#acdd4d\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.054835\" transform=\"matrix(42.689104 0 0 42.689104 -2249 -1069.1268)\"/><path d=\"m 100.95861,47.991609 c -0.27752,0.550653 -0.62605,1.091161 -1.152578,1.434812 -0.647656,0.422723 -1.510648,0.557836 -2.247192,0.755461 -1.364403,0.366078 -2.625443,0.91207 -3.356832,2.196579 -0.243631,0.427822 -0.349463,0.889588 -0.42678,1.370819 1.959418,-1.057657 4.372759,0.29748 6.126217,-1.49173 0.264035,-0.269349 0.478105,-0.578728 0.636415,-0.921008 0.22471,-0.485783 0.35719,-1.009238 0.44575,-1.535379 0.10205,-0.606201 0.19401,-1.220571 -0.025,-1.809554\" fill=\"#659533\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.054835\" transform=\"matrix(42.689104 0 0 42.689104 -2249 -1069.1268)\"/><path d=\"m 79.682643,47.662599 c -1.255337,2.582343 0.244454,5.100255 3.015923,5.57392 1.284783,0.219559 2.416741,-0.346228 3.619107,0.348256 -0.142297,-1.378167 -0.902035,-2.633887 -2.193398,-3.226599 -1.332051,-0.611354 -2.847086,-0.431496 -3.832032,-1.710741 -0.228552,-0.296876 -0.368546,-0.637401 -0.49993,-0.984836 h -0.10967\" fill=\"#659533\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.054835\" transform=\"matrix(42.689104 0 0 42.689104 -2249 -1069.1268)\"/><path d=\"m 90.5948,48.594794 c -1.219858,-0.413401 -1.368077,-1.329858 -1.151534,-2.467574 -1.115343,0.350506 -0.978969,1.170069 -0.570393,2.028072 0.127052,0.266826 0.190496,0.601649 0.488415,0.732814 0.429028,0.188906 0.895564,-0.0323 1.233512,-0.293312\" fill=\"#acdd4d\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.054835\" transform=\"matrix(42.689104 0 0 42.689104 -2249 -1069.1268)\"/><path d=\"m 92.459188,46.017548 c 0.153538,0.523125 0.367394,1.036161 0.366407,1.590213 -0.003,1.622786 -1.364074,2.398811 -2.72431,2.796584 v 0.109669 c 0.680721,0.400022 1.438101,0.588763 2.190656,0.238094 0.30576,-0.142461 0.534915,-0.397554 0.832395,-0.551037 0.299509,-0.154525 0.813586,-0.0879 0.977707,-0.43857 0.137746,-0.294354 -0.02972,-0.692456 -0.03186,-1.003205 -0.0088,-1.286045 -0.09311,-2.492798 -1.610996,-2.741748\" fill=\"#acdd4d\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.054835\" transform=\"matrix(42.689104 0 0 42.689104 -2249 -1069.1268)\"/><path d=\"m 89.552935,50.185008 c -1.388695,-0.389219 -2.347156,-1.484712 -2.387569,-2.961088 -0.0147,-0.53678 0.157212,-1.065553 0.249005,-1.590214 -1.655796,0.342389 -1.664899,1.584237 -1.54492,2.961088 0.03131,0.359059 -0.134455,0.834807 0.114496,1.142706 0.213088,0.263482 0.650726,0.254708 0.93691,0.406875 0.895016,0.475803 1.877713,1.181529 2.632078,0.04063\" fill=\"#acdd4d\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.054835\" transform=\"matrix(42.689104 0 0 42.689104 -2249 -1069.1268)\"/><path d=\"m 89.443265,45.249861 c 1.260491,0.314479 1.640498,1.122527 1.370874,2.357903 1.023769,-0.407752 1.041206,-1.10805 0.558713,-1.972687 -0.153647,-0.275381 -0.311681,-0.557672 -0.621554,-0.678144 -0.454966,-0.176898 -0.940584,0.02391 -1.308033,0.292928\" fill=\"#acdd4d\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.054835\" transform=\"matrix(42.689104 0 0 42.689104 -2249 -1069.1268)\"/><path d=\"m 92.514023,45.743376 c 0.749758,-0.423655 1.05327,-1.34225 0.435938,-2.054447 -0.278397,-0.321168 -0.689714,-0.443176 -1.010444,-0.707371 -0.272694,-0.224659 -0.431771,-0.593698 -0.760561,-0.747291 -0.486496,-0.227346 -0.949687,0.145148 -1.406681,0.264853 -0.423545,0.110931 -0.855974,0.08105 -1.26115,0.274065 -0.599017,0.285416 -1.737555,1.571735 -0.878456,2.209027 0.31574,0.234255 1.118469,-0.75261 1.426971,-0.909767 0.974362,-0.496257 2.550483,-0.431935 3.191285,0.580154 0.206234,0.325665 0.206399,0.721189 0.263098,1.090777\" fill=\"#acdd4d\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.054835\" transform=\"matrix(42.689104 0 0 42.689104 -2249 -1069.1268)\"/><path d=\"m 91.965673,41.521084 c 0.454527,0.628573 1.258627,0.914537 1.79102,1.48515 0.824389,0.883665 1.541136,2.493291 1.462997,3.724171 -0.03241,0.510788 -0.259096,0.994651 -0.402599,1.480544 1.044826,-0.08834 2.187586,-0.674031 2.16971,-1.864389 -0.0084,-0.556026 -0.296438,-1.045867 -0.34217,-1.590214 -0.03652,-0.434183 0.372274,-0.881472 0.170153,-1.297121 -0.207276,-0.426232 -0.751294,-0.344857 -1.068898,-0.630876 -0.306911,-0.276423 -0.429139,-0.704026 -0.733966,-0.991526 -0.868421,-0.819234 -2.015404,-0.652481 -3.046247,-0.315739\" fill=\"#acdd4d\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.054835\" transform=\"matrix(42.689104 0 0 42.689104 -2249 -1069.1268)\"/><path d=\"m 84.562954,47.498095 c 0.21775,-0.754146 0.207606,-1.567677 0.480245,-2.303069 0.70611,-1.904254 2.291882,-2.827455 4.071057,-3.509437 -0.572861,-0.707262 -1.909353,-0.775915 -2.686913,-0.393935 -0.454033,0.223069 -0.797684,0.61958 -1.261204,0.825266 -0.444328,0.197132 -1.074381,0.04645 -1.394124,0.479861 -0.317714,0.430674 0.06366,1.14627 -0.09015,1.666051 -0.344363,1.163323 -0.541221,2.696399 0.881088,3.235263\" fill=\"#acdd4d\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.054835\" transform=\"matrix(42.689104 0 0 42.689104 -2249 -1069.1268)\"/>" },
+};
 const FLAG = Object.fromEntries(FLAGS.map(x => [x.id, x]));
 const getFlag = id => FLAG[id] || null;
 const weightsOf = fl => fl.w || fl.c.map(() => 1);
@@ -590,11 +799,13 @@ const SLOGANS = [
   { id: 'classic', zh: '經典口號', en: 'Classics', items: ["WE'RE HERE, WE'RE QUEER", 'GAY IS GOOD', 'OUT OF THE CLOSETS, INTO THE STREETS', 'SILENCE = DEATH', 'BE BOLD, BE PROUD', 'PRIDE IS A PROTEST', 'QUEER AND HERE', 'BORN THIS WAY', 'LOVE HAS NO GENDER', 'EQUALITY FOR ALL', 'HUMAN RIGHTS FOR ALL', 'LOVE IS A HUMAN RIGHT', 'EXISTENCE IS RESISTANCE', 'QUEER JOY IS RESISTANCE', 'YOU ARE VALID', 'FREE TO BE ME', 'VISIBILITY MATTERS', 'RAINBOWS REIGN'] },
   { id: 'trans', zh: '跨性別與多元性別', en: 'Trans & gender', items: ['TRANS RIGHTS ARE HUMAN RIGHTS', 'PROTECT TRANS KIDS', 'PROTECT THE DOLLS', 'TRANS JOY', 'TRANS IS BEAUTIFUL', 'NONBINARY AND PROUD', 'GENDER IS A SPECTRUM', 'INTERSEX INCLUSION', 'RESPECT MY PRONOUNS'] },
   { id: 'ally', zh: '盟友', en: 'Allies', items: ['PROUD ALLY', 'FREE MOM HUGS', 'FREE DAD HUGS', 'SAFE SPACE', 'YOU ARE WELCOME HERE', 'LOVE YOUR NEIGHBOR'] },
+  { id: 'aspec', zh: '無性與無浪漫', en: 'Ace & aro', items: ['ACE AND PROUD', 'ARO AND PROUD', 'AROACE AND PROUD', 'NOTHING IS MISSING', 'NO ROMANCE NEEDED', 'ACE IS VALID', 'ARO IS VALID', 'LOVE COMES IN MANY FORMS'] },
+  { id: 'rel', zh: '關係結構', en: 'Relationships', items: ['LOVE IS NOT A HIERARCHY', 'LOVE IS NOT A PIE', 'FRIENDSHIP IS LOVE TOO', 'PLATONIC LOVE IS REAL LOVE', 'MORE LOVE, NOT LESS', 'OUR RELATIONSHIP, OUR RULES', 'ALL LOVE IS VALID'] },
   { id: 'dis', zh: '身心障礙', en: 'Disability', items: ['DISABILITY PRIDE', 'NOTHING ABOUT US WITHOUT US', 'ACCESS IS LOVE'] },
-  { id: 'zh', zh: '中文', en: 'Chinese', items: ['驕傲做自己', '與同志站在一起', '愛最大', '愛無差別', '愛就是愛', '做自己最美', '你值得被愛', '同志驕傲', '彩虹驕傲', '婚姻平權', '性別平權', '跨性別權益就是人權', '保護跨性別孩子', '我們都一樣', '性別多元，彼此尊重', '平權路上，我們同行'] },
+  { id: 'zh', zh: '中文', en: 'Chinese', items: ['驕傲做自己', '與同志站在一起', '愛最大', '愛無差別', '愛就是愛', '做自己最美', '你值得被愛', '同志驕傲', '彩虹驕傲', '婚姻平權', '性別平權', '跨性別權益就是人權', '保護跨性別孩子', '我們都一樣', '性別多元，彼此尊重', '平權路上，我們同行', '無性戀，什麼都不缺', '不談戀愛也很完整', '愛不只一種樣子', '友情也是愛', '每一種關係都值得尊重'] },
   { id: 'tw', zh: '台灣同志遊行', en: 'Taiwan Pride', items: ['聲做伙聽，路做伙行', 'OUR VOICES, OUR JOURNEY', '超．連結', '邁向共融，交織共生', '與多元同行', 'STAND WITH DIVERSITY', '無．限．性', '成人之美', '同志好厝邊', '看見同性戀'] },
 ];
-const proudOf = id => { const fl = getFlag(id); return fl ? fl.en.toUpperCase().replace(/ \(.*\)/, '') + ' AND PROUD' : ''; };
+const proudOf = id => { const fl = getFlag(id); if (!fl) return ''; if (fl.custom) return 'BE PROUD OF WHO YOU ARE'; return fl.en.toUpperCase().replace(/ \(.*\)/, '').replace(/ \/.*$/, '') + ' AND PROUD'; };
 
 /* ================================================================
    配色風格（彩度、用色、文字顏色一次到位）
@@ -672,6 +883,7 @@ function sg(sl, i, o = {}) {
   if (!fl) return { style: 'ghost', span: o.span || 1, slot: i, textHint: textAllowed || (s.textCapable && s.textOn !== false && s._wire) };
   let p = s.pattern && s.pattern !== 'auto' ? s.pattern : (o.pattern || 'concentric');
   if ((!s.pattern || s.pattern === 'auto') && o.accent) p = fl.c.length === 1 ? 'solid' : (o.pattern || 'straight');
+  if ((!s.pattern || s.pattern === 'auto') && (fl.prefer === 'flag' || (fl.img && fl.useImg !== false))) p = 'flag';
   if (fl.c.length === 1 && p !== 'flag') p = 'solid';
   return { flag: fl.id, style: p, span: o.span || 1, slot: i, text: textAllowed ? (s.text || '') : '', fg: 'auto', bg: 'auto', emblem: true };
 }
@@ -712,10 +924,19 @@ function polar(geom, b0, b1, ra, rb, full) {
   for (let i = 1; i < nE; i++) { const r = ra + (rb - ra) * i / nE; pts.push(P(r, geom.ang(b0, r, 1))); }
   return { d: 'M' + pts.map(p => f2(p[0]) + ',' + f2(p[1])).join(' L') + ' Z', pts, fill: 'nonzero' };
 }
-function flagRect(fl, x, y, w, h, uid, vivid) {
+function flagRect(fl, x, y, w, h, uid, vivid, noBase) {
   const T = vivid ? (c => c) : tone;
   const cols = fl.c, ws = weightsOf(fl), tot = ws.reduce((a, b) => a + b, 0);
   let out = '';
+  if (fl.img && fl.useImg !== false) return `<image href="${fl.img}" x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" preserveAspectRatio="xMidYMid slice"/>`;
+  if (fl.decor === 'aspec') {
+    // 四等分：黑、綠、紫、灰＋白色四角星（羅盤）
+    const q = cols, hw = w / 2, hh = h / 2;
+    out += [[x, y], [x + hw, y], [x, y + hh], [x + hw, y + hh]].map(([qx, qy], i) => `<rect x="${f2(qx)}" y="${f2(qy)}" width="${f2(hw + .6)}" height="${f2(hh + .6)}" fill="${T(q[i])}"/>`).join('');
+    const cx = x + w / 2, cy = y + h / 2, ro = h * 5 / 12, ri = h * 1.46 / 12;
+    out += `<polygon points="${Array.from({ length: 8 }, (_, k) => { const a = rad(-90 + k * 45), r = k % 2 ? ri : ro; return f2(cx + r * Math.cos(a)) + ',' + f2(cy + r * Math.sin(a)); }).join(' ')}" fill="#FFFFFF"/>`;
+    return out;
+  }
   if (fl.decor === 'disability') {
     out += `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" fill="${T(fl.bg)}"/>`;
     const an = deg(Math.atan2(h, w)), bw = h * .36, cx = x + w / 2, cy = y + h / 2, Lg = Math.hypot(w, h) * 1.2;
@@ -723,7 +944,7 @@ function flagRect(fl, x, y, w, h, uid, vivid) {
     return out;
   }
   let yy = y;
-  cols.forEach((c, i) => { const hh = h * ws[i] / tot; out += `<rect x="${f2(x)}" y="${f2(yy)}" width="${f2(w)}" height="${f2(hh + .6)}" fill="${T(c)}"/>`; yy += hh; });
+  if (!noBase) cols.forEach((c, i) => { const hh = h * ws[i] / tot; out += `<rect x="${f2(x)}" y="${f2(yy)}" width="${f2(w)}" height="${f2(hh + .6)}" fill="${T(c)}"/>`; yy += hh; });
   const u = h;
   const chev = (o, col) => o >= 0
     ? `<polygon points="${f2(x)},${f2(y)} ${f2(x + o * u)},${f2(y)} ${f2(x + o * u + u / 2)},${f2(y + h / 2)} ${f2(x + o * u)},${f2(y + h)} ${f2(x)},${f2(y + h)}" fill="${T(col)}"/>`
@@ -738,6 +959,35 @@ function flagRect(fl, x, y, w, h, uid, vivid) {
     out += `<polygon points="${f2(x)},${f2(y)} ${f2(x + h * .58)},${f2(y + h / 2)} ${f2(x)},${f2(y + h)}" fill="#FFFFFF"/>`;
     const hx = x + h * .2, hy = y + h / 2, s = h * .13;
     out += `<path d="M${f2(hx)},${f2(hy + s * .9)} C${f2(hx - s * 1.4)},${f2(hy)} ${f2(hx - s * .7)},${f2(hy - s)} ${f2(hx)},${f2(hy - s * .35)} C${f2(hx + s * .7)},${f2(hy - s)} ${f2(hx + s * 1.4)},${f2(hy)} ${f2(hx)},${f2(hy + s * .9)} Z" fill="${T('#FFB900')}"/>`;
+  } else if (fl.decor === 'spike') {
+    // 三個三角形：灰、主色、灰（底邊在 3/4 高，頂點在 1/4 高）
+    const tri = (i, col) => `<polygon points="${f2(x + w * i / 3)},${f2(y + h * .75)} ${f2(x + w * (i + 1) / 3)},${f2(y + h * .75)} ${f2(x + w * (i + .5) / 3)},${f2(y + h * .25)}" fill="${T(col)}"/>`;
+    out += tri(0, '#A3A3A3') + tri(1, fl.decorColor) + tri(2, '#A3A3A3');
+  } else if (fl.decor === 'aego') {
+    const id = uid + '-ag' + (UID++);
+    out += `<clipPath id="${id}"><polygon points="${f2(x)},${f2(y)} ${f2(x + w)},${f2(y)} ${f2(x + w / 2)},${f2(y + h)}"/></clipPath><g clip-path="url(#${id})">`;
+    [...cols].reverse().forEach((c, i) => out += `<rect x="${f2(x)}" y="${f2(y + i * h / cols.length)}" width="${f2(w)}" height="${f2(h / cols.length + .6)}" fill="${T(c)}"/>`);
+    out += '</g>';
+  } else if (fl.decor === 'pi') {
+    out += `<text x="${f2(x + w * .505)}" y="${f2(y + h * .61)}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="${f2(h * .5)}" fill="${T('#FFFF00')}">π</text>`;
+  } else if (fl.decor === 'openheart') {
+    // 無限愛心（Opensofias，CC0）
+    const bw = w * .22, bh = h * .3, k = Math.min(bw / 208, bh / 172.4), cx = x + w * .488, cy = y + h * .483;
+    out += `<g transform="translate(${f2(cx - 104 * k)} ${f2(cy - 86.2 * k)}) scale(${(+k.toFixed(5))}) translate(-88 -46.9)" fill="none" stroke="${T(fl.decorColor || '#DB0F0F')}" stroke-width="16"><path d="M192 128c128 128 128-128 0 0s-128-128 0 0z"/><path d="M192 80c64-64 128 0 0 128C64 80 128 16 192 80z"/></g>`;
+  } else if (fl.decor === 'romheart') {
+    // 浪漫傾向旗：淡色條底＋同位置的飽和色愛心（愛心高度＝旗高，寬約 1.08 倍）
+    const id = uid + '-rh' + (UID++), cx = x + w / 2, H = h, hp = (u, v) => f2(cx + u * H) + ',' + f2(y + v * H);
+    const d = `M${hp(0, 1)} C${hp(-.27, .82)} ${hp(-.54, .56)} ${hp(-.54, .3)} C${hp(-.54, .1)} ${hp(-.41, 0)} ${hp(-.27, 0)} C${hp(-.12, 0)} ${hp(-.03, .07)} ${hp(0, .15)} C${hp(.03, .07)} ${hp(.12, 0)} ${hp(.27, 0)} C${hp(.41, 0)} ${hp(.54, .1)} ${hp(.54, .3)} C${hp(.54, .56)} ${hp(.27, .82)} ${hp(0, 1)} Z`;
+    out += `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">`;
+    let yy = y; fl.heart.forEach((c, i) => { const hh = h * ws[i] / tot; out += `<rect x="${f2(x)}" y="${f2(yy)}" width="${f2(w)}" height="${f2(hh + .6)}" fill="${T(c)}"/>`; yy += hh; });
+    out += '</g>';
+  } else if (fl.decor === 'emblem') {
+    const e = EMBLEMS[fl.emblem], ew = e.full ? w : w * e.w, eh = e.full ? h : h * e.h;
+    out += `<svg x="${f2(x + (w - ew) / 2)}" y="${f2(y + (h - eh) / 2)}" width="${f2(ew)}" height="${f2(eh)}" viewBox="${e.vb}" preserveAspectRatio="xMidYMid meet" overflow="visible">${e.body.replace(/fill="(#[0-9a-fA-F]{6})"/g, (m, c) => `fill="${T(c)}"`)}</svg>`;
+  } else if (fl.decor === 'heart') {
+    out += heartPath(x + w / 2, y + h * .5, h * .2, T(fl.decorColor));
+  } else if (fl.decor === 'question') {
+    out += `<text x="${f2(x + w / 2)}" y="${f2(y + h * .86)}" text-anchor="middle" font-family="'Archivo Black','Arial Black',sans-serif" font-size="${f2(h * .92)}" fill="#FFFFFF" stroke="#141414" stroke-width="${f2(h * .014)}" paint-order="stroke">?</text>`;
   } else if (fl.decor === 'ally') {
     const cx = x + w / 2, id = uid + '-al' + (UID++);
     out += `<clipPath id="${id}"><path d="M${f2(cx - h * .52)},${f2(y + h)} L${f2(cx)},${f2(y)} L${f2(cx + h * .52)},${f2(y + h)} L${f2(cx + h * .26)},${f2(y + h)} L${f2(cx)},${f2(y + h * .5)} L${f2(cx - h * .26)},${f2(y + h)} Z"/></clipPath><g clip-path="url(#${id})">`;
@@ -746,6 +996,7 @@ function flagRect(fl, x, y, w, h, uid, vivid) {
   }
   return out;
 }
+function heartPath(hx, hy, s, fill) { return `<path d="M${f2(hx)},${f2(hy + s * .9)} C${f2(hx - s * 1.4)},${f2(hy)} ${f2(hx - s * .7)},${f2(hy - s)} ${f2(hx)},${f2(hy - s * .35)} C${f2(hx + s * .7)},${f2(hy - s)} ${f2(hx + s * 1.4)},${f2(hy)} ${f2(hx)},${f2(hy + s * .9)} Z" fill="${fill}"/>`; }
 function flagThumb(fl) { const uid = 'th' + (UID++); return `<svg viewBox="0 0 150 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><clipPath id="${uid}c"><rect width="150" height="100"/></clipPath><g clip-path="url(#${uid}c)">${flagRect(fl, 0, 0, 150, 100, uid, true)}</g></svg>`; }
 
 // 字取代旗上的一條：決定字帶底色、文字色，以及其餘色條
@@ -781,6 +1032,42 @@ function arcText(cfg, uid, mid, spanDeg, rT, txt, fs, color, ctx) {
   const [x0, y0] = P(rb, bottom ? a1 : a0), [x1, y1] = P(rb, bottom ? a0 : a1);
   ctx.defs.push(`<path id="${id}" d="M${f2(x0)},${f2(y0)} A${f2(rb)},${f2(rb)} 0 ${lg} ${bottom ? 0 : 1} ${f2(x1)},${f2(y1)}" fill="none"/>`);
   return `<text font-family="${esc(ty.css)}" font-size="${f2(fs)}" font-weight="${ty.w}" letter-spacing="${f2(sp * fs)}" fill="${color}"><textPath href="#${id}" xlink:href="#${id}" startOffset="50%" text-anchor="middle">${esc(txt)}</textPath></text>`;
+}
+// 旗面：把整面旗「繞」在這一格的弧帶上——色條順著弧走，圖示（愛心、星、箭頭、問號…）保持原比例，
+// 放在旗桿端或正中央；下半圈翻轉，讓圖示對看的人保持正向
+const HOIST_DECOR = ['progress', 'progress-intersex', 'hoist', 'polyam'];
+// 圖示在弧帶上略放大，但仍留在原本那一條色帶裡
+const WRAP_SCALE = { openheart: 1.1, heart: 1.3, pi: 1.4, circle: 1.25 };
+function flagStrip(fl, L, T, E, uid, plain) {
+  const ws = weightsOf(fl), tot = ws.reduce((a, b) => a + b, 0), x0 = -E, len = L + 2 * E;
+  let out = '';
+  if (fl.decor === 'disability' && !fl.img) out += `<rect x="${f2(x0)}" y="0" width="${f2(len)}" height="${f2(T)}" fill="${tone(fl.bg)}"/>`;
+  else if (fl.decor === 'aspec' && !fl.img) {
+    const q = fl.c; [[x0, 0, q[0]], [L / 2, 0, q[1]], [x0, T / 2, q[2]], [L / 2, T / 2, q[3]]].forEach(([x, y, c], i) => out += `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(i % 2 ? L / 2 + E : L / 2 + E + .6)}" height="${f2(T / 2 + .6)}" fill="${tone(c)}"/>`);
+  } else { let y = 0; fl.c.forEach((c, i) => { const h = T * ws[i] / tot; out += `<rect x="${f2(x0)}" y="${f2(y)}" width="${f2(len)}" height="${f2(h + .6)}" fill="${tone(c)}"/>`; y += h; }); }
+  const hoist = HOIST_DECOR.includes(fl.decor);
+  if (plain && !hoist) return out;   // 有標語時中段會被字帶蓋住，只留色條
+  if (fl.img && fl.useImg !== false) { const w = Math.min(1.5 * T, L); return out + flagRect(fl, L / 2 - w / 2, 0, w, T, uid); }
+  if (!fl.decor) return out;
+  const k = hoist ? 1 : (WRAP_SCALE[fl.decor === 'emblem' ? fl.emblem : fl.decor] || 1);
+  if (k > 1) return out + flagRect(fl, L / 2 - .75 * T * k, T / 2 - T * k / 2, 1.5 * T * k, T * k, uid, false, true);
+  const w = Math.min(1.5 * T, L + E);
+  return out + flagRect(fl, hoist ? 0 : L / 2 - w / 2, 0, w, T, uid);
+}
+function wrapFlag(fl, b0, b1, ra, rb, uid, ctx, plain) {
+  const T = rb - ra, rm = (ra + rb) / 2, span = b1 - b0, mid = (b0 + b1) / 2;
+  const flip = Math.sin(rad(mid)) > 0.05, L = rad(span) * rm;
+  const mDeg = Math.min(30, deg(T * 1.2 / ra)), E = rad(mDeg) * rm;   // 接縫斜切時，弧帶兩端多鋪一點
+  const sid = uid + '-fs' + (UID++), cid = sid + 'c';
+  const a0 = b0 - mDeg, a1 = b1 + mDeg, N = Math.max(12, Math.ceil((a1 - a0) / 1.8)), da = (a1 - a0) / N, sw = rad(da) * rb + 7;
+  ctx.defs.push(`<g id="${sid}">${flagStrip(fl, L, T, E, uid, plain)}</g><clipPath id="${cid}"><rect x="${f2(-sw / 2)}" y="-.5" width="${f2(sw)}" height="${f2(T + 1)}"/></clipPath>`);
+  let out = '';
+  for (let i = 0; i < N; i++) {
+    const a = a0 + da * (i + .5), sx = rad(a - b0) * rm, xs = flip ? L - sx : sx;
+    const [px, py] = P(flip ? ra : rb, a);
+    out += `<g transform="translate(${f2(px)} ${f2(py)}) rotate(${f2(flip ? a - 90 : a + 90)})"><g clip-path="url(#${cid})"><use href="#${sid}" xlink:href="#${sid}" x="${f2(-xs)}" opacity=".999"/></g></g>`;
+  }
+  return out;
 }
 function drawSegment(cfg, s, geom, b0, b1, uid, ctx, full) {
   if (s.style === 'empty') return '';
@@ -826,11 +1113,7 @@ function drawSegment(cfg, s, geom, b0, b1, uid, ctx, full) {
       const tot = ws.reduce((a, b) => a + b, 0); let yy = mn;
       cols.forEach((c, i) => { const hh = (mx - mn) * ws[i] / tot; inner += `<rect x="-20" y="${f2(yy)}" width="1120" height="${f2(hh + .7)}" fill="${tone(c)}"/>`; yy += hh; });
     } else if (s.style === 'flag') {
-      let mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9;
-      shape.pts.forEach(([x, y]) => { mnx = Math.min(mnx, x); mny = Math.min(mny, y); mxx = Math.max(mxx, x); mxy = Math.max(mxy, y); });
-      if (full) { mnx = C - r1; mny = C - r1; mxx = C + r1; mxy = C + r1; }
-      let w = Math.max(mxx - mnx, (mxy - mny) * 1.5), h = w / 1.5; if (h < mxy - mny) { h = mxy - mny; w = h * 1.5; }
-      inner += flagRect(fl, (mnx + mxx) / 2 - w / 2, (mny + mxy) / 2 - h / 2, w, h, uid);
+      inner += wrapFlag(fl, b0, b1, r0, r1, uid, ctx, hasText);
     } else if (s.style === 'gradient') {
       const n = Math.max(12, Math.ceil(span / 1.5)), list = cols.length > 1 ? cols : [cols[0], cols[0]];
       for (let i = 0; i < n; i++) {
@@ -895,7 +1178,7 @@ function render(cfg, opt = {}) {
   if (opt.photo) {
     const ph = opt.photo, sc = (2 * R) / Math.min(ph.w, ph.h) * ph.zoom, w = ph.w * sc, h = ph.h * sc;
     ctx.defs.push(`<clipPath id="${uid}-ph"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath>`);
-    body += `<image href="${ph.src}" x="${f2(C - w / 2 + ph.x)}" y="${f2(C - h / 2 + ph.y)}" width="${f2(w)}" height="${f2(h)}" preserveAspectRatio="none" clip-path="url(#${uid}-ph)"/>`;
+    body += `<image class="ph" href="${ph.src}" x="${f2(C - w / 2 + ph.x)}" y="${f2(C - h / 2 + ph.y)}" width="${f2(w)}" height="${f2(h)}" preserveAspectRatio="none" clip-path="url(#${uid}-ph)"/>`;
   } else if (opt.placeholder) {
     ctx.defs.push(`<clipPath id="${uid}-pc"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath>`);
     body += `<g clip-path="url(#${uid}-pc)"><rect width="1080" height="1080" fill="${opt.wire ? '#EDEBE6' : '#DAD7D0'}"/><circle cx="540" cy="455" r="150" fill="#F6F5F2"/><ellipse cx="540" cy="930" rx="320" ry="260" fill="#F6F5F2"/></g>`;
@@ -957,7 +1240,7 @@ function render(cfg, opt = {}) {
    ================================================================ */
 function blankSlots(L) { return L.slots.map(d => ({ kind: d.kind, flag: null, text: d.kind === 'text' && d.def ? d.def[1] : '', textOn: d.kind === 'text', pattern: 'auto', textCapable: d.text || d.kind === 'text' })); }
 function suggestedSlots(L) { return L.slots.map(d => ({ kind: d.kind, flag: d.def ? d.def[0] : null, text: d.def && d.def[1] ? d.def[1] : '', textOn: !!(d.def && d.def[1]), pattern: 'auto', textCapable: d.text || d.kind === 'text' })); }
-function initialState() { return { v: 2, layout: 'quad', slots: suggestedSlots(LAYOUT.quad), look: 'soft', width: 'm', gaps: false, rim: false, joint: 'arrow', type: 'modern' }; }
+function initialState() { return { v: 2, layout: 'quad', slots: suggestedSlots(LAYOUT.quad), look: 'soft', width: 'm', gaps: false, rim: false, joint: 'arrow', type: 'modern', custom: [] }; }
 function buildCfg(st, opts = {}) {
   const L = LAYOUT[st.layout], look = LOOK[opts.look || st.look];
   let sl = st.slots.map(s => Object.assign({}, s));
@@ -976,6 +1259,15 @@ function buildCfg(st, opts = {}) {
    介面
    ================================================================ */
 let state = loadState() || initialState();
+if (!Array.isArray(state.custom)) state.custom = [];
+// 自訂旗幟：與內建旗幟同一套資料結構，存在 state.custom
+function registerCustom() {
+  for (let i = FLAGS.length - 1; i >= 0; i--) if (FLAGS[i].custom) FLAGS.splice(i, 1);
+  Object.keys(FLAG).forEach(k => { if (FLAG[k].custom) delete FLAG[k]; });
+  state.custom.forEach(u => { const f = { id: u.id, g: 'mine', zh: u.name, en: u.name, c: u.c, w: u.w, img: u.img || null, useImg: u.useImg !== false, custom: true }; FLAGS.splice(FLAGS.findIndex(x => inG(x, 'mix')), 0, f); FLAG[f.id] = f; });
+}
+registerCustom();
+state.slots.forEach(s => { if (s.flag && !getFlag(s.flag)) s.flag = null; });
 let photo = null, step = 0, sheetSlot = 0, sheetGuided = false, flagCat = 'all', sloCat = 'theme';
 const previewEl = $('#preview');
 
@@ -984,7 +1276,10 @@ function loadState() {
   try { const s = JSON.parse(localStorage.getItem('prideFrame.v2')); if (s && s.v === 2 && LAYOUT[s.layout]) return s; } catch (e) { }
   return null;
 }
-function save() { try { localStorage.setItem('prideFrame.v2', JSON.stringify(state)); } catch (e) { } }
+function save() {
+  try { localStorage.setItem('prideFrame.v2', JSON.stringify(state)); }
+  catch (e) { try { const s2 = clone(state); s2.custom.forEach(u => delete u.img); localStorage.setItem('prideFrame.v2', JSON.stringify(s2)); } catch (e2) { } }
+}
 const filledMap = () => state.slots.map(s => s.kind === 'text' ? !!(s.text && s.textOn !== false) : !!s.flag);
 let raf = 0;
 function update() {
@@ -1015,6 +1310,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.textContent = v; });
   $('#langBtn').setAttribute('aria-checked', String(LANG === 'zh'));
   $('#flagSearch').placeholder = t('search'); $('#textInput').placeholder = t('textPh');
+  $('#hFact').textContent = t('hFact')(FLAGS.filter(f => !inG(f, 'mix') && !f.custom).length);
   buildSteps(); buildRail(); buildLooks(); buildCtl(); buildTypes(); buildPhotoBox(); setStep(step); update();
 }
 $('#langBtn').addEventListener('click', () => { LANG = LANG === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('prideFrame.lang', LANG); } catch (e) { } applyLang(); });
@@ -1051,7 +1347,20 @@ function buildRail() {
   requestAnimationFrame(railArrows);
 }
 document.querySelectorAll('[data-rail]').forEach(b => b.addEventListener('click', () => $('#rail').scrollBy({ left: +b.dataset.rail * 300, behavior: 'smooth' })));
-function railArrows() { const r = $('#rail'); $('.rail-btn.l').hidden = r.scrollLeft < 8; $('.rail-btn.r').hidden = r.scrollLeft + r.clientWidth > r.scrollWidth - 8; }
+function railArrows() {
+  const r = $('#rail'), [l, rt] = document.querySelectorAll('.rail-btn');
+  l.disabled = r.scrollLeft < 8; rt.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 8;
+  const card = r.firstElementChild; if (!card) return;
+  const cw = card.getBoundingClientRect().width, n = r.children.length;
+  const a = Math.min(n, Math.round(r.scrollLeft / cw) + 1), b = Math.min(n, Math.floor((r.scrollLeft + r.clientWidth + 4) / cw));
+  $('#railNote').textContent = `LAYOUTS ${String(a).padStart(2, '0')}–${String(Math.max(a, b)).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+}
+// 滑鼠滾輪在版型列上也能左右捲（到頭後才交回頁面捲動）
+$('#rail').addEventListener('wheel', e => {
+  const el = e.currentTarget; if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || el.scrollWidth <= el.clientWidth + 1) return;
+  const next = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, el.scrollLeft + e.deltaY));
+  if (next !== el.scrollLeft) { e.preventDefault(); el.scrollLeft = next; }
+}, { passive: false });
 $('#rail').addEventListener('scroll', railArrows, { passive: true }); window.addEventListener('resize', railArrows);
 function chooseLayout(id) {
   const L = LAYOUT[id], prev = state.slots;
@@ -1088,7 +1397,7 @@ function renderSlotList() {
 }
 $('#btnSuggest').addEventListener('click', () => { state.slots = suggestedSlots(LAYOUT[state.layout]); update(); toast(t('applied')); });
 $('#btnShuffle').addEventListener('click', () => {
-  const pool = FLAGS.filter(f => !['mix'].includes(f.g));
+  const pool = FLAGS.filter(f => !inG(f, 'mix') && !f.custom);
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const slo = SLOGANS.filter(g => LANG === 'zh' || g.id !== 'zh').flatMap(g => g.items).filter(x => x.length < 28);
   state.slots.forEach(s => { if (s.kind === 'text') { s.text = pick(slo); s.textOn = true; return; } s.flag = pick(pool).id; if (s.textCapable) { s.textOn = Math.random() < .75; s.text = s.textOn ? pick(slo) : ''; } });
@@ -1108,6 +1417,7 @@ function openSheet(i, guided) {
 }
 function closeSheet() { $('#sheet').classList.remove('on'); update(); if (step === 0) setStep(1); }
 function fillSheet() {
+  closeCustom(true);
   const i = sheetSlot, s = state.slots[i], n = state.slots.length, isText = s.kind === 'text';
   $('#sheetStep').textContent = t('slotOf')(i + 1, n);
   $('#sheetTitle').textContent = slotName(i);
@@ -1146,18 +1456,136 @@ function fillText() {
   $('#sloList').innerHTML = [...new Set(cur.items)].map(x => `<button type="button" class="chip${same(x, s.text || '') ? ' on' : ''}" data-s="${esc(x)}">${esc(x)}</button>`).join('');
   $('#sloList').querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { s.text = b.dataset.s; s.textOn = true; $('#textInput').value = s.text; fillText(); update(); }));
 }
+const primG = f => Array.isArray(f.g) ? f.g[0] : f.g;
 function buildFlagGrid() {
   const s = state.slots[sheetSlot], q = $('#flagSearch').value.trim().toLowerCase();
-  const list = FLAGS.filter(f => (flagCat === 'all' || f.g === flagCat) && (!q || f.zh.toLowerCase().includes(q) || f.en.toLowerCase().includes(q) || f.id.includes(q)));
-  $('#flagCount').textContent = `${list.length} / ${FLAGS.length}`;
-  $('#flagGrid').innerHTML = list.map(f => `<button type="button" class="fcard${f.id === s.flag ? ' on' : ''}" data-f="${f.id}">${flagThumb(f)}<span>${esc(L2(f))}<small>${esc(LANG === 'zh' ? f.en : f.zh)}</small></span></button>`).join('');
+  closeCustom(true);
+  let list = FLAGS.filter(f => (flagCat === 'all' || inG(f, flagCat)) && (!q || f.zh.toLowerCase().includes(q) || f.en.toLowerCase().includes(q) || f.id.includes(q)));
+  if (flagCat === 'all') list.sort((a, b) => (b.custom ? 1 : 0) - (a.custom ? 1 : 0));
+  else list.sort((a, b) => (primG(a) === flagCat ? 0 : 1) - (primG(b) === flagCat ? 0 : 1));
+  const total = FLAGS.filter(f => !f.custom).length;
+  $('#flagCount').textContent = `${list.length} / ${total}`;
+  const showAdd = !q && (flagCat === 'all' || flagCat === 'mine');
+  const card = f => `<button type="button" class="fcard${f.id === s.flag ? ' on' : ''}" data-f="${f.id}">${flagThumb(f)}<span>${esc(L2(f))}<small>${esc(f.custom ? t('customTag') : (LANG === 'zh' ? f.en : f.zh))}</small></span></button>`;
+  $('#flagGrid').innerHTML = (showAdd ? `<button type="button" class="fcard add" id="fAdd"><span class="ph" aria-hidden="true">+</span><span>${esc(t('addFlag'))}<small>UPLOAD / CUSTOM</small></span></button>` : '')
+    + list.map(f => f.custom ? `<div class="fwrap">${card(f)}<button type="button" class="fedit" data-edit="${f.id}">${esc(t('edit'))}</button></div>` : card(f)).join('');
   $('#flagGrid').querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
     s.flag = b.dataset.f;
     $('#flagGrid').querySelectorAll('.fcard').forEach(x => x.classList.toggle('on', x === b));
     fillPattern(); fillText(); update();
   }));
+  $('#flagGrid').querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openCustom(b.dataset.edit)));
+  const add = $('#fAdd'); if (add) add.addEventListener('click', () => openCustom(null));
+}
+
+/* ---------- 自訂旗幟：上傳圖片自動讀出色條，或自己挑色 ---------- */
+let draft = null;
+const NEUTRAL = ['#D9D6CF', '#FFFFFF', '#8F8C86'];
+function openCustom(id) {
+  const u = id ? state.custom.find(x => x.id === id) : null;
+  draft = u ? clone(u) : { id: null, name: '', c: NEUTRAL.slice(), w: null, img: null, useImg: true };
+  $('#flagGrid').hidden = true; $('#flagCats').hidden = true; $('#flagSearch').closest('.fi').hidden = true; $('#patternSec').style.display = 'none';
+  $('#cbox').hidden = false; $('#sheet').classList.add('editing');
+  $('#cbName').value = draft.name || '';
+  $('#cbName').placeholder = t('cbDefault') + ' ' + (state.custom.length + (u ? 0 : 1));
+  $('#cbDel').style.display = u ? '' : 'none';
+  setBtn($('#cbUse'), u ? t('cbSave') : t('cbUse'), 'OK');
+  drawDraft();
+  $('#sheet .sheet-body').scrollTop = 0;
+}
+function closeCustom(silent) {
+  if ($('#cbox').hidden) return;
+  $('#cbox').hidden = true; $('#sheet').classList.remove('editing'); $('#flagGrid').hidden = false; $('#flagCats').hidden = false; $('#flagSearch').closest('.fi').hidden = false;
+  draft = null;
+  if (!silent) { buildFlagGrid(); fillPattern(); }
+}
+function draftFlag() { return { id: 'draft', zh: '', en: '', c: draft.c, w: draft.w, img: draft.img, useImg: draft.useImg }; }
+function drawDraft() {
+  $('#cbPrev').innerHTML = flagThumb(draftFlag());
+  setBtn($('#cbFileBtn'), draft.img ? t('cbUpload2') : t('cbUpload'));
+  $('#cbImgRow').style.display = draft.img ? '' : 'none';
+  $('#cbUseImg').checked = draft.useImg !== false;
+  $('#cbCount').textContent = String(draft.c.length).padStart(2, '0') + ' / 12';
+  $('#cbSw').innerHTML = draft.c.map((c, i) => `<div class="sw"><span class="n">${String(i + 1).padStart(2, '0')}</span><input type="color" value="${c.toLowerCase()}" data-i="${i}" aria-label="${i + 1}"><span class="hex">${c.toUpperCase()}</span>${draft.c.length > 1 ? `<button type="button" class="x" data-x="${i}" aria-label="−">×</button>` : ''}</div>`).join('');
+  $('#cbSw').querySelectorAll('input[type=color]').forEach(inp => inp.addEventListener('input', () => {
+    draft.c[+inp.dataset.i] = inp.value.toUpperCase(); inp.nextElementSibling.textContent = inp.value.toUpperCase();
+    $('#cbPrev').innerHTML = flagThumb(draftFlag());
+  }));
+  $('#cbSw').querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.x; draft.c.splice(i, 1); if (draft.w) draft.w.splice(i, 1); drawDraft(); }));
+  $('#cbAdd').disabled = draft.c.length >= 12;
+}
+$('#cbAdd').addEventListener('click', () => { if (draft.c.length >= 12) return; draft.c.push(draft.c[draft.c.length - 1]); if (draft.w) draft.w.push(1); drawDraft(); });
+$('#cbUseImg').addEventListener('change', e => { draft.useImg = e.target.checked; drawDraft(); });
+$('#cbBack').addEventListener('click', () => closeCustom(false));
+$('#cbFileBtn').addEventListener('click', () => $('#flagFile').click());
+$('#flagFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) readFlagImage(f); });
+$('#cbUse').addEventListener('click', () => {
+  const name = ($('#cbName').value.trim() || $('#cbName').placeholder).slice(0, 24);
+  const rec = { id: draft.id || 'u' + Date.now().toString(36), name, c: draft.c.slice(), w: draft.w ? draft.w.slice() : null, img: draft.img, useImg: draft.useImg !== false };
+  if (!rec.w || rec.w.every(v => v === rec.w[0])) delete rec.w;
+  if (!rec.img) { delete rec.img; delete rec.useImg; }
+  const k = state.custom.findIndex(x => x.id === rec.id);
+  if (k >= 0) state.custom[k] = rec; else state.custom.push(rec);
+  registerCustom();
+  state.slots[sheetSlot].flag = rec.id;
+  flagCat = 'mine'; fillCats(); closeCustom(false); fillText(); update();
+});
+$('#cbDel').addEventListener('click', () => {
+  if (!draft || !draft.id) return;
+  const id = draft.id;
+  state.custom = state.custom.filter(x => x.id !== id);
+  state.slots.forEach(s => { if (s.flag === id) { s.flag = null; s.pattern = 'auto'; } });
+  registerCustom(); closeCustom(false); fillText(); update();
+});
+function readFlagImage(file) {
+  if (!file.type.startsWith('image/')) { toast(t('cbBad'), true); return; }
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    try {
+      const k = Math.min(1, 480 / img.naturalWidth, 320 / img.naturalHeight);
+      const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(img.naturalWidth * k)); cv.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const g = cv.getContext('2d'); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+      draft.img = cv.toDataURL('image/jpeg', .88); draft.useImg = true;
+      const st = detectStripes(img); draft.c = st.c; draft.w = st.w;
+      if (!$('#cbName').value.trim()) $('#cbName').value = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 24);
+      drawDraft(); toast(t('cbRead').replace('{n}', st.c.length));
+    } catch (err) { console.error(err); toast(t('cbBad'), true); }
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast(t('cbBad'), true); };
+  img.src = url;
+}
+// 從圖片讀出橫條：取右半部每一列的中位色，相鄰列顏色接近就併成同一條
+function detectStripes(img) {
+  const W = 64, H = 120, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H);
+  const d = g.getImageData(0, 0, W, H).data, x0 = Math.floor(W * .56), x1 = W - 2;
+  const med = a => { a.sort((p, q) => p - q); return a[a.length >> 1]; };
+  const rows = [];
+  for (let y = 0; y < H; y++) { const r = [], gg = [], b = []; for (let x = x0; x <= x1; x++) { const i = (y * W + x) * 4; r.push(d[i]); gg.push(d[i + 1]); b.push(d[i + 2]); } rows.push([med(r), med(gg), med(b)]); }
+  const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+  let runs = [];
+  rows.forEach(c => { const last = runs[runs.length - 1]; if (last && dist(c, last.m) < 34) { last.s = last.s.map((v, i) => v + c[i]); last.n++; last.m = last.s.map(v => v / last.n); } else runs.push({ s: c.slice(), n: 1, m: c.slice() }); });
+  const merge = (i, j) => { const a = runs[i], b = runs[j]; a.s = a.s.map((v, k) => v + b.s[k]); a.n += b.n; a.m = a.s.map(v => v / a.n); runs.splice(j, 1); };
+  // 去掉邊緣雜訊造成的細條
+  for (let guard = 0; guard < 400; guard++) {
+    const i = runs.findIndex(r => r.n < H * .03); if (i < 0 || runs.length < 2) break;
+    const L = i > 0 ? dist(runs[i].m, runs[i - 1].m) : 1e9, Rr = i < runs.length - 1 ? dist(runs[i].m, runs[i + 1].m) : 1e9;
+    if (L <= Rr) merge(i - 1, i); else merge(i, i + 1);
+  }
+  while (runs.length > 12) { let bi = 0, bd = 1e9; for (let i = 0; i < runs.length - 1; i++) { const v = dist(runs[i].m, runs[i + 1].m); if (v < bd) { bd = v; bi = i; } } merge(bi, bi + 1); }
+  const hex = m => '#' + m.map(v => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const unit = Math.min(...runs.map(r => r.n));
+  const w = runs.map(r => Math.max(1, Math.min(8, Math.round(r.n / unit))));
+  return { c: runs.map(r => hex(r.m)), w: w.every(v => v === w[0]) ? null : w };
 }
 $('#flagSearch').addEventListener('input', buildFlagGrid);
+// 仍需橫向捲動時（觸控筆電等），讓一般滑鼠滾輪也能左右捲
+document.querySelectorAll('.chips.scroll').forEach(el => el.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || el.scrollWidth <= el.clientWidth + 1) return;
+  const next = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, el.scrollLeft + e.deltaY));
+  if (next !== el.scrollLeft) { e.preventDefault(); el.scrollLeft = next; }
+}, { passive: false }));
 $('#textOn').addEventListener('change', e => { const s = state.slots[sheetSlot]; s.textOn = e.target.checked; if (s.textOn && !s.text) s.text = s.flag ? proudOf(s.flag) : SLOGANS[0].items[0]; $('#textInput').value = s.text; fillText(); update(); });
 $('#textInput').addEventListener('input', e => { const s = state.slots[sheetSlot]; s.text = e.target.value; s.textOn = true; $('#sloList').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', same(c.dataset.s, s.text))); update(); });
 $('#sheetClose').addEventListener('click', closeSheet);
@@ -1221,7 +1649,14 @@ function buildPhotoBox() {
     $('#pRemove').addEventListener('click', () => { photo = null; buildPhotoBox(); update(); });
   }
 }
-function zoomBy(k) { if (!photo) return; photo.zoom = Math.max(1, Math.min(5, photo.zoom * k)); update(); }
+function zoomBy(k) { if (!photo) return; photo.zoom = Math.max(1, Math.min(5, photo.zoom * k)); photoMoved(); }
+// 拖曳、縮放照片時只移動照片本身，不重畫整個頭像框
+function photoMoved() {
+  const im = previewEl.querySelector('image.ph');
+  if (!im || !photo) return update();
+  const sc = (2 * R) / Math.min(photo.w, photo.h) * photo.zoom, w = photo.w * sc, h = photo.h * sc;
+  im.setAttribute('x', f2(C - w / 2 + photo.x)); im.setAttribute('y', f2(C - h / 2 + photo.y)); im.setAttribute('width', f2(w)); im.setAttribute('height', f2(h));
+}
 function loadPhoto(file) {
   if (!file || !file.type.startsWith('image/')) return;
   const fr = new FileReader();
@@ -1253,8 +1688,8 @@ previewEl.addEventListener('pointerdown', e => {
 previewEl.addEventListener('pointermove', e => {
   if (!pointers.has(e.pointerId)) return;
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (pinch && pointers.size === 2) { const [a, b] = [...pointers.values()]; photo.zoom = Math.max(1, Math.min(5, pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d)); update(); return; }
-  if (drag) { const k = 1080 / previewEl.clientWidth; photo.x = drag.px + (e.clientX - drag.x) * k; photo.y = drag.py + (e.clientY - drag.y) * k; update(); }
+  if (pinch && pointers.size === 2) { const [a, b] = [...pointers.values()]; photo.zoom = Math.max(1, Math.min(5, pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d)); photoMoved(); return; }
+  if (drag) { const k = 1080 / previewEl.clientWidth; photo.x = drag.px + (e.clientX - drag.x) * k; photo.y = drag.py + (e.clientY - drag.y) * k; photoMoved(); }
 });
 function endPointer(e) {
   pointers.delete(e.pointerId);
@@ -1302,7 +1737,8 @@ async function doExport(kind) {
 document.querySelectorAll('[data-export]').forEach(b => b.addEventListener('click', () => doExport(b.dataset.export)));
 $('#quickDl').addEventListener('click', () => doExport('png-1080'));
 $('#btnShare').addEventListener('click', async () => {
-  const url = location.href.split('#')[0] + '#' + btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  const s2 = clone(state); (s2.custom || []).forEach(u => delete u.img); // 連結只帶色條，不帶圖片
+  const url = location.href.split('#')[0] + '#' + btoa(unescape(encodeURIComponent(JSON.stringify(s2))));
   try { await navigator.clipboard.writeText(url); toast(t('copied')); } catch (e) { openDlg(t('share'), `<input class="text-input" value="${esc(url)}" readonly onclick="this.select()">`, ''); }
 });
 
@@ -1316,7 +1752,7 @@ function toast(m, err) { const el = $('#toast'); el.innerHTML = `<span class="m"
 
 /* ---------- 啟動 ---------- */
 (() => {
-  const nFlags = FLAGS.filter(f => f.g !== 'mix').length, nSlo = new Set(SLOGANS.flatMap(g => g.items)).size;
+  const nFlags = FLAGS.filter(f => !inG(f, 'mix') && !f.custom).length, nSlo = new Set(SLOGANS.flatMap(g => g.items)).size;
   const C2 = { p0: `STEP 01 / LAYOUT<br>${LAYOUTS.length} LAYOUTS · GEOMETRY_ONLY`, p1: `STEP 02 / FLAGS + SLOGANS<br>${nFlags} FLAGS · ${nSlo} SLOGANS`, p2: `STEP 03 / STYLE<br>${LOOKS.length} LOOKS · 3 WIDTHS · ${Object.keys(TYPES).length} TYPES`, p3: 'STEP 04 / PHOTO<br>PROCESSING: LOCAL · NO_UPLOAD', p4: 'STEP 05 / EXPORT<br>1080 · 2048 PX · PNG · SVG' };
   Object.entries(C2).forEach(([k, v]) => { const el = document.querySelector(`[data-code=${k}]`); if (el) el.innerHTML = v; });
   $('#footCount').textContent = `${nFlags} FLAGS · ${nSlo} SLOGANS · ${LAYOUTS.length} LAYOUTS · ${LOOKS.length} LOOKS`;
