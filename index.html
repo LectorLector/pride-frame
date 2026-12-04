@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F1F0EC" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1A1828" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="驕傲頭像框產生器｜Pride avatar frame maker">
-<meta property="og:description" content="119 面驕傲旗、13 種版型，照片只在你的瀏覽器裡處理。119 Pride flags, 13 layouts; your photo never leaves the page.">
+<meta property="og:description" content="121 面驕傲旗、13 種版型，照片只在你的瀏覽器裡處理。121 Pride flags, 13 layouts; your photo never leaves the page.">
 <meta property="og:url" content="https://lectorlector.github.io/pride-frame/">
 <meta property="og:image" content="https://lectorlector.github.io/pride-frame/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -908,6 +908,8 @@ const FLAGS = [
   { id: 'panromantic', g: 'orient', zh: '泛浪漫', en: 'Panromantic', c: ['#FF90C6', '#FFEC80', '#90D8FF'], decor: 'romheart', heart: ['#FF218C', '#FFD800', '#21B1FF'] },
   { id: 'polyromantic', g: 'orient', zh: '多浪漫', en: 'Polyromantic', c: ['#F983DB', '#78E8AE', '#82C3FB'], decor: 'romheart', heart: ['#F714BA', '#01D66A', '#1594F6'] },
   { id: 'homoromantic', g: 'orient', zh: '同浪漫', en: 'Homoromantic', c: ['#F28181', '#FFC680', '#FFF680', '#80C093', '#80A6FF', '#BA83C3'] },
+  { id: 'lesromantic', g: 'orient', zh: '女同浪漫', en: 'Lesromantic', c: ['#EB9580', '#FECDAB', '#FFFFFF', '#E8B1D1', '#D27FAF'], decor: 'romheart', heart: ['#D52D00', '#FD9856', '#FFFFFF', '#D162A3', '#A30161'] },
+  { id: 'gayromantic', g: 'orient', zh: '男同浪漫', en: 'Gay homoromantic', c: ['#A8D7CD', '#B3EEE1', '#DBF7E9', '#FFFFFF', '#D1E2F5', '#C2BFED', '#BBAFD0'], decor: 'romheart', heart: ['#078D70', '#26CEAA', '#98E8C1', '#FFFFFF', '#7BADE2', '#5049CC', '#3D1A78'] },
   { id: 'omniromantic', g: 'orient', zh: '全浪漫', en: 'Omniromantic', c: ['#FFC8E4', '#FFA1DB', '#887399', '#ABA7FF', '#C0CEFF'], decor: 'romheart', heart: ['#FE9ACE', '#FF53BF', '#200044', '#6760FE', '#8EA6FF'] },
   { id: 'multiromantic', g: 'orient', zh: '多浪漫光譜', en: 'Multiromantic', c: ['#9C77E9', '#DCDCDC', '#C0F0FC', '#FFA4EA'], decor: 'romheart', heart: ['#724EC8', '#FFFFFF', '#A0EFFE', '#FF3D9A'] },
   { id: 'abroromantic', g: 'orient', zh: '流浪漫', en: 'Abroromantic', c: ['#BAE5C9', '#DAF2E4', '#FBFBFB', '#F3CADB', '#ECA2B7'] },
@@ -961,7 +963,7 @@ const FLAGS = [
   { id: 'ally', g: 'community', zh: '異性戀盟友', en: 'Straight Ally', c: ['#000000', '#FFFFFF', '#000000', '#FFFFFF', '#000000', '#FFFFFF'], decor: 'ally' },
   { id: 'disability', g: 'community', zh: '身心障礙驕傲', en: 'Disability Pride', c: ['#CF7280', '#EEDE77', '#E8E8E8', '#7BC2E0', '#3BB07D'], decor: 'disability', bg: '#595959' },
   { id: 'bear', g: 'community', zh: '熊族', en: 'Bear', c: ['#623804', '#D56300', '#FEDD63', '#FEE6B8', '#FFFFFF', '#555555', '#000000'] },
-  { id: 'leather', g: 'community', zh: '皮革族', en: 'Leather', c: ['#000000', '#2A2A7F', '#000000', '#2A2A7F', '#FFFFFF', '#2A2A7F', '#000000', '#2A2A7F', '#000000'] },
+  { id: 'leather', g: 'community', zh: '皮革驕傲旗', en: 'Leather Pride', c: ['#000000', '#2A2A7F', '#000000', '#2A2A7F', '#FFFFFF', '#2A2A7F', '#000000', '#2A2A7F', '#000000'], decor: 'cantonheart', decorColor: '#E4002B' },
   { id: 'butch', g: 'community', zh: 'T（Butch）', en: 'Butch', c: ['#D62C00', '#F07528', '#FF9B57', '#FFFCEE', '#FFCD88', '#FFAD09', '#A16F00'] },
   { id: 'femme', g: 'community', zh: 'P（Femme）', en: 'Femme', c: ['#8D25AC', '#A359BB', '#C384D7', '#FFFFFF', '#E7BFE8', '#CF72C2', '#A12B96'] },
   { id: 'femboy', g: 'community', zh: 'Femboy', en: 'Femboy', c: ['#D460A7', '#E4ADCD', '#FFFFFF', '#57CEF8', '#FFFFFF', '#E4ADCD', '#D460A7'] },
@@ -1188,6 +1190,9 @@ function flagRect(fl, x, y, w, h, uid, vivid, noBase) {
   } else if (fl.decor === 'emblem') {
     const e = EMBLEMS[fl.emblem], ew = e.full ? w : w * e.w, eh = e.full ? h : h * e.h;
     out += `<svg x="${f2(x + (w - ew) / 2)}" y="${f2(y + (h - eh) / 2)}" width="${f2(ew)}" height="${f2(eh)}" viewBox="${e.vb}" preserveAspectRatio="xMidYMid meet" overflow="visible">${e.body.replace(/fill="(#[0-9a-fA-F]{6})"/g, (m, c) => `fill="${T(c)}"`)}</svg>`;
+  } else if (fl.decor === 'cantonheart') {
+    // 皮革驕傲旗（Tony DeBlase，1989）：左上角紅心，原版就有
+    { const hx = x + w * .2, hy = y + h * .26; out += `<g transform="rotate(-14 ${f2(hx)} ${f2(hy)})">${heartPath(hx, hy, h * .25, T(fl.decorColor))}</g>`; }
   } else if (fl.decor === 'heart') {
     out += heartPath(x + w / 2, y + h * .5, h * .2, T(fl.decorColor));
   } else if (fl.decor === 'question') {
