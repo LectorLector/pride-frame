@@ -284,6 +284,11 @@ footer{height:300px;overflow:hidden;padding:0 max(4vw,16px);margin-top:0}
 footer .corner{top:28px;left:max(4vw,16px)}
 footer .corner.r{left:auto;right:max(4vw,16px);text-align:right}
 footer .corner .btn{min-height:30px;margin-top:8px}
+.nav .qgl .sm{display:none}
+.nav .qgl{flex-shrink:0;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;margin-right:10px;border:1.5px solid currentColor;color:inherit;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.nav .qgl:hover{color:inherit;background:rgba(255,255,255,.15)}
+.nav .qgl:focus-visible{outline:3px solid #ff48b0;outline-offset:2px}
+@media (max-width:600px){.nav .qgl{padding:0 8px;font-size:13px;margin-right:6px}.nav .qgl .lg{display:none}.nav .qgl .sm{display:inline}}
 footer .wm{position:absolute;left:max(4vw,16px);bottom:-.17em;font-size:clamp(150px,28vw,380px)}
 /* 寬螢幕：選旗視窗靠右，左側大預覽保持可見 */
 @media (min-width:1000px){
@@ -507,6 +512,7 @@ input[type=color]#cGcol{width:64px;height:36px;border:1px solid var(--dk);paddin
   <span class="wm" aria-hidden="true">pride</span>
   <div class="nid"><h1 class="ttl" data-i18n="h1"></h1><span class="m" id="hFact"></span></div>
   <span class="grow"></span>
+  <a class="qgl" href="https://qt-guide-k7m2x.pages.dev/"><span class="lg" data-i18n="qgShort"></span><span class="sm" data-i18n="qgTiny"></span></a>
   <button class="seg" id="langBtn" type="button" role="switch" aria-checked="true" aria-label="繁體中文 / English"><span><b>繁中</b></span><i>/</i><span><b>EN</b></span></button>
 </header>
 <nav class="modes" id="modes" aria-label="Mode"></nav>
@@ -750,7 +756,7 @@ const I18N = {
     pattern: '排列方式', pAuto: '自動', pConc: '同心', pStraight: '直條', pFlag: '旗面', pGrad: '漸層',
     search: '搜尋旗幟', all: '全部', clear: '清除此格', prevSlot: '上一格', nextSlot: '下一格', done: '完成',
     addText: '加上標語', showText: '顯示文字', textPh: '或自己輸入標語', slotOf: (i, n) => `第 ${i} 格，共 ${n} 格`,
-    empty: '尚未選擇', noText: '無標語', textOnly: '文字', h1: '驕傲頭像框產生器', hFact: n => `${n} 面驕傲旗 · 照片不上傳`, skip: '跳到設定', qgHome: '酷兒理論導覽', source: '原始碼', textLbl: '標語文字',
+    empty: '尚未選擇', noText: '無標語', textOnly: '文字', h1: '驕傲頭像框產生器', hFact: n => `${n} 面驕傲旗 · 照片不上傳`, skip: '跳到設定', qgHome: '酷兒理論導覽', qgShort: '酷兒理論導覽 ↗', qgTiny: '導覽 ↗', source: '原始碼', textLbl: '標語文字',
     addFlag: '上傳或自訂旗幟', customTag: '自訂', edit: '編輯', cbBack: '返回旗幟列表', cbUpload: '上傳旗幟圖片', cbUpload2: '換一張圖片', cbUseImg: '旗面用原圖',
     cbStripes: '色條（由上到下）', cbAdd: '加一條色條', cbName: '旗幟名稱', cbDefault: '我的旗', cbUse: '使用這面旗', cbSave: '儲存並使用', cbDel: '刪除這面旗', cbRead: '已讀出 {n} 條色條', cbBad: '讀不到這張圖片',
     slots: n => `${n} 格`, copied: '設定連結已複製', applied: '已套用', resultTitle: '你的頭像', resultWall: '你的桌布', save: '儲存圖片', close: '關閉', failed: '匯出失敗，請再試一次',
@@ -776,7 +782,7 @@ const I18N = {
     pattern: 'Pattern', pAuto: 'Auto', pConc: 'Rings', pStraight: 'Stripes', pFlag: 'Flag', pGrad: 'Gradient',
     search: 'Search flags', all: 'All', clear: 'Clear slot', prevSlot: 'Previous', nextSlot: 'Next slot', done: 'Done',
     addText: 'Add a slogan', showText: 'Show text', textPh: 'Or type your own', slotOf: (i, n) => `Slot ${i} of ${n}`,
-    empty: 'Not chosen', noText: 'No slogan', textOnly: 'Text', h1: 'Pride avatar frame maker', hFact: n => `${n} Pride flags · photo stays on your device`, skip: 'Skip to settings', qgHome: 'Queer theory guide (in Chinese)', source: 'Source code', textLbl: 'Slogan text',
+    empty: 'Not chosen', noText: 'No slogan', textOnly: 'Text', h1: 'Pride avatar frame maker', hFact: n => `${n} Pride flags · photo stays on your device`, skip: 'Skip to settings', qgHome: 'Queer theory guide (in Chinese)', qgShort: 'Queer guide ↗', qgTiny: 'Guide ↗', source: 'Source code', textLbl: 'Slogan text',
     addFlag: 'Upload or make a flag', customTag: 'Custom', edit: 'Edit', cbBack: 'Back to flags', cbUpload: 'Upload a flag image', cbUpload2: 'Use another image', cbUseImg: 'Use the image for Flag pattern',
     cbStripes: 'Stripes (top to bottom)', cbAdd: 'Add a stripe', cbName: 'Flag name', cbDefault: 'My flag', cbUse: 'Use this flag', cbSave: 'Save and use', cbDel: 'Delete this flag', cbRead: 'Found {n} stripes', cbBad: "Couldn't read that image",
     slots: n => `${n} slot${n > 1 ? 's' : ''}`, copied: 'Settings link copied', applied: 'Applied', resultTitle: 'Your avatar', resultWall: 'Your wallpaper', save: 'Save image', close: 'Close', failed: 'Export failed — please try again',
